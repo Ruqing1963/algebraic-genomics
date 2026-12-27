@@ -2,42 +2,51 @@
 % Source paper: Bio 1
 \chapter[Critical groups of de Bruijn graphs]{Assembly ambiguity is not determined by branch statistics: critical groups of de Bruijn graphs}\label{chap:ch01}
 \begin{chaptersummary}
-The number of arc-rooted circular sequences sharing a given $k$-mer spectrum is, by the
-BEST theorem, the product of a \emph{local} factor $\prod_v(d^+(v)-1)!$, which depends only
-on the out-degree multiset of the de Bruijn graph, and a \emph{global} factor, which is the
-order of the graph's critical (sandpile) group. We make four points about the global factor.
-First, it is not determined by the degree data: we exhibit two sequences of length $60$
-whose de Bruijn graphs at $k=4$ have identical vertex counts, identical out-degree
-multisets and hence identical local factors, but admit $4$ and $256$ reconstructions --- a
-factor of $64$. This is a strict sharpening of the observation of Kingsford, Schatz and Pop
-that repeat counting is insufficient. Second, the group structure reads off repeat
-parameters: a word of length $L$ occurring $r$ times in an otherwise $k$-unique sequence
-contributes $\K(G_k)\cong(\Z/r)^{L-k}$. Third, the
+The circular sequences sharing the $(k{+}1)$-mer spectrum of a sequence $S$ are spelled by
+the Eulerian circuits of its de Bruijn graph $G_k$, and their number is the number of
+circuits divided by $\prod_e m(e)!$, where $m(e)$ is the multiplicity of the $(k{+}1)$-mer
+$e$. By the BEST theorem the number of circuits is the product of a \emph{local} factor
+$\prod_v(d^+(v)-1)!$, which depends only on the out-degree multiset of the graph, and a
+\emph{global} factor, which is the order of the graph's critical (sandpile) group. We make
+four points about the global factor. First, it is not determined by the degree data: we
+exhibit two sequences of length $60$ whose de Bruijn graphs at $k=4$ have identical vertex
+counts, identical out-degree multisets and hence identical local factors, but critical
+groups of order $2$ and $128$. They have $4$ and $256$ Eulerian circuits, and $1$ and $16$
+sequences with their $5$-mer spectrum. This is a strict sharpening of the observation of
+Kingsford, Schatz and Pop that repeat counting is insufficient. Second, the group structure
+reads off repeat parameters: a word of length $L$ occurring $r$ times in an otherwise
+$k$-unique sequence contributes $\K(G_k)\cong(\Z/r)^{L-k}$. This part of the group is
+cancelled exactly by the division: the number of sequences is $(r-1)!$ at every $k\le L$.
+Third, the
 group detects how repeats \emph{interleave}: for two repeats of length $L$ occurring twice
 each, the disjoint and nested arrangements $A\,A\,B\,B$ and $A\,B\,B\,A$ have isomorphic
 compacted graphs and $\K(G_k)\cong(\Z/2)^{2s-2}$, the direct sum of the two single-repeat
 contributions, while the interleaved arrangement $A\,B\,A\,B$ has $\K(G_k)\cong(\Z/2)^{2s-1}$,
 one extra $\Z/2$ that survives to $k=L$ after both individual contributions have died. The
-degree data are identical in all three cases. Fourth, the invariant is cheap where it
+degree data and the multiplicities are identical in all three cases, and the extra $\Z/2$ is
+the part that counts sequences: the interleaved arrangement has two sequences with its
+spectrum and the other two have one. Fourth, the invariant is cheap where it
 matters: contracting unitigs leaves the critical group unchanged, so it is computed on the
 compacted graph. We demonstrate this on a real genome: for bacteriophage $\varphi$X174
 (5386 bp) the $k=10$ graph has $5339$ vertices but $47$ branch points, and its critical
 group, of order $4.4\times10^{12}$, is computed in ten milliseconds; the spectrum collapses
 through $132$, $2$, $1$ at $k=11,12,13$, one past the longest exact repeat. All claims are
-verified by machine: $30$ checks, exact integer arithmetic except where labelled.
+verified by machine: $34$ checks, exact integer arithmetic except where labelled.
 \end{chaptersummary}
 
 \section{Introduction}\label{ch01:sec:intro}
 
-Given a collection of $k$-mers with multiplicities --- an idealised sequencing experiment
---- how many genomes are consistent with it? The $k$-mers and their overlaps form a de
-Bruijn multigraph $G_k$ in which the genome is an Eulerian circuit, so the answer is the
-number of Eulerian circuits, which the BEST theorem \cite{BEST,SmithTutte} evaluates as
+Given a collection of words with multiplicities --- an idealised sequencing experiment
+--- how many genomes are consistent with it? Take the words to be the $(k{+}1)$-mers of the
+genome. They are the arcs of a de Bruijn multigraph $G_k$ on the $k$-mers, in which the
+genome is an Eulerian circuit, so the answer is governed by the number of Eulerian
+circuits, which the BEST theorem \cite{BEST,SmithTutte} evaluates as
 \begin{equation}\label{ch01:eq:best}
 \ec(G_k)=\bigl|\K(G_k)\bigr|\cdot\prod_{v}\bigl(d^{+}(v)-1\bigr)!\,,
 \end{equation}
 $\K(G_k)$ being the group of spanning arborescences --- the \emph{critical} or
-\emph{sandpile} group. Kingsford, Schatz and Pop \cite{KSP} computed this for real
+\emph{sandpile} group. The number of genomes is $\ec(G_k)$ divided by a product of
+factorials of the multiplicities (Proposition~\ref{ch01:prop:decomp}). Kingsford, Schatz and Pop \cite{KSP} computed this for real
 prokaryotic genomes as a measure of assembly complexity; Loukides, Pissis and co-authors
 \cite{Loukides} gave fast algorithms for assessing it.
 
@@ -63,8 +72,8 @@ covered by \cite{Levine,CHP}.
 \paragraph{What is new here.}
 \begin{enumerate}
 \item[(i)] \textbf{Theorem~\ref{ch01:thm:notdeg}}: the global factor is not a function of the
-degree data. Two explicit sequences have identical branch statistics and reconstruction
-counts differing by $64\times$.
+degree data. Two explicit sequences have identical branch statistics, critical groups whose
+orders differ by a factor of $64$, and $1$ and $16$ reconstructions.
 \item[(ii)] \textbf{Theorem~\ref{ch01:thm:repeat}}: for a single repeat of length $L$ and
 multiplicity $r$, $\K(G_k)\cong(\Z/r)^{L-k}$.
 \item[(iii)] \textbf{Theorem~\ref{ch01:thm:interleave}}: for two repeats
@@ -82,7 +91,8 @@ Kingsford, Schatz and Pop already argue that repeat counting is insufficient, wi
 example that three repeats in two copies each ($8$ reconstructions) is easier than one
 repeat in six copies ($720$). Their two situations have \emph{different} out-degree
 multisets, $(2,2,2)$ against $(6)$, so the local factor already distinguishes them.
-Theorem~\ref{ch01:thm:notdeg} fixes the out-degree multiset and still finds a $64$-fold spread,
+Theorem~\ref{ch01:thm:notdeg} fixes the out-degree multiset and still finds a $64$-fold spread
+in the global factor and a $16$-fold spread in the number of sequences,
 and Theorem~\ref{ch01:thm:interleave} says what the residual information is: not how many
 repeats or how many copies, but how they are wired to one another.
 
@@ -92,16 +102,24 @@ Let $S$ be a circular sequence of length $N$ over an alphabet of size $\sigma$. 
 the \emph{de Bruijn multigraph} $G_k=G_k(S)$ has as vertices the distinct $k$-mers of $S$
 and one arc for each of the $N$ occurrences of a $(k{+}1)$-mer, from its length-$k$ prefix
 to its length-$k$ suffix. $S$ traverses every arc once, so $G_k$ is connected and balanced,
-and $S$ is an Eulerian circuit; every Eulerian circuit is a circular sequence with the
-same $k$-mer spectrum, counted with multiplicities. We write $n_k=|V(G_k)|$, $d^{+}(v)$ for
+and $S$ is an Eulerian circuit. The \emph{spectrum of $S$ at level $k$} is the multiset of
+its $(k{+}1)$-mers, that is, the arcs of $G_k$ with their multiplicities $m(e)$; it
+determines $G_k$ and the multiset of $k$-mers. An Eulerian circuit of $G_k$ spells a
+circular sequence with the same spectrum, and every circular sequence with that spectrum
+arises in this way. A \emph{reconstruction} of $S$ at level $k$ is such a sequence, taken up
+to rotation. We write $n_k=|V(G_k)|$, $d^{+}(v)$ for
 out-degree (the number of occurrences of $v$), and $\Loc(G):=\prod_v(d^{+}(v)-1)!$.
 
 \begin{remark}[Counting convention]\label{ch01:rem:convention}
-Throughout, reconstruction counts are \emph{arc-rooted}: circuits are counted as beginning
-with a fixed arc, which is the convention under which \eqref{ch01:eq:best} holds
-\cite{BEST,SmithTutte}. Circular sequences up to cyclic shift are counted by dividing by
-$N$ when $S$ is aperiodic, and by Burnside's lemma otherwise; none of the algebra below
-depends on which convention is chosen, since the correction is a function of $N$ alone.
+An Eulerian circuit is a cyclic sequence of arcs in which parallel arcs are distinguished.
+This is what \eqref{ch01:eq:best} counts \cite{BEST,SmithTutte}. It is the same as counting
+the circuits that begin with a fixed arc, and such circuits are called \emph{arc-rooted};
+no division by $N$ is involved. We call these circuits \emph{labelled reconstructions}.
+When no $(k{+}1)$-mer is repeated, labelled reconstructions and reconstructions are the same
+thing. When some are repeated, permuting parallel arcs changes the circuit and not the
+sequence it spells, and Proposition~\ref{ch01:prop:decomp} gives the correction. The group
+$\K(G_k)$ and the theorems about it are statements about the labelled graph; whenever a
+number of sequences is meant, we say so.
 \end{remark}
 
 The \emph{critical group} is $\K(G):=\coker(\Delta^{\mathsf T})$, $\Delta$ the out-Laplacian
@@ -120,12 +138,46 @@ decomposition. These are consistency checks on our conventions, not results.
 \section{The local and global factors}\label{ch01:sec:decomp}
 
 \begin{proposition}[Decomposition]\label{ch01:prop:decomp}
-The number of arc-rooted circular sequences with the same $k$-mer spectrum as $S$ equals
-$|\K(G_k)|\cdot\Loc(G_k)$. The factor $\Loc(G_k)$ depends only on the multiset
-$\{d^{+}(v)\}$; the factor $|\K(G_k)|$ does not.
+Let $m(e)$ be the multiplicity of the $(k{+}1)$-mer $e$ in $S$, and for a circular sequence
+$T$ of length $N$ let $d(T)$ be the number of rotations that map $T$ to itself.
+\begin{enumerate}
+\item[(i)] The number of labelled reconstructions of $S$ at level $k$ is
+$\ec(G_k)=|\K(G_k)|\cdot\Loc(G_k)$.
+\item[(ii)] Summing over the reconstructions $T$ of $S$ at level $k$,
+\[
+\sum_{T}\frac1{d(T)}\;=\;\frac{|\K(G_k)|\cdot\Loc(G_k)}{\prod_e m(e)!}\,.
+\]
+Equivalently, the number of linear words of length $N$ whose circular $(k{+}1)$-mer spectrum
+is that of $S$ is $N\,|\K(G_k)|\,\Loc(G_k)/\prod_e m(e)!$.
+\item[(iii)] If the multiplicities $m(e)$ have no common divisor, in particular if some
+$(k{+}1)$-mer occurs once, then every $d(T)$ is $1$ and the number of reconstructions is
+$|\K(G_k)|\,\Loc(G_k)/\prod_e m(e)!$.
+\item[(iv)] The factor $\Loc(G_k)$ depends only on the multiset $\{d^{+}(v)\}$ and the
+divisor only on the multiset $\{m(e)\}$; the factor $|\K(G_k)|$ is determined by neither,
+nor by both together.
+\end{enumerate}
 \end{proposition}
 
-The first sentence is \eqref{ch01:eq:best}. The second is Theorem~\ref{ch01:thm:notdeg}.
+\begin{proof}
+(i) is \eqref{ch01:eq:best}. For (ii), fix a reconstruction $T$. A labelled reconstruction
+that spells $T$ assigns the $m(e)$ parallel arcs of each $(k{+}1)$-mer $e$ to its $m(e)$
+occurrences around $T$. There are $\prod_em(e)!$ assignments, and two of them give the same
+cyclic sequence of arcs exactly when they differ by a rotation of $T$ onto itself. These
+$d(T)$ rotations act freely on the assignments, so $T$ is spelled by $\prod_em(e)!/d(T)$
+labelled reconstructions. Summing over $T$ gives (ii), and a circular sequence $T$ has
+$N/d(T)$ distinct linear readings. For (iii), a rotation of $T$ onto itself by $N/d$
+positions permutes the occurrences of every $(k{+}1)$-mer in orbits of size $d$, so $d(T)$
+divides every $m(e)$. The last statement of (iv) is Theorem~\ref{ch01:thm:notdeg} for the
+degrees alone, and Theorem~\ref{ch01:thm:interleave} with Remark~\ref{ch01:rem:seqcount} for
+degrees and multiplicities together.
+\end{proof}
+
+The division by $\prod_em(e)!$ is the usual correction for parallel arcs when Eulerian
+circuits are read as words (compare \cite{KSP}). Check~(S) verifies (ii) exhaustively: for every binary word of
+length $3$ to $10$ and $k=1,2,3$, $499$ spectra in all, the number of linear words with the
+spectrum equals $N\,|\K|\,\Loc/\prod_em(e)!$. In $97$ of them a periodic word has the
+spectrum and $|\K|\,\Loc/\prod_em(e)!$ is not an integer; for \texttt{AACCAACC} at $k=2$ it
+is $8\cdot1/16=\tfrac12$, the single reconstruction having $d(T)=2$.
 
 \section{Contraction, and a single repeat}\label{ch01:sec:repeat}
 
@@ -164,6 +216,21 @@ out-Laplacian is $r(I-N)$ with $N$ the nilpotent shift; $I-N$ is unimodular, so 
 cokernel is $(\Z/r)^{s-1}$.
 \end{proof}
 
+\begin{remark}[The group of a repeat counts labels, not sequences]\label{ch01:rem:repeatcount}
+In Theorem~\ref{ch01:thm:repeat} the $s-1$ spine arcs are $(k{+}1)$-mers of multiplicity $r$,
+and every other $(k{+}1)$-mer occurs once, because it begins or ends with a $k$-mer that
+occurs once. So $|\K|=r^{s-1}$, $\Loc=((r-1)!)^{s}$ and $\prod_em(e)!=(r!)^{s-1}$,
+and by Proposition~\ref{ch01:prop:decomp} the number of reconstructions is
+\[
+\frac{r^{s-1}\,((r-1)!)^{s}}{(r!)^{s-1}}=(r-1)!
+\]
+at every $k\le L$: the cyclic orders of the $r$ segments between the copies of $W$. The
+group $(\Z/r)^{L-k}$ grows as $k$ decreases and the number of reconstructions does not. It
+records how the $r$ labelled copies of the repeat are threaded through one another along its
+length, which no sequence sees. Chapter~\ref{chap:ch03} calls this summand length-driven, and
+the same cancellation applies to it there.
+\end{remark}
+
 \section{Two repeats: the group sees interleaving}\label{ch01:sec:interleave}
 
 Fix two distinct words $A,B$ of length $L$ and a circular sequence in which each occurs
@@ -173,8 +240,9 @@ occurrences can be arranged in three ways around the circle:
 \text{disjoint}\ A\,A\,B\,B,\qquad \text{nested}\ A\,B\,B\,A,\qquad
 \text{interleaved}\ A\,B\,A\,B.
 \]
-The $k$-mer spectra of the three sequences have identical multiplicity profiles, so
-$n_k$, the out-degree multiset, and hence $\Loc(G_k)$ agree. This is Theorem~\ref{ch01:thm:notdeg}'s
+The $k$-mers of the three sequences have identical multiplicity profiles, and so do their
+$(k{+}1)$-mers. So $n_k$, the out-degree multiset, $\Loc(G_k)$ and the divisor
+$\prod_em(e)!$ agree. This is Theorem~\ref{ch01:thm:notdeg}'s
 setting one level up, and the question is whether $\K$ can tell them apart.
 
 \begin{theorem}[Two repeats]\label{ch01:thm:interleave}
@@ -250,6 +318,21 @@ Theorem~\ref{ch01:thm:interleave} is its two-repeat case, and Chapter~\ref{chap:
 general.
 \end{remark}
 
+\begin{remark}[The interleaving bit counts sequences]\label{ch01:rem:seqcount}
+In all three arrangements every vertex of the compacted graph has out-degree $2$, so
+$\Loc=1$, and the $2s-2$ spine arcs are the only repeated $(k{+}1)$-mers, so
+$\prod_em(e)!=2^{2s-2}$. By Proposition~\ref{ch01:prop:decomp} the number of reconstructions is
+\[
+\frac{2^{2s-2}}{2^{2s-2}}=1\ \text{ (disjoint, nested)},\qquad
+\frac{2^{2s-1}}{2^{2s-2}}=2\ \text{ (interleaved)},
+\]
+at every $k\le L$. The summand $(\Z/2)^{2s-2}$ that the two repeats contribute separately is
+cancelled, as in Remark~\ref{ch01:rem:repeatcount}, and the one extra $\Z/2$ of the
+interleaved arrangement is exactly the ambiguity of the sequence: the two reconstructions
+are $A\,X\,B\,Y\,A\,Z\,B\,U$ and $A\,X\,B\,U\,A\,Z\,B\,Y$. The three arrangements have the
+same degrees and the same multiplicities, and $1$, $1$ and $2$ reconstructions (check~(S)).
+\end{remark}
+
 Check~(I) verifies the theorem three ways: on clean random sequence instances (the
 prediction is exact in every one), on the explicit compacted graphs (six branch vertices;
 connector multiplicities $\{1,1,1,1\}$ for disjoint and nested and $\{2,2\}$ for
@@ -312,7 +395,10 @@ of out-degree $3$), hence the same local factor $\Loc=2$, but
 \K(G_4(S_{\mathrm{lo}}))=\Z/2,\qquad
 \K(G_4(S_{\mathrm{hi}}))=(\Z/2)^{4}\oplus\Z/8 ,
 \]
-so that the numbers of reconstructions are $4$ and $256$. Explicit witnesses:
+of orders $2$ and $128$. The numbers of Eulerian circuits are $4$ and $256$. Two $5$-mers of
+$S_{\mathrm{lo}}$ and four of $S_{\mathrm{hi}}$ occur twice and the others once, so the
+divisors of Proposition~\ref{ch01:prop:decomp} are $4$ and $16$, and the numbers of
+reconstructions are $1$ and $16$. Explicit witnesses:
 \begin{center}\ttfamily\small
 \begin{tabular}{ll}
 $S_{\mathrm{lo}}$: & GAACGAGAGAAAAACACGTACCAGCGCGGGGGGCGGGACGGCAGGTGACGCTCTGGGAAG\\
@@ -322,12 +408,22 @@ $S_{\mathrm{hi}}$: & GCACAGGGTCCAGTCTGCGAACGCGCTACAGTCTGGGTTCAAGCGGTCCTCTGTGCATC
 \end{theorem}
 
 \begin{proof}
-Exact computation; check~(N).
+Exact computation; check~(N) for the groups and check~(S) for the reconstructions, which are
+also enumerated.
 \end{proof}
 
 \begin{corollary}\label{ch01:cor:insufficient}
-No function of the out-degree multiset of $G_k$ determines the number of reconstructions.
+No function of the out-degree multiset of $G_k$ determines the order of $\K(G_k)$ or the
+number of reconstructions. Nor does any function of the out-degree multiset and the
+multiset of multiplicities of the $(k{+}1)$-mers.
 \end{corollary}
+
+\begin{proof}
+The first statement is Theorem~\ref{ch01:thm:notdeg}. The two witnesses differ in their
+multiplicities, so for the second we use Theorem~\ref{ch01:thm:interleave} instead: the
+three arrangements of two repeats share both multisets, and have groups of order $2^{2s-2}$
+and $2^{2s-1}$ and $1$ and $2$ reconstructions (Remark~\ref{ch01:rem:seqcount}).
+\end{proof}
 
 In a randomised search over $1500$ sequences of length $60$ at $k\in\{4,5\}$, $67$ of the
 $98$ degree-classes containing more than one sequence contained more than one critical
@@ -349,25 +445,32 @@ Bacteriophage $\varphi$X174 (GenBank NC\_001422.1, $5386$ bp, circular) was the 
 genome ever sequenced. Its longest exact circular repeat has length $R=12$.
 Table~\ref{ch01:tab:phix} gives the critical-group spectrum around that scale. The compaction
 is dramatic: at $k=10$ the graph has $5339$ vertices and $47$ branch points, and the Smith
-normal form takes ten milliseconds. The group order at $k=10$, $4.4\times10^{12}$, is the
-global part of the number of $10$-mer reconstructions of the phage; it falls to $132$ at
-$k=11$, to $2$ at $k=12$, and the graph becomes a single cycle at $k=13=R+1$.
+normal form takes ten milliseconds. The group order at $k=10$ is $4.4\times10^{12}$; it
+falls to $132$ at $k=11$, to $2$ at $k=12$, and the graph becomes a single cycle at
+$k=13=R+1$. Every branch vertex at $k=10,11,12$ has out-degree $2$, so $\Loc=1$ and the
+group order is the number of labelled reconstructions. The last column of the table divides
+it by $\prod_em(e)!$, which is $2^{10}$, $2^{2}$ and $1$: the phage has $4\,305\,354\,316$
+reconstructions from its $11$-mers, $33$ from its $12$-mers, two from its $13$-mers and one
+from its $14$-mers. At $k=10$ the ten factors $2$ of the group are cancelled by the ten
+repeated $11$-mers, and what remains is the largest invariant factor.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{rrrrl}
+\begin{tabular}{rrrrlr}
 \toprule
-$k$ & $n_k$ & branch vertices & $|\K(G_k)|$ & invariant factors\\
+$k$ & $n_k$ & branch vertices & $|\K(G_k)|$ & invariant factors & reconstructions\\
 \midrule
-$\le9$ & $\le5233$ & $\ge146$ & --- & above the exact-SNF cap used here\\
-10 & 5339 & 47 & $4\,408\,682\,819\,584$ & $2^{8},\dots,4305354316$\\
-11 & 5376 & 10 & $132$ & $2,\ 66$\\
-12 & 5384 &  2 & $2$   & $2$\\
-13 & 5386 &  0 & $1$   & --- (single cycle)\\
+$\le9$ & $\le5233$ & $\ge146$ & --- & above the exact-SNF cap & ---\\
+10 & 5339 & 47 & $4\,408\,682\,819\,584$ & $2$ (ten times), $4\,305\,354\,316$ & $4\,305\,354\,316$\\
+11 & 5376 & 10 & $132$ & $2,\ 66$ & $33$\\
+12 & 5384 &  2 & $2$   & $2$ & $2$\\
+13 & 5386 &  0 & $1$   & --- (single cycle) & $1$\\
 \bottomrule
 \end{tabular}
 \caption{$\varphi$X174, NC\_001422.1. Branch vertices are the vertices of the compacted
-graph. All entries exact (check~(F)); the sequence file is distributed with the script and
+graph. The last column is the number of circular sequences with the $(k{+}1)$-mer spectrum of
+the phage, $|\K(G_k)|\Loc(G_k)/\prod_em(e)!$ (Proposition~\ref{ch01:prop:decomp}). All
+entries exact (checks~(F) and~(S)); the sequence file is distributed with the script and
 no network access is needed.}
 \label{ch01:tab:phix}
 \end{table}
@@ -409,12 +512,12 @@ examples live, and where inverted repeats would show up --- is exactly what such
 splitting discards. The tools that survive are the signed and $\Z/2$-voltage Laplacians
 \cite{Zas82,RT14}, with one caveat: reverse complementation reverses arc direction, so
 the passage to the bidirected graph is not a covering of digraphs and the covering theory
-of \cite{RT14} does not apply as it stands. Part~II starts from this point. (d) \emph{Errors and coverage.} We assume an exact $k$-mer spectrum
+of \cite{RT14} does not apply as it stands. Part~II starts from this point. (d) \emph{Errors and coverage.} We assume an exact spectrum
 with true multiplicities.
 
 \section{Verification}\label{ch01:sec:battery}
 
-The script \texttt{dbg\_sandpile.py} runs $30$ checks in about two minutes, all passing; its
+The script \texttt{dbg\_sandpile.py} runs $34$ checks in about two minutes, all passing; its
 output is archived as \texttt{dbg\_sandpile\_output.txt}. Arithmetic is exact except in the
 two rows marked \emph{sampled}.
 
@@ -426,7 +529,7 @@ key & check & \# & mode\\
 \midrule
 (T) & $\DB(\sigma,k{+}1)=L(\DB(\sigma,k))$; $|\K|=\sigma^{\sigma^{k}-k-1}$ & 8/8 & exact\\
 (L) & $\K(\DB(2,n))$ reproduces Levine \cite{Levine}, $n\le5$ & 4/4 & exact\\
-(E) & BEST \eqref{ch01:eq:best} against brute-force arc-rooted enumeration & 6/6 & exact\\
+(E) & BEST \eqref{ch01:eq:best} against brute-force enumeration of arc-rooted circuits & 6/6 & exact\\
 (R) & Theorem~\ref{ch01:thm:repeat}, $54$ parameter settings & 1/1 & exact\\
 (I) & Theorem~\ref{ch01:thm:interleave}: sequences, compacted graphs, symbolic SNF & 3/3 & exact\\
 (M) & Proposition~\ref{ch01:prop:three}: all $90$ circular words of three repeats, $s=1,2$ & 1/1 & exact\\
@@ -434,8 +537,9 @@ key & check & \# & mode\\
 (C) & collapse order: statistics; minimal binary witnesses & 2/2 & sampled / exact\\
 (P) & Lemma~\ref{ch01:lem:contract}: contraction and self-loops & 2/2 & exact\\
 (F) & Table~\ref{ch01:tab:phix}: $\varphi$X174 & 1/1 & exact\\
+(S) & Proposition~\ref{ch01:prop:decomp}: sequences against circuits, four families & 4/4 & exact\\
 \midrule
- & total & 30/30 & \\
+ & total & 34/34 & \\
 \bottomrule
 \end{tabular}
 \caption{The verification battery (\texttt{dbg\_sandpile.py}).}
@@ -447,7 +551,8 @@ key & check & \# & mode\\
 The classical inputs are the BEST theorem \cite{BEST,SmithTutte},
 Knuth's recursion \cite{Knuth} and the matrix--tree theorem for digraphs; the critical
 groups of complete de Bruijn graphs \cite{Levine,BidkhoriKishore,CHP} are used only as
-checks. Proposition~\ref{ch01:prop:decomp} is a reading of \eqref{ch01:eq:best}; the use of BEST to
+checks. Proposition~\ref{ch01:prop:decomp} is a reading of \eqref{ch01:eq:best} together with the
+standard correction for parallel arcs; the use of BEST to
 count genome reconstructions is due to \cite{KSP}. What we claim as new is
 Theorems~\ref{ch01:thm:repeat}, \ref{ch01:thm:interleave} and \ref{ch01:thm:notdeg} with
 Corollary~\ref{ch01:cor:insufficient}, and Lemma~\ref{ch01:lem:contract} with its use in

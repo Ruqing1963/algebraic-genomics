@@ -2,18 +2,22 @@
 
 === (V) the fast code path against the published phiX174 decomposition ===
      k=12  branch    2/2    chains   1/1   skeleton    1/1    sum(s-1)   1/1    K(Sk) matches   ok
+           chain steps: 0 word, 2 bubble;  0 repeated 13-mers, prod m! = 1;  circuits 2  ->  sequences 2
      k=11  branch   10/10   chains   2/2   skeleton    8/8    sum(s-1)   2/2    K(Sk) matches   ok
+           chain steps: 2 word, 0 bubble;  2 repeated 12-mers, prod m! = 4;  circuits 132  ->  sequences 33
      k=10  branch   47/47   chains   8/8   skeleton   37/37   sum(s-1)  10/10   K(Sk) matches   ok
+           chain steps: 10 word, 0 bubble;  10 repeated 11-mers, prod m! = 1024;  circuits 4408682819584  ->  sequences 4305354316
      k= 9  branch  146/146  chains  28/28  skeleton  110/110  sum(s-1)  36/36   K(Sk) matches   ok
+           chain steps: 36 word, 0 bubble;  47 repeated 10-mers, prod m! = 140737488355328;  circuits 2158430498940449846280121997876836255880183808  ->  sequences 15336571116651852593407468801536
   [ok]   (V) on phiX174 the fast path reproduces every published number of the companion chapter: branch vertices, chain count, skeleton size, length-driven exponent and the exact skeleton group at k = 9, 10, 11, 12   [4 values of k] [exact]
     genome 4641652 bp circular; 4390 annotated features
 
       k   distinct k-mers   branch   arcs    chains   skeleton   log10|K(Sk)|   log10|K|
-      150           4594348    23933   71237      107        115        49.7092    10488.89    [2s]
-      100           4588709    26631   79574      166        175        71.1074    11690.57    [2s]
-       75           4584636    28579   85595      243        261        99.7995    12563.08    [2s]
-       51           4579164    31011   93499      342        366       143.1732    13716.83    [2s]
-       31           4570869    34272  105055      683        870       393.7465    15350.54    [2s]
+      150           4594348    23933   71237      107        115        49.7092    10488.89    [3s]
+      100           4588709    26631   79574      166        175        71.1074    11690.57    [4s]
+       75           4584636    28579   85595      243        261        99.7995    12563.08    [4s]
+       51           4579164    31011   93499      342        366       143.1732    13716.83    [4s]
+       31           4570869    34272  105055      683        870       393.7465    15350.54    [5s]
   [ok]   (H) k-mer multiplicities: 64-bit hashing finds candidates, exact string comparison decides; no collision survives   [5 values of k] [exact]
   [ok]   (C) compacted graph is balanced with d+(v) = mult(v) (spot-checked on <=2000 vertices)   [5 values of k] [exact]
   [ok]   (B) maximal bundle chains found in one pass (Lemma 6 injectivity asserted)   [1541 chains] [exact]
@@ -76,7 +80,7 @@
 
 === (K) the arrangement group, exactly (skeletons of at most 200 vertices) ===
       k= 150: skeleton  115 vertices -> K(Sk) = (Z/2)^17 + (Z/3)^9 + (Z/4)^12 + (Z/5)^10 + (Z/7)^3 + (Z/8)^4 + (Z/9)^3 + (Z/16)^3 + Z/27 + (Z/32)^2 + Z/49 + Z/21308303   [0s]
-      k= 100: skeleton  175 vertices -> K(Sk) = (Z/2)^29 + (Z/3)^16 + (Z/4)^15 + (Z/5)^15 + (Z/7)^2 + (Z/8)^4 + (Z/9)^2 + (Z/16)^6 + Z/25 + Z/27 + (Z/32)^2 + Z/49 + Z/81 + Z/128 + Z/512 + Z/3448649   [0s]
+      k= 100: skeleton  175 vertices -> K(Sk) = (Z/2)^29 + (Z/3)^16 + (Z/4)^15 + (Z/5)^15 + (Z/7)^2 + (Z/8)^4 + (Z/9)^2 + (Z/16)^6 + Z/25 + Z/27 + (Z/32)^2 + Z/49 + Z/81 + Z/128 + Z/512 + Z/3448649   [1s]
       k=  75: skeleton  261 vertices -- beyond the exact range; |K(Sk)| = 10^99.80 (float LU)
       k=  51: skeleton  366 vertices -- beyond the exact range; |K(Sk)| = 10^143.17 (float LU)
       k=  31: skeleton  870 vertices -- beyond the exact range; |K(Sk)| = 10^393.75 (float LU)
@@ -88,9 +92,19 @@
    75 |  28579 |    243 |  261 | order 10^99.80 (261 vtx)          |            12463.28 |      12563.08 |               25132.01
    51 |  31011 |    342 |  366 | order 10^143.17 (366 vtx)         |            13573.65 |      13716.83 |               27624.76
    31 |  34272 |    683 |  870 | order 10^393.75 (870 vtx)         |            14956.79 |      15350.54 |               31748.76
-    (#reconstructions = |K(G_k)| * prod_v (d+(v)-1)!, the BEST theorem: the number of
-     circular sequences with exactly this k-mer spectrum, read as arc-rooted circuits.)
+    (the last column is |K(G_k)| * prod_v (d+(v)-1)!, the BEST theorem: the number of
+     Eulerian circuits of G_k with parallel arcs labelled -- NOT the number of sequences.)
+
+=== from circuits to sequences: divide by prod m(e)! over the repeated (k+1)-mers ===
+   k | chain steps: word / bubble | log10 word part | log10 bubble part | repeated (k+1)-mers | log10 prod m! | log10 #circuits | log10 #sequences
+  150 |             23803 / 15     |        10434.67 |              4.52 |               23886 |      20696.27 |        20735.14 |            38.88
+  100 |             26439 / 17     |        11614.35 |              5.12 |               26569 |      23256.36 |        23310.20 |            53.84
+   75 |             28295 / 23     |        12456.36 |              6.92 |               28488 |      25057.63 |        25132.01 |            74.37
+   51 |             30612 / 33     |        13563.72 |              9.93 |               30896 |      27518.48 |        27624.76 |           106.27
+   31 |             33351 / 51     |        14941.44 |             15.35 |               34056 |      31412.44 |        31748.76 |           336.33
+    (#sequences = #circuits / prod m(e)!: the number of circular sequences with exactly the
+     (k+1)-mer spectrum of the genome.  A word step of a chain is cancelled exactly.)
 
 === battery summary ===
   TOTAL 6/6 passed
-  elapsed 13s
+  elapsed 21s

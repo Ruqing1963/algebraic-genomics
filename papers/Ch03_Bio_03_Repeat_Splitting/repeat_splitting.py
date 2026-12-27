@@ -32,7 +32,7 @@ Groups are compared by elementary divisors.  Exact integer arithmetic throughout
 Run: python repeat_splitting.py   (a few minutes)
 """
 
-import sys, os, time, random, itertools, collections
+import sys, os, time, math, random, itertools, collections
 
 # _SIB_HELPER
 
@@ -428,6 +428,25 @@ def check_phix():
         ext[k] = (cn, chains, sn, Ks, pred)
         print(f"     {k:2d}   {cn:6d}     {chain_str:<36s} {sn:6d}   {gstr(Ks):<20s} "
               f"{gstr(tuple(pred)):<34s} {d_str}  {'ok' if good else 'MISMATCH'}")
+        # from circuits to sequences (Chapter 1, Proposition "Decomposition"): the Eulerian
+        # circuits of G_k, |K| prod (d-1)!, divided by prod m(e)! over the (k+1)-mers e
+        N = len(S)
+        SS = S + S[:k + 1]
+        circuits = 1
+        for x in pred:
+            circuits *= x
+        for c in collections.Counter(SS[i:i + k] for i in range(N)).values():
+            circuits *= math.factorial(c - 1)
+        mk1 = [c for c in collections.Counter(SS[i:i + k + 1] for i in range(N)).values() if c > 1]
+        den = 1
+        for c in mk1:
+            den *= math.factorial(c)
+        chain_order = 1
+        for r, s in chains:
+            chain_order *= r ** (s - 1)
+        print(f"            chain part of order {chain_order};  {len(mk1)} repeated {k+1}-mers, "
+              f"prod m! = {den};  circuits {circuits}  ->  sequences "
+              f"{circuits // den if circuits % den == 0 else f'{circuits}/{den}'}")
     row("F", "phiX174 k=10..12: K(G_k) computed directly equals the bundle-chain decomposition; "
              "k = 9 (146 branch vertices) becomes computable after contraction",
         "compacted graphs", EXACT, ok_all and 9 in ext)

@@ -24,12 +24,12 @@
       groups sharing one integer SNF:   {(0, 1, 1): [(2,), (3,)]}
       intersection-graph classes with more than one group: 0
     m=4: 630 words, 11 intersection graphs
-      groups sharing one F2-rank:       {2: [(2,), (2, 2), (2, 3), (3,), (4,), (5,)], 4: [(2, 2), (2, 2, 2), (2, 3), (5,)]}
-      groups sharing one integer SNF:   {(0, 0, 1, 1): [(2,), (3,), (4,), (5,)], (1, 1, 1, 1): [(2, 2), (2, 3), (5,)], (0, 1, 1, 2): [(2, 2), (2, 3)]}
+      groups sharing one F2-rank:       {4: [(2, 2), (2, 2, 2), (2, 3), (5,)], 2: [(2,), (2, 2), (2, 3), (3,), (4,), (5,)]}
+      groups sharing one integer SNF:   {(1, 1, 1, 1): [(2, 2), (2, 3), (5,)], (0, 0, 1, 1): [(2,), (3,), (4,), (5,)], (0, 1, 1, 2): [(2, 2), (2, 3)]}
       intersection-graph classes with more than one group: 0
     m=5: 22680 words, 34 intersection graphs
       groups sharing one F2-rank:       {4: [(2, 2), (2, 2, 2), (2, 2, 2, 2), (2, 2, 3), (2, 3), (2, 4), (2, 5), (5,), (7,), (8,), (9,), (11,)], 2: [(2,), (2, 2), (2, 3), (2, 4), (3,), (4,), (5,), (7,), (9,)]}
-      groups sharing one integer SNF:   {(0, 1, 1, 1, 1): [(2, 2), (2, 3), (2, 4), (2, 5), (5,), (7,), (8,), (9,), (11,)], (0, 0, 0, 1, 1): [(2,), (3,), (4,), (5,), (7,)], (0, 0, 1, 1, 2): [(2, 2), (2, 3), (2, 4), (9,)], (1, 1, 1, 1, 2): [(2, 2, 2), (2, 2, 3), (2, 5), (11,)], (0, 1, 1, 1, 3): [(2, 2, 2), (2, 2, 3)], (1, 1, 1, 1, 4): [(2, 2, 2, 2), (2, 2, 3)]}
+      groups sharing one integer SNF:   {(0, 1, 1, 1, 1): [(2, 2), (2, 3), (2, 4), (2, 5), (5,), (7,), (8,), (9,), (11,)], (0, 0, 0, 1, 1): [(2,), (3,), (4,), (5,), (7,)], (0, 0, 1, 1, 2): [(2, 2), (2, 3), (2, 4), (9,)], (0, 1, 1, 1, 3): [(2, 2, 2), (2, 2, 3)], (1, 1, 1, 1, 2): [(2, 2, 2), (2, 2, 3), (2, 5), (11,)], (1, 1, 1, 1, 4): [(2, 2, 2, 2), (2, 2, 3)]}
       intersection-graph classes with more than one group: 0
   [ok]   (D) r_i = 2: K(D_w) is NOT a function of the F2-rank nor of the integer Smith form of the unsigned intersection matrix; it is constant on interlace-graph classes for m <= 5 but NOT at m = 6 (Merino-Moffatt-Noble Rem. 6.7: Z/3+Z/6 vs Z/18); it equals coker(A + I) for the signed interlace matrix (their Thm 7.3)   [m = 3..5 exhaustive; 3 pairs at m = 6; 24543 words for A + I] [exact]
 
@@ -40,9 +40,13 @@
 === (F) phiX174: bundle-contract the compacted graph and read the skeleton ===
       k   compacted   chains (r,len)                       skeleton   K(skeleton)          K(G_k) from decomposition           direct
      12        2     1 chains, r in [2], sum(len-1) = 1        1   0                    Z/2                                Z/2  ok
+            chain part of order 2;  0 repeated 13-mers, prod m! = 1;  circuits 2  ->  sequences 2
      11       10     2 chains, r in [2], sum(len-1) = 2        8   Z/3 + Z/11           (Z/2)^2 + Z/3 + Z/11               (Z/2)^2 + Z/3 + Z/11  ok
+            chain part of order 4;  2 repeated 12-mers, prod m! = 4;  circuits 132  ->  sequences 33
      10       47     8 chains, r in [2], sum(len-1) = 10      37   Z/4 + Z/1076338579   (Z/2)^10 + Z/4 + Z/1076338579      (Z/2)^10 + Z/4 + Z/1076338579  ok
+            chain part of order 1024;  10 repeated 11-mers, prod m! = 1024;  circuits 4408682819584  ->  sequences 4305354316
       9      146     28 chains, r in [2], sum(len-1) = 36    110   (Z/2)^6 + (Z/4)^4 + Z/7 + Z/523 + Z/3779 + Z/5297 + Z/6561 + Z/7669 + Z/2707831823 (Z/2)^42 + (Z/4)^4 + Z/7 + Z/523 + Z/3779 + Z/5297 + Z/6561 + Z/7669 + Z/2707831823 (not computed)  ok
+            chain part of order 68719476736;  47 repeated 10-mers, prod m! = 140737488355328;  circuits 2158430498940449846280121997876836255880183808  ->  sequences 15336571116651852593407468801536
       8      401     65 chains                                  312   (skeleton too large)
   [ok]   (F) phiX174 k=10..12: K(G_k) computed directly equals the bundle-chain decomposition; k = 9 (146 branch vertices) becomes computable after contraction   [compacted graphs] [exact]
 
@@ -54,4 +58,4 @@
   (E)  2/2 passed
   (F)  1/1 passed
   TOTAL 7/7 passed
-  elapsed 29.3s
+  elapsed 39.5s

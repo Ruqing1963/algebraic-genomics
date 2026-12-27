@@ -2,13 +2,14 @@
 
 ### The Combinatorics of Sequence Reconstruction and Representation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22943487.svg)](https://doi.org/10.5281/zenodo.22943487)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25676722.svg)](https://doi.org/10.5281/zenodo.25676722)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Texts: CC BY 4.0](https://img.shields.io/badge/texts%20%26%20data-CC%20BY%204.0-lightgrey.svg)](LICENSE-CC-BY-4.0.md)
 [![Python 3.12 tested](https://img.shields.io/badge/python-3.12%20tested-informational.svg)](requirements.txt)
 
 **Ruqing Chen** · monograph, Papers Bio 1–19 · archived on Zenodo, DOI
-[10.5281/zenodo.22943487](https://doi.org/10.5281/zenodo.22943487) · released 24 September 2026
+[10.5281/zenodo.25676722](https://doi.org/10.5281/zenodo.25676722) · version 2.0.0, released 27 December 2026
+([what changed](CHANGELOG.md))
 
 > Exact Eulerian reconstruction, double-stranded spectral fibres, sandpile groups, and the
 > computational complexity of sequence space.
@@ -54,7 +55,7 @@ Checks = the chapter script's own battery (`TOTAL a/b passed` in its reference t
 
 | ch. | Part | paper | folder | core result | checks |
 |---:|:---:|---|---|---|:---:|
-| 1 | I | Bio 1 (XIV) | [`Ch01_Bio_01_Critical_Groups`](papers/Ch01_Bio_01_Critical_Groups) | BEST = local factor × \|𝒦(G_k)\|; equal degree data can give 4 vs 256 reconstructions; interleaving adds ℤ/2 | 30/30 quick |
+| 1 | I | Bio 1 (XIV) | [`Ch01_Bio_01_Critical_Groups`](papers/Ch01_Bio_01_Critical_Groups) | BEST = local factor × \|𝒦(G_k)\|; equal degree data can give 4 vs 256 Eulerian circuits and 1 vs 16 sequences; interleaving adds ℤ/2 | 34/34 quick |
 | 2 | I | Bio 2 (XV) | [`Ch02_Bio_02_Rotor_Routing`](papers/Ch02_Bio_02_Rotor_Routing) | 𝒦 acts simply transitively by rotor-routing; φX174 at *k*=12: 𝒦 = ℤ/2, two reconstructions one chip apart | 8/8 quick |
 | 3 | I | Bio 3 (XVI) | [`Ch03_Bio_03_Repeat_Splitting`](papers/Ch03_Bio_03_Repeat_Splitting) | 𝒦 ≅ ⊕(ℤ/r_c)^(ℓ_c−1) ⊕ 𝒦(Sk); two-copy skeleton = coker(A+I) of the interlace matrix | 7/7 quick |
 | 4 | I | Bio 4 (XVII) | [`Ch04_Bio_04_Multicopy_Repeats`](papers/Ch04_Bio_04_Multicopy_Repeats) | three-copy repeats have no pairwise presentation (ℤ/3 vs ℤ/4) | 4/4 quick |
@@ -116,7 +117,8 @@ snapshotted before a run and restored afterwards. Results go to `build_report.tx
 ```
 ├── README.md  LICENSE (MIT)  LICENSE-CC-BY-4.0.md  CITATION.cff  requirements.txt
 ├── build_all.py  Makefile       one-click build and verification (--quick / --full)
-├── monograph/                   AG_contents.tex/.pdf (contents and synthesis), AG_titlepage.tex/.pdf
+├── CHANGELOG.md                 what changed between releases
+├── monograph/                   AG_monograph.tex/.pdf (the bound volume) and chapters/, AG_contents.tex/.pdf
 ├── papers/<chapter>/            paper .tex/.pdf, verification script(s), reference transcript(s), input data
 ├── lib/pgl3_building.py         shared support module (from Paper 10 of the series)
 ├── code/generate_figures.py     the five overview figures
@@ -124,8 +126,10 @@ snapshotted before a run and restored afterwards. Results go to `build_report.tx
 └── figures/                     fig1–fig5 as PDF (vector) and PNG (300 dpi)
 ```
 
-The full bound volume `monograph/AG_monograph.pdf` is not in this release yet; its title page is
-`monograph/AG_titlepage.tex`.
+The bound volume is `monograph/AG_monograph.pdf`. Its chapters, `monograph/chapters/chNN.tex`, were
+converted from the papers and then revised. Where a chapter and its paper differ, the chapter is the
+current text: in version 2.0.0 this is the case for chapters 1, 2, 3 and 15 (see
+[`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Citation
 
@@ -135,8 +139,8 @@ The full bound volume `monograph/AG_monograph.pdf` is not in this release yet; i
   title     = {Algebraic Genomics: The Combinatorics of Sequence Reconstruction and Representation},
   publisher = {Zenodo},
   year      = {2026},
-  doi       = {10.5281/zenodo.22943487},
-  url       = {https://doi.org/10.5281/zenodo.22943487}
+  doi       = {10.5281/zenodo.25676722},
+  url       = {https://doi.org/10.5281/zenodo.25676722}
 }
 ```
 

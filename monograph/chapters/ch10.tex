@@ -190,7 +190,22 @@ definition, and it equals $2\varepsilon(G)$ in every case. So does the closure o
 moves of Conjecture~\ref{ch11:conj:gen}. The box points equal the Eulerian orientations in every case.}\label{ch10:tab:res}
 \end{table}
 
-Table~\ref{ch10:tab:res} shows a selection of the verified cases. In every case, the double cover of the
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_sharpP_reduction.pdf}
+\caption{The reduction on the octahedron, the sixth row of Table~\ref{ch10:tab:res}. \textbf{a}: the
+graph $G$, drawn with one of its $38$ Eulerian orientations. \textbf{b}: the genome of
+Section~\ref{ch10:sec:real}. It visits the palindromes $P_x$ in the order of an Eulerian circuit of $G$,
+with a spacer after each visit. Every content has multiplicity $1$, so a box point chooses $a$ or
+$\rho a$ in each orbit, which is an orientation of the corresponding edge. \textbf{c}: the $38$ Eulerian
+orientations $O$ sorted by their number of Eulerian circuits $\ec(O)$. The sum is
+$2\cdot16+16\cdot19+12\cdot20+8\cdot21=744=\#\DS(S,12)=2\,\varepsilon(G)$, with $\varepsilon(G)=372$
+(Theorem~\ref{ch10:thm:main}).}
+\label{ch10:fig:reduction}
+\end{figure}
+
+Table~\ref{ch10:tab:res} shows a selection of the verified cases, and Figure~\ref{ch10:fig:reduction}
+follows the construction on one of them. In every case, the double cover of the
 constructed genome, built from the definition, has exactly $n$ palindromic vertices, $|E|$ orbits of
 multiplicity $1$ and no self-complementary content. In check~(S), $4$-regular graphs with $n=4,\dots,8$
 give genomes of $240$--$480$ bp, linear in $|E|$. On them $\#\DS$ grows from $80$ to $6\,008$.

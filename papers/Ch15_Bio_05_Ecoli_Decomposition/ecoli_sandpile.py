@@ -318,9 +318,38 @@ def analyse(S, k):
     log_len = sum(e * math.log10(r) for r, e in length_driven.items())
     M = reduced_laplacian(sn, sa)
     log_sk = log10_order(M)
-    # BEST: #reconstructions from the k-mer spectrum = |K(G_k)| * prod_v (d+(v) - 1)!
+    # BEST: #Eulerian circuits (parallel arcs labelled) = |K(G_k)| * prod_v (d+(v) - 1)!
     log_local = sum(math.lgamma(len(ps)) for ps in G["occ"].values()) / math.log(10.0)
-    return dict(k=k, nv=nv, m=G["m"], n_distinct=G["n_distinct"], chains=chains, outd=outd,
+    # From circuits to sequences (Chapter 1, Proposition "Decomposition"): divide by prod m(e)!
+    # over the (k+1)-mers e.  A (k+1)-mer is repeated only if both of its k-mers are, i.e. only
+    # if it is a DIRECT arc of the compacted graph (two consecutive repeat positions); two direct
+    # arcs are the same (k+1)-mer iff they join the same two vertices.
+    R, N = G["positions"], len(S)
+    direct = collections.Counter()
+    for t, (u, v) in enumerate(arcs):
+        if (R[(t + 1) % len(R)] - R[t]) % N == 1:
+            direct[(u, v)] += 1
+    log_mult = sum(math.lgamma(c + 1) for c in direct.values()) / math.log(10.0)
+    # A chain step v -> w of multiplicity r is a WORD step if its r parallel arcs are r copies
+    # of one (k+1)-mer: its factor r of |K| and (r-1)! of the local factor are cancelled by the
+    # r! of that (k+1)-mer.  Otherwise the arcs are different unitigs between the same two
+    # repeated k-mers (a BUBBLE step), and nothing is cancelled.
+    word_steps = bubble_steps = 0
+    log_word = log_bubble = 0.0
+    for ch in chains:
+        r_ = outd[ch[0]]
+        closed = [(ch[-1], ch[0])] if all(v == ch[0] for u, v in arcs if u == ch[-1]) else []
+        for (a, b) in list(zip(ch, ch[1:])) + closed:
+            if direct.get((a, b), 0) == r_:
+                word_steps += 1
+                log_word += math.log10(r_)
+            else:
+                bubble_steps += 1
+                log_bubble += math.log10(r_)
+    return dict(log_mult=log_mult, word_steps=word_steps, bubble_steps=bubble_steps,
+                log_word=log_word, log_bubble=log_bubble,
+                n_rep_k1=sum(1 for c in direct.values() if c >= 2),
+                mults=sorted(c for c in direct.values() if c >= 2), k=k, nv=nv, m=G["m"], n_distinct=G["n_distinct"], chains=chains, outd=outd,
                 sn=sn, sa=sa, M=M, length_driven=length_driven, log_len=log_len, log_sk=log_sk,
                 log_local=log_local, K_sk=None, balanced=balanced, occ=G["occ"],
                 words=G["words"], secs=time.time() - t0)
@@ -367,6 +396,21 @@ def check_against_phix174():
               f"skeleton {r['sn']:4d}/{snE:<4d} sum(s-1) {ld:3d}/{ldE:<3d}  "
               f"K(Sk) {'matches' if KE is not None and Kgot == tuple(sorted(elementary(KE))) else 'n/a'}"
               f"   {'ok' if good else 'MISMATCH'}")
+        if Kgot is not None:
+            # circuits -> sequences, exactly: |K(Sk)| * prod r^(l-1) * prod (d-1)! / prod m(e)!
+            num = 1
+            for x in Kgot:
+                num *= x
+            for rr, e in r["length_driven"].items():
+                num *= rr ** e
+            for ps in r["occ"].values():
+                num *= math.factorial(len(ps) - 1)
+            den = 1
+            for c in r["mults"]:
+                den *= math.factorial(c)
+            print(f"           chain steps: {r['word_steps']} word, {r['bubble_steps']} bubble;  "
+                  f"{r['n_rep_k1']} repeated {k+1}-mers, prod m! = {den};  circuits {num}"
+                  f"  ->  sequences {num // den if num % den == 0 else f'{num}/{den}'}")
     row("V", "on phiX174 the fast path reproduces every published number of the companion "
              "chapter: branch vertices, chain count, skeleton size, length-driven exponent and "
              "the exact skeleton group at k = 9, 10, 11, 12",
@@ -494,8 +538,20 @@ def main():
         print(f"  {k:3d} | {r['nv']:6d} | {len(r['chains']):6d} | {r['sn']:4d} | {ks[:33]:33s} | "
               f"{r['log_len']:19.2f} | {r['log_len'] + r['log_sk']:13.2f} | "
               f"{r['log_len'] + r['log_sk'] + r['log_local']:22.2f}")
-    print("    (#reconstructions = |K(G_k)| * prod_v (d+(v)-1)!, the BEST theorem: the number of")
-    print("     circular sequences with exactly this k-mer spectrum, read as arc-rooted circuits.)")
+    print("    (the last column is |K(G_k)| * prod_v (d+(v)-1)!, the BEST theorem: the number of")
+    print("     Eulerian circuits of G_k with parallel arcs labelled -- NOT the number of sequences.)")
+
+    print("\n=== from circuits to sequences: divide by prod m(e)! over the repeated (k+1)-mers ===")
+    print("   k | chain steps: word / bubble | log10 word part | log10 bubble part | repeated (k+1)-mers"
+          " | log10 prod m! | log10 #circuits | log10 #sequences")
+    for k in KS:
+        r = res[k]
+        circ = r["log_len"] + r["log_sk"] + r["log_local"]
+        print(f"  {k:3d} | {r['word_steps']:17d} / {r['bubble_steps']:<6d} | {r['log_word']:15.2f} | "
+              f"{r['log_bubble']:17.2f} | {r['n_rep_k1']:19d} | {r['log_mult']:13.2f} | {circ:15.2f} | "
+              f"{circ - r['log_mult']:16.2f}")
+    print("    (#sequences = #circuits / prod m(e)!: the number of circular sequences with exactly the")
+    print("     (k+1)-mer spectrum of the genome.  A word step of a chain is cancelled exactly.)")
 
     print("\n=== battery summary ===")
     bad = [x for x in ROWS if not x[4]]

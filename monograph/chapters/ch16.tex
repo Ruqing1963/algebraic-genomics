@@ -146,6 +146,21 @@ elimination, dense Bareiss (skipped above $320$ vertices) and forced-arc contrac
 \paragraph{Scaling.} Table~\ref{ch16:tab:scale} runs the snarl order and the minimum-degree order modulo two
 primes on graphs of up to $39\,714$ vertices. They agree modulo both primes. The front stays at $8$ in
 snarl order and at $6$--$7$ in minimum-degree order, and the time per vertex is essentially constant.
+Figure~\ref{ch16:fig:snarl} shows a small graph of this family, its snarl tree and the scaling.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig5_snarl_schur.pdf}
+\caption{Elimination along the snarl tree. \textbf{a}: a synthetic genome graph with three snarls
+between the boundary vertices $b_0,b_1,b_2$ (blue), traversed by two haplotypes. The interior $I$ of
+the second snarl, with its nested bubble, is orange; the nested bubbles of the other two snarls are
+green. \textbf{b}: its snarl tree, a chain of three snarls, each with one nested bubble. The
+elimination order is a post-order: interiors before boundaries, children before parents.
+\textbf{c}: on this graph Proposition~\ref{ch16:prop:schur} reads
+$\det\Lt=\det\Lt_{II}\cdot\det(\Lt/\Lt_{II})=2\cdot64=128$. The curve is the time per vertex of
+Table~\ref{ch16:tab:scale}, for $3\,981$ to $39\,714$ vertices with the front at $8$.}
+\label{ch16:fig:snarl}
+\end{figure}
 
 \begin{table}[t]
 \centering\small

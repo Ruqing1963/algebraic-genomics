@@ -256,7 +256,7 @@ def figure1():
     fig.text(0.405, 0.93, "b  Repeat skeleton", fontsize=9, fontweight="bold")
     # (c) the torsor
     ax = fig.add_subplot(gs[2]); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-    for y, T, c in ((0.78, "{b}", cd), (0.30, "{d}", cb)):
+    for y, T, c in ((0.78, "{b}", cb), (0.30, "{d}", cd)):
         ax.add_patch(Rectangle((0.05, y - 0.09), 0.9, 0.18, color=GRID, lw=0))
         ax.text(0.09, y, f"$T_{T}$", va="center", fontsize=9, color=AQUA)
         ax.text(0.30, y, word(c), va="center", fontsize=7.2, family="monospace", color=INK)
@@ -312,10 +312,10 @@ def figure2():
         w = c12.words[v]
         pal_v = B12.rc(w) == w
         ax.add_patch(Circle(pos[v], 0.1, color=RED if pal_v else INK2, zorder=3))
-        ax.text(pos[v][0] * 1.33, pos[v][1] * 1.33, w[:6] + "\n" + w[6:], ha="center", va="center",
+        ax.text(pos[v][0] * 1.48, pos[v][1] * 1.48, w[:6] + "\n" + w[6:], ha="center", va="center",
                 fontsize=4.8, family="monospace", color=RED if pal_v else INK2)
-    ax.set_xlim(-1.6, 1.6); ax.set_ylim(-2.25, 1.6)
-    ax.text(0, -2.2, "solid $a$, dashed $\\rho a$ (same colour = one $\\rho$-orbit);\nred: palindromic vertex "
+    ax.set_xlim(-1.85, 1.85); ax.set_ylim(-2.5, 1.85)
+    ax.text(0, -2.45, "solid $a$, dashed $\\rho a$ (same colour = one $\\rho$-orbit);\nred: palindromic vertex "
             "$\\bar v=v$", ha="center", fontsize=6.5, color=INK2)
     ax.set_title("a  $\\phi$X174 double cover $D_{12}$", x=0.0)
     # (b) frontier profile
@@ -324,8 +324,9 @@ def figure2():
     ax.plot(range(1, len(wg) + 1), wg, color=BLUE, lw=1.6, label=f"greedy order (max {max(wg)})")
     istar = int(np.argmax(wg))
     ax.axvline(istar + 1, color=RED, lw=0.8, ls=(0, (3, 2)))
-    ax.set_xlabel("orbits eliminated\ngreedy: 2 481 687 900 box points,\n50 758 states, 8.4 s (Bio 12)", fontsize=7.5)
+    ax.set_xlabel("orbits eliminated\ngreedy: 2 481 687 900 box points,\n50 758 states, 8.4 s (Chapter 8)", fontsize=7.5)
     ax.set_ylabel("open vertices (frontier)")
+    ax.set_ylim(top=86)
     ax.legend(fontsize=6.8, loc="upper left")
     ax.grid(True, color=GRID, lw=0.6)
     ax.set_title("b  Frontier width, $k=10$", x=0.0)
@@ -426,8 +427,8 @@ def figure3():
     for x in range(Vn):
         ax.add_patch(Circle(Pp[x], 0.13, color=vc[x], zorder=3))
         ax.text(*Pp[x], str(x + 1), ha="center", va="center", color="white", fontsize=7, zorder=4)
-    ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.45, 1.25)
-    ax.text(0, -1.42, f"$G$ = octahedron, 4-regular;\none of its {len(ecs)} Eulerian orientations",
+    ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.95, 1.25)
+    ax.text(0, -1.92, f"$G$ = octahedron, 4-regular;\none of its {len(ecs)} Eulerian orientations",
             ha="center", fontsize=6.8, color=INK2)
     ax.set_title("a  A graph $G$", x=0.0)
     ax = fig.add_subplot(gs[1]); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)

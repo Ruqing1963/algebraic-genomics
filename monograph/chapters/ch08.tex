@@ -222,7 +222,21 @@ Immediate from Definition~\ref{ch08:def:front}: the vertices met by orbit $j$ ar
 $a_j$ and $\rho a_j$, and a vertex is open only between the first and last orbit meeting it.
 \end{proof}
 
-The hypothesis is the point. Table~\ref{ch08:tab:width} gives the widths.
+The hypothesis is the point. Table~\ref{ch08:tab:width} gives the widths, and
+Figure~\ref{ch08:fig:frontier} shows the two frontiers at $k=10$ step by step.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_double_cover.pdf}
+\caption{The double cover of $\phi$X174 and its frontier. \textbf{a}: $D_{12}$, with $7$ vertices and
+$14$ contents. Each colour is one $\rho$-orbit $\{a,\rho a\}$, drawn solid and dashed; the red vertex is
+the one palindromic $12$-mer. \textbf{b}: the number of open vertices at $k=10$ as the $111$ orbits
+are eliminated, in the order of the genome (maximum $62$) and in the greedy order (maximum $26$); the
+dashed line marks the widest step of the greedy order. \textbf{c}: the double cover at $k=10$
+($125$ vertices) at that step, the $46$th: the $26$ open vertices in red, the eliminated orbits dark,
+those not yet reached grey.}
+\label{ch08:fig:frontier}
+\end{figure}
 
 \begin{table}[t]
 \centering

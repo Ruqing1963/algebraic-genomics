@@ -72,6 +72,20 @@
      13   5386      0      0   1                   []   (single cycle)
   [ok]   (F) phiX174: R = 12, collapse at k* = 13 (= R+1), |K(G_10)| = 4408682819584, 99% vertex reduction   [5386 bp] [exact]
 
+=== (S) from Eulerian circuits to sequences: divide by prod m(e)! ===
+    499 spectrum classes of binary words, N = 3..10, k = 1, 2, 3; in 97 of them |K| Loc / prod m! is not an integer (a periodic word is in the class)
+  [ok]   (S) #linear words with the (k+1)-mer spectrum of S = N |K| prod(d-1)! / prod m(e)!   [499 classes, exhaustive] [exact]
+    W_LO: 4 circuits / prod m! = 4  ->  1 sequence(s); brute force 1
+    W_HI: 256 circuits / prod m! = 16  ->  16 sequence(s); brute force 16
+  [ok]   (S) the witnesses of (N) have 1 and 16 circular sequences with their 5-mer spectrum   [formula = enumeration] [exact]
+  [ok]   (S) a single repeat of multiplicity r has (r-1)! sequences at every k <= L; two repeats have 1, 1, 2 (disjoint, nested, interleaved)   [16 + 5 parameter settings] [exact]
+      k   |K| prod(d-1)!       prod m(e)!   sequences with the (k+1)-mer spectrum
+     10   4408682819584      1024         4305354316
+     11   132                4            33
+     12   2                  1            2
+     13   1                  1            1
+  [ok]   (S) phiX174: 4305354316, 33, 2, 1 circular sequences with its 11-, 12-, 13-, 14-mer spectrum   [5386 bp] [exact]
+
 === battery summary ===
   (T)  8/8 passed
   (L)  4/4 passed
@@ -83,5 +97,6 @@
   (C)  2/2 passed
   (P)  2/2 passed
   (F)  1/1 passed
-  TOTAL 30/30 passed
-  elapsed 105.5s
+  (S)  4/4 passed
+  TOTAL 34/34 passed
+  elapsed 93.8s

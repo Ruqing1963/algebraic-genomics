@@ -10,35 +10,41 @@ this book every vertex of $G_k$ satisfies $d^{+}(v)=d^{-}(v)=\operatorname{mult}
 a vertex survives unitig contraction \emph{if and only if its $k$-mer is repeated}. The
 $4.6$-million-vertex graph is therefore never built; the compacted graph is read off the
 repeated $k$-mers directly, and the whole pipeline runs in about $13$ seconds. Three
-findings. \emph{One:} the irreducible part of the ambiguity of a $4.6$\,Mbp genome is a
-digraph on $115$ vertices at $k=150$ --- the chain $4\,641\,652\to23\,933\to115$ --- and
+findings. \emph{One:} the skeleton of a $4.6$\,Mbp genome is a
+digraph on $115$ vertices at $k=150$ --- the chain $4\,594\,348\to23\,933\to115$ --- and
 its group is computed exactly. \emph{Two:} the splitting is extremely lopsided; at
-$k=150$ the length-driven summand has order $10^{10439}$ and the arrangement summand
-$10^{49.7}$, so $99.5\%$ of the exponent is removable by longer $k$-mers and $0.5\%$ is
-removable by no $k$ at all, while the irreducible part still grows by $10^{344}$ as $k$
-falls to $31$. \emph{Three:} the seven ribosomal operons do \emph{not} form a
+$k=150$ the chain summand has order $10^{10439}$ and the skeleton summand
+$10^{49.7}$. Almost all of the chain summand counts labels and not sequences: $23\,803$
+of its $23\,818$ steps are repeated $151$-mers, and the division that turns Eulerian
+circuits into sequences cancels them exactly. The genome has $10^{20735}$ Eulerian circuits
+and $10^{38.9}$ reconstructions from its $151$-mers; at $k=31$ it has $10^{336.3}$.
+\emph{Three:} the seven ribosomal operons do \emph{not} form a
 multiplicity-seven repeat family, at any $k$. Five lie on one strand and two on the
 other, and the single-strand theory of Part~I sees a repeat only between co-oriented
 copies; the two minus-strand operons give the longest clean spine in the genome
 ($4030$\,bp at $k=150$) and the five plus-strand ones a separate, fragmented family. This
 is a quantitative measure of what a strand-aware theory has to supply, and the double cover of
 Chapter~\ref{chap:ch05} supplies it. Six checks,
-all exact, including a rerun of the whole fast pipeline against the phage
+exact except for three determinants and the logarithms of the counts, which are in floating
+point, including a rerun of the whole fast pipeline against the phage
 decomposition of Chapter~\ref{chap:ch03}.
 \end{chaptersummary}
 
 \section{Introduction}\label{ch15:sec:intro}
 
 For a circular sequence $S$, $G_k(S)$ is the de Bruijn multigraph of
-Section~\ref{ch01:sec:setting}; by the BEST theorem the number of reconstructions of $S$ from its
-$k$-mer spectrum is $|\K(G_k)|\prod_v(d^{+}(v)-1)!$ (Proposition~\ref{ch01:prop:decomp}), and the
+Section~\ref{ch01:sec:setting}; by the BEST theorem the number of Eulerian circuits of $G_k$ is
+$|\K(G_k)|\prod_v(d^{+}(v)-1)!$, the number of reconstructions of $S$ is that number divided by
+$\prod_em(e)!$ over the $(k{+}1)$-mers $e$ (Proposition~\ref{ch01:prop:decomp}), and the
 splitting theorem (Theorem~\ref{ch03:thm:split}) writes
 \[
 \K\bigl(G_k(S)\bigr)\;\cong\;\bigoplus_{\text{chains }c}(\Z/r_c)^{\,\ell_c-1}
 \;\oplus\;\K(\Sk),
 \]
-a \emph{length-driven} summand that longer $k$-mers remove and an \emph{arrangement}
-summand, the sandpile group of the repeat-adjacency skeleton, that no $k$ removes.
+a \emph{chain} summand and the sandpile group of the repeat-adjacency skeleton. For clean
+repeats the chain summand is length-driven and is cancelled exactly by the divisor
+(Corollary~\ref{ch03:cor:seq}); in a real genome a few chain steps are not repeated
+$(k{+}1)$-mers and are not cancelled (Remark~\ref{ch03:rem:bubble}).
 Part~I computed everything on $\varphi$X174, $5386$\,bp. The question this chapter
 answers is what the decomposition looks like on a genome three orders of magnitude
 larger.
@@ -49,8 +55,8 @@ long-read assembler Flye \cite{PTT,Flye}; the repeat content of \emph{E.\ coli} 
 seven \emph{rrn} operons, some fifty IS elements in a dozen families, several hundred
 REP/BIME palindromic elements --- has been catalogued since the genome was published
 \cite{Blattner}. What is new here is not the repeat catalogue but the algebra attached to
-it: the exact invariant factors of the arrangement group, and the exact split between the
-part of the ambiguity that a longer read length removes and the part it cannot.
+it: the group of the skeleton, the exact split of the group into its chain part and its
+skeleton part, and the number of sequences that share the genome's spectrum.
 
 \section{\texorpdfstring{Why a 4.6\,Mbp genome is tractable}{Why a 4.6 Mbp genome is tractable}}\label{ch15:sec:scaling}
 
@@ -73,7 +79,7 @@ constructing $G_k$: let $R=(p_1<\cdots<p_m)$ be the positions at which a repeate
 starts. Then the compacted multidigraph has one vertex per distinct repeated $k$-mer and
 one arc $S[p_t..p_t{+}k)\to S[p_{t+1}..p_{t+1}{+}k)$ for each $t$ cyclically, because the
 walk leaving a branch vertex runs through unique $k$-mers until the next repeat position.
-For \emph{E.\ coli} this replaces $4\,641\,652$ vertices by between $23\,933$ and
+For \emph{E.\ coli} this replaces some $4.6$ million vertices by between $23\,933$ and
 $34\,272$ (Table~\ref{ch15:tab:main}), and the decomposition of Chapter~\ref{chap:ch03} then runs in one
 pass, since the chain-step relation is a partial injection (Lemma~\ref{ch03:lem:canon}).
 
@@ -133,29 +139,73 @@ factored in any case.}
 \begin{remark}[The shape of the answer]\label{ch15:rem:shape}
 Three things are worth reading off Table~\ref{ch15:tab:main}.
 
-\emph{The skeleton is small.} At $k=150$ the entire arrangement ambiguity of a
-$4.6$\,Mbp genome is carried by a digraph on $115$ vertices: $4\,641\,652\to23\,933$ by
-unitig contraction, $23\,933\to115$ by bundle-chain contraction. The second step is the
-one the theory supplies, and it is the larger reduction in proportion.
+\emph{The skeleton is small.} At $k=150$ the skeleton of a
+$4.6$\,Mbp genome is a digraph on $115$ vertices: $4\,594\,348\to23\,933$ by
+unitig contraction, $23\,933\to115$ by bundle-chain contraction.
 
-\emph{The split is lopsided.} At $k=150$ the length-driven summand has order
-$10^{10439.18}$ and the arrangement summand $10^{49.71}$: $99.53\%$ of the exponent of
-$|\K(G_{150})|$ is removable by reading longer $k$-mers, and $0.47\%$ is not removable by
-any $k$. The percentage is not the interesting part --- $10^{49.7}$ is still an enormous
-number of globally distinct threadings, and it is the part that only long reads, mate
-pairs or a reference can resolve.
+\emph{The split is lopsided.} At $k=150$ the chain summand has order
+$10^{10439.18}$ and the skeleton summand $10^{49.71}$: $99.53\%$ of the exponent of
+$|\K(G_{150})|$ is in the chains.
 
-\emph{The irreducible part grows fast as $k$ falls.} From $k=150$ to $k=31$ the
-arrangement summand grows from $10^{49.71}$ to $10^{393.75}$, a factor of $10^{344}$,
-while the skeleton grows from $115$ to $870$ vertices. Shortening the read length does
-not merely leave more length-driven ambiguity; it creates genuinely new arrangement
-ambiguity, because repeats shorter than the old $k$ enter the graph and connect parts of
-the skeleton that were previously unrelated.
+\emph{The skeleton group grows fast as $k$ falls.} From $k=150$ to $k=31$ its order
+grows from $10^{49.71}$ to $10^{393.75}$, a factor of $10^{344}$,
+while the skeleton grows from $115$ to $870$ vertices. Repeats shorter than the old $k$
+enter the graph and connect parts of the skeleton that were previously unrelated.
 \end{remark}
 
-By the BEST theorem the number of circular sequences with exactly the $k$-mer spectrum of
-this genome is $|\K(G_k)|\prod_v(d^{+}(v)-1)!$, which is $10^{20735.14}$ at $k=150$ and
-$10^{31748.76}$ at $k=31$.
+\section{From circuits to sequences}\label{ch15:sec:seq}
+
+By the BEST theorem $G_k$ has $|\K(G_k)|\prod_v(d^{+}(v)-1)!$ Eulerian circuits, which is
+$10^{20735.14}$ at $k=150$ and $10^{31748.76}$ at $k=31$. This is not the number of
+genomes. A circuit distinguishes the parallel arcs of a repeated $(k{+}1)$-mer and a
+sequence does not, and by Proposition~\ref{ch01:prop:decomp} the number of circular
+sequences with exactly the $(k{+}1)$-mer spectrum of the genome is the number of circuits
+divided by $\prod_em(e)!$. Every reconstruction is primitive, because some $(k{+}1)$-mer
+occurs once. A $(k{+}1)$-mer is repeated only if both of its $k$-mers are, so the divisor
+is read off the compacted graph: the repeated $(k{+}1)$-mers are its arcs between two
+repeat positions that are consecutive on the genome. Table~\ref{ch15:tab:seq} gives the
+result.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{rrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{chain steps} & \multicolumn{2}{c}{$\log_{10}$ of their part of $|\K|$} & repeated & & \\
+$k$ & word & bubble & word & bubble & $(k{+}1)$-mers & $\log_{10}\prod_em(e)!$ & $\log_{10}$ sequences\\
+\midrule
+150 & 23\,803 & 15 & 10\,434.67 & 4.52 & 23\,886 & 20\,696.27 & \textbf{38.88}\\
+100 & 26\,439 & 17 & 11\,614.35 & 5.12 & 26\,569 & 23\,256.36 & 53.84\\
+ 75 & 28\,295 & 23 & 12\,456.36 & 6.92 & 28\,488 & 25\,057.63 & 74.37\\
+ 51 & 30\,612 & 33 & 13\,563.72 & 9.93 & 30\,896 & 27\,518.48 & 106.27\\
+ 31 & 33\,351 & 51 & 14\,941.44 & 15.35 & 34\,056 & 31\,412.44 & 336.33\\
+\bottomrule
+\end{tabular}
+\caption{From Eulerian circuits to sequences. A chain step is a \emph{word} step if its $r$
+parallel arcs are $r$ copies of one $(k{+}1)$-mer, and a \emph{bubble} step if they are
+different unitigs between the same two repeated $k$-mers. The last column is the number of
+circular sequences with the $(k{+}1)$-mer spectrum of the genome. Counts exact; logarithms
+in floating point.}
+\label{ch15:tab:seq}
+\end{table}
+
+\begin{remark}[What the chain summand counts]\label{ch15:rem:labels}
+At $k=150$ the chains have $23\,818$ steps. $23\,803$ of them are word steps. Each
+contributes a factor $r$ to $|\K(G_k)|$, a factor $(r-1)!$ to the local factor and a factor
+$r!$ to the divisor, and the three cancel (Corollary~\ref{ch03:cor:seq}). So
+$10^{10434.67}$ of the $10^{10439.18}$ in the chain summand is the threading of labelled
+copies along the repeats, which no sequence sees, and it is wrong to read it as an
+ambiguity that longer $k$-mers remove: it was never an ambiguity of the genome. The other
+$15$ steps are bubbles, each a pair of different segments between the same two
+repeated $k$-mers. They contribute $10^{4.52}$, and that factor does count sequences
+(Remark~\ref{ch03:rem:bubble}).
+
+The order of the skeleton group is not the number of sequences either. The skeleton keeps
+$83$ repeated $151$-mers that are not chain steps, and their factorials, set against the
+local factor of the skeleton, bring the count down: $10^{49.71}$ for the group, $10^{4.52}$
+for the bubbles, and a net $10^{-15.35}$ for the local factor and the remaining divisor
+give $10^{38.88}$ reconstructions. This is the number that long reads, mate pairs or a
+reference have to resolve at $k=150$. It grows to $10^{336.33}$ at $k=31$.
+\end{remark}
 
 \section{The ribosomal operons, and a correction}\label{ch15:sec:rrna}
 
@@ -228,24 +278,29 @@ key & check & mode\\
 Check~(V) deserves a word. The pipeline used here is not the one used in Chapter~\ref{chap:ch03}: it
 never builds $G_k$, it contracts chains in a single pass instead of iteratively, and it
 takes the Smith form $p$-adically instead of by Euclidean elimination. Run on
-$\varphi$X174 it returns, at $k=9,10,11,12$, the same branch counts ($2$, $10$, $47$,
+$\varphi$X174 it returns, at $k=12,11,10,9$, the same branch counts ($2$, $10$, $47$,
 $146$), chain counts ($1$, $2$, $8$, $28$), skeleton sizes ($1$, $8$, $37$, $110$),
-length-driven exponents and the same exact skeleton groups --- including
-$\Z/4\oplus\Z/1076338579$ at $k=10$ and the seventeen elementary divisors at $k=9$. Three
+chain exponents and the same exact skeleton groups --- including
+$\Z/4\oplus\Z/1076338579$ at $k=10$ and the seventeen elementary divisors at $k=9$ --- and
+the same numbers of sequences as Table~\ref{ch03:tab:phix}, by the method of
+Section~\ref{ch15:sec:seq}. Three
 independent implementations of the same theorem agreeing on a genome is the only
 protection available when the target genome is too large to check by any other route.
 
 \section{Scope}\label{ch15:sec:scope}
 
 \emph{Exact.} Every structural quantity --- repeated $k$-mers, branch counts, the multiset
-of $(r_c,\ell_c)$, skeleton sizes, genomic coordinates, the length-driven summand --- is
+of $(r_c,\ell_c)$, skeleton sizes, genomic coordinates, the chain summand, the repeated
+$(k{+}1)$-mers and their multiplicities --- is
 exact integer work, as is $\K(\Sk)$ at $k=150$ and $k=100$ and the location of every repeat
 family against the feature table.
 
 \emph{Numeric.} $\log_{10}|\K(\Sk)|$ at $k=75,51,31$ is a float LU determinant
 (\texttt{slogdet}) of a $260$- to $869$-dimensional matrix; the relative error in the
 logarithm is at the level of machine precision times the dimension, but it is not an
-exact integer and is not claimed to be.
+exact integer and is not claimed to be. The last two columns of Table~\ref{ch15:tab:seq} are
+sums of logarithms of factorials in floating point, and the last is a difference of two
+numbers near $2\times10^{4}$; it is reliable to the two decimals shown.
 
 \emph{Single-strand.} As in Part~I; Chapter~\ref{chap:ch05} lifts the restriction. Section~\ref{ch15:sec:rrna} is the
 measurement of what that costs here.

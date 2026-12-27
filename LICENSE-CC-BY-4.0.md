@@ -8,7 +8,7 @@ licensed under the **Creative Commons Attribution 4.0 International** licence (C
 <https://creativecommons.org/licenses/by/4.0/legalcode>).
 
 Attribution: *Ruqing Chen, Algebraic Genomics: The Combinatorics of Sequence Reconstruction and
-Representation, Zenodo (2026), doi:10.5281/zenodo.22943487.* The Spectral Fibres paper is joint
+Representation, Zenodo (2026), doi:10.5281/zenodo.25676722.* The Spectral Fibres paper is joint
 work with Zhengyi Chen and should be attributed to both authors.
 
 All source code (`*.py`, `build_all.py`, `Makefile`, `lib/`) is licensed under the MIT License

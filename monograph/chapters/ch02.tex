@@ -2,8 +2,8 @@
 % Source paper: Bio 2
 \chapter[The sandpile group as a coordinate system]{The sandpile group as a coordinate system on genome reconstructions}\label{chap:ch02}
 \begin{chaptersummary}
-The reconstructions of a circular genome from its $k$-mer spectrum are the Eulerian
-circuits of its de Bruijn multigraph $G$, and by the BEST theorem they correspond
+The reconstructions of a circular genome from its spectrum are spelled by the Eulerian
+circuits of its de Bruijn multigraph $G$, and by the BEST theorem the circuits correspond
 bijectively to pairs (spanning arborescence, choice of exit order at every branch vertex).
 The sandpile group $\K(G)$ acts simply transitively on the arborescences by rotor-routing
 (Holroyd, Levine, M\'esz\'aros, Peres, Propp and Wilson), whose proof of BEST is itself a
@@ -15,20 +15,26 @@ exhibit the moves, verify the torsor structure and the bijection on assembly gra
 exhaustive enumeration, and show that the classical uniform sampler of Eulerian circuits
 --- known since Altschul and Erickson (1985) and implemented in uShuffle --- is the torsor
 in Smith-normal-form coordinates, which is what makes the distance between two samples
-computable. The centrepiece is a real genome: for bacteriophage $\varphi$X174 the $12$-mer
-spectrum leaves exactly one global choice, $\K=\Z/2$; the two reconstructions are
+computable. The group acts on circuits with labelled arcs. Where a $(k{+}1)$-mer is
+repeated, several circuits spell one sequence, and the action does not descend to
+sequences; where none is repeated, circuits and sequences are the same. The centrepiece is
+a real genome of the second kind: for bacteriophage $\varphi$X174 at $k=12$ the spectrum,
+which is the set of its $13$-mers, leaves exactly one global choice, $\K=\Z/2$; the two
+reconstructions are
 exhibited, they are $A\,X\,B\,Y\,A\,Z\,B\,U$ and $A\,X\,B\,U\,A\,Z\,B\,Y$ for two interleaved
 repeated $12$-mers, and a single chip exchanges the $433$ and $181$ bp segments. This is
 the $\Z/2$ of the interleaving theorem of Chapter~\ref{chap:ch01}, realised in the first
-genome ever sequenced. Seven checks, exact except the two sampling rows.
+genome ever sequenced. Eight checks, exact except the two sampling rows.
 \end{chaptersummary}
 
 \section{Introduction}\label{ch02:sec:intro}
 
-Chapter~\ref{chap:ch01} showed that the number of reconstructions of a circular
-sequence from its $k$-mer spectrum factors, by the BEST theorem, into a local part
+Chapter~\ref{chap:ch01} showed that the number of labelled reconstructions of a circular
+sequence, the Eulerian circuits of $G_k$, factors by the BEST theorem into a local part
 $\prod_v(d^+(v)-1)!$ determined by branch statistics and a global part $|\K(G_k)|$, the
-order of the sandpile group, which branch statistics do not determine; and that the group
+order of the sandpile group, which branch statistics do not determine; that the number of
+reconstructions is this product divided by $\prod_em(e)!$
+(Proposition~\ref{ch01:prop:decomp}); and that the group
 structure of $\K(G_k)$ records repeat length, multiplicity and interleaving. This chapter is
 about the group itself rather than its order: what does the group \emph{do} to the set of
 reconstructions?
@@ -54,13 +60,13 @@ itself is the ``Eulerian walkers'' model of Priezzhev et al.\ \cite{PDDK}.
 \end{itemize}
 
 \paragraph{What is here.} We compose these into a statement about assembly
-(Theorem~\ref{ch02:thm:torsor}): the set of reconstructions, modulo the local exit choices, is
-a torsor for $\K(G)$. Consequences: a chip placed on a $k$-mer is an explicit
+(Theorem~\ref{ch02:thm:torsor}): the set of labelled reconstructions, modulo the local exit
+choices, is a torsor for $\K(G)$. Consequences: a chip placed on a $k$-mer is an explicit
 rearrangement between two candidate genomes (Section~\ref{ch02:sec:moves}); the difference of
 two candidates is a group element, computable as a chip word; and the classical uniform
 sampler is the torsor written in Smith-normal-form coordinates
 (Section~\ref{ch02:sec:sampling}). Section~\ref{ch02:sec:phix} applies this to $\varphi$X174, where
-the $12$-mer spectrum leaves one binary choice and we show what that choice is.
+the spectrum at $k=12$ leaves one binary choice and we show what that choice is.
 
 \paragraph{What we do not claim.} Not the torsor theorem, which is \cite[\S3]{HLMPPW}; not
 the bijection between tours and (arborescence, rotor order), which is \cite[Cor.~4.10]{HLMPPW}
@@ -73,7 +79,7 @@ with rearrangement, and the $\varphi$X174 computation.
 
 $S$ is a circular sequence and $G=G_k(S)$ its de Bruijn multigraph, as in
 Section~\ref{ch01:sec:setting}; $\Rec(G)$ denotes the set of arc-rooted Eulerian circuits, the
-reconstructions in the convention of Remark~\ref{ch01:rem:convention}. Fix a sink $s\in V$ and let $\Arb(G)$ be the set of
+labelled reconstructions of Remark~\ref{ch01:rem:convention}. Fix a sink $s\in V$ and let $\Arb(G)$ be the set of
 spanning arborescences oriented toward $s$; for balanced $G$ the count $|\Arb(G)|$ and the
 group $\K(G)=\coker\Delta^{\mathsf T}$ do not depend on $s$ \cite[Lem.~4.12]{HLMPPW}.
 Here $\Delta=D^{+}-A$ is the out-Laplacian with the row and column of $s$ deleted; its
@@ -108,11 +114,28 @@ Let $G$ be the de Bruijn multigraph of a circular sequence. Then
 next unused out-arc in the cyclic order $\rho_v$ with the tree arc of $T$ last'' is a
 bijection from pairs (arborescence, exit orders) onto $\Rec(G)$
 {\rm\cite[Cor.~4.10]{HLMPPW}};
-\item[(iii)] consequently $\Rec(G)/\!\sim$, the reconstructions modulo the local exit
-choices, is a $\K(G)$-torsor: after fixing one reconstruction, every other one is labelled
-by a unique group element, and $|\Rec(G)|=|\K(G)|\cdot\prod_v(d^+(v)-1)!$.
+\item[(iii)] consequently $\Rec(G)/\!\sim$, the labelled reconstructions modulo the local
+exit choices, is a $\K(G)$-torsor: after fixing one of them, every other one is labelled
+by a unique group element, and $|\Rec(G)|=|\K(G)|\cdot\prod_v(d^+(v)-1)!$. Here two circuits
+are equivalent, $\sim$, when the bijection of (ii) gives them the same arborescence.
 \end{enumerate}
 \end{theorem}
+
+\begin{remark}[Circuits and sequences]\label{ch02:rem:labels}
+The torsor is a statement about $\Rec(G)$, in which parallel arcs are distinguished. The
+map from $\Rec(G)$ to sequences forgets the labels, and by
+Proposition~\ref{ch01:prop:decomp} a primitive sequence is spelled by $\prod_em(e)!$
+circuits. So when some $(k{+}1)$-mer is repeated, different elements of the torsor can
+spell the same sequence, and $\K(G)$ does not act on the set of sequences. The example of
+Section~\ref{ch02:sec:moves} shows this: it has $288$ circuits, $12$ arborescences and $9$
+sequences. When no $(k{+}1)$-mer is repeated the map is a bijection, the torsor is a torsor
+of sequences modulo exit orders, and every statement below is a statement about genomes.
+This is the case of $\varphi$X174 at $k=12$ (Section~\ref{ch02:sec:phix}), and of any
+genome at a $k$ at which the repeats of length $k$ do not extend to length $k+1$. The
+bijection of (ii), and with it the relation $\sim$ and the action on reconstructions,
+depends on the sink and on the arc at which circuits are rooted; only the isomorphism
+class of $\K(G)$ does not.
+\end{remark}
 
 The theorem is a composition of two results of \cite{HLMPPW}; what we add is (iii) as a
 statement about genomes, and the two verifications of Section~\ref{ch02:sec:battery}: check~(A)
@@ -132,6 +155,26 @@ structure of a finite abelian group, given explicitly by the Smith normal form o
 out-Laplacian.
 \end{remark}
 
+Figure~\ref{ch02:fig:torsor} shows the smallest case in which the torsor is not a point: two
+interleaved two-copy repeats, the configuration $A\,X\,B\,Y\,A\,Z\,B\,U$ that
+Section~\ref{ch02:sec:phix} finds in $\varphi$X174.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_sandpile_torsor.pdf}
+\caption{The torsor of Theorem~\ref{ch02:thm:torsor} on two interleaved repeats. \textbf{a}: the
+circular sequences $S=R_1\,a\,R_2\,b\,R_1\,c\,R_2\,d$ and $S'=R_1\,a\,R_2\,d\,R_1\,c\,R_2\,b$ have the
+same $k$-mers; in the notation of the text, $R_1,R_2$ are $A,B$ and $a,b,c,d$ are $X,Y,Z,U$.
+\textbf{b}: their common graph after the unique segments are contracted to arcs (the repeat skeleton
+of Chapter~\ref{chap:ch03}), with sink $R_1$. The rotor at $R_2$ alternates between its two out-arcs
+$b$ and $d$, and an arborescence is the choice of one of them. \textbf{c}: by the walk of
+Theorem~\ref{ch02:thm:torsor}(ii), in which the tree arc is the last exit, the arborescence $T_b$
+spells $S'$ and $T_d$ spells $S$. One chip at $R_2$ exchanges them. Here $\K\cong\Z/2$ and the local
+factor is $1$, so there are $1\cdot2=2$ reconstructions; for two repeats that do not interleave,
+$R_1\,a\,R_1\,b\,R_2\,c\,R_2\,d$, the group is trivial and the reconstruction is unique.}
+\label{ch02:fig:torsor}
+\end{figure}
+
 \section{A chip is a rearrangement}\label{ch02:sec:moves}
 
 Fix exit orders once and for all (say, in arc order). Then each arborescence determines
@@ -146,9 +189,12 @@ $+$ one chip at \texttt{CC} & ACCAAAACCAAC \quad(6 positions changed)\\
 $+$ one chip at \texttt{AA} & AAAACCAACCAC \quad(unchanged: $[e_{\texttt{AA}}]=0$ in $\K$)\\
 \end{tabular}
 \end{center}
-Each row has the $2$-mer spectrum of $S$. The chip at \texttt{AA} is trivial in the group
+Each row has the $3$-mer spectrum of $S$. The chip at \texttt{AA} is trivial in the group
 and moves nothing, which is the correct behaviour: not every $k$-mer carries a nonzero
-coordinate.
+coordinate. The chips at \texttt{CA} and \texttt{CC} are different elements of the group
+and move to different arborescences, but the two circuits spell the same sequence. This is
+Remark~\ref{ch02:rem:labels}: five $3$-mers of $S$ occur twice, so $\prod_em(e)!=32$, and
+the $12\cdot24=288$ circuits spell $288/32=9$ sequences.
 
 \begin{proposition}[Distance]\label{ch02:prop:distance}
 For two reconstructions with the same exit orders there is a unique $g\in\K(G)$ carrying
@@ -201,7 +247,7 @@ by linear algebra in $\K(G)$, each $S_e$, transported to the group through the t
 would have to be a coset of a subgroup. It is not: on the graph of \texttt{ACACCAAAACCA}
 at $k=2$ ($|\K|=12$) two of the seven non-empty constraint sets are not cosets, on
 \texttt{CCAACAACCAAC} at $k=3$ three of nine, on \texttt{AABABBAABABB} two of eight;
-only the single-repeat graph \texttt{AABBAABBAABB} ($\K=(\Z/3)^{2}$) has every
+only the single-repeat graph \texttt{AABBAABBAABB} ($\K=(\Z/3)^{3}$) has every
 constraint a coset (check~(N)). The group structure is global; the local structure of
 arborescences is not linear in it, and a ``congruence solver'' for long-read
 disambiguation would have to be a search over the torsor, not a system of congruences.
@@ -210,8 +256,10 @@ disambiguation would have to be a search over the torsor, not a system of congru
 \section{\texorpdfstring{$\varphi$X174: one global choice}{phiX174: one global choice}}\label{ch02:sec:phix}
 
 Table~\ref{ch01:tab:phix} gives the sandpile spectrum of bacteriophage $\varphi$X174
-(NC\_001422.1, $5386$ bp): $\K(G_{12})=\Z/2$ and $\K(G_{11})=\Z/2\oplus\Z/66$. Theorem~\ref{ch02:thm:torsor} says that the $12$-mer spectrum of the phage
-leaves exactly \emph{two} global reconstructions. Check~(F) exhibits them.
+(NC\_001422.1, $5386$ bp): $\K(G_{12})=\Z/2$ and $\K(G_{11})=\Z/2\oplus\Z/66$. At $k=12$
+every branch vertex has out-degree $2$ and no $13$-mer is repeated, so
+Theorem~\ref{ch02:thm:torsor} and Remark~\ref{ch02:rem:labels} say that the spectrum of the
+phage at $k=12$, its $13$-mers, leaves exactly \emph{two} reconstructions. Check~(F) exhibits them.
 
 \begin{proposition}[$\varphi$X174 at $k=12$]\label{ch02:prop:phix}
 The compacted $12$-mer graph of $\varphi$X174 has two branch vertices, the repeated
@@ -227,7 +275,7 @@ the reference from the second $A$, the genome is
 &Z=469..2759\ (2291\ \text{nt}),\qquad\qquad\quad\ \ Y=2772..3204\ (433\ \text{nt}),
 \end{align*}
 an interleaved pair. Its two reconstructions, both of length $5386$ and both with the
-phage's $12$-mer spectrum, are the reference $A\,X\,B\,U\,A\,Z\,B\,Y$ and
+phage's $13$-mers, are the reference $A\,X\,B\,U\,A\,Z\,B\,Y$ and
 $A\,X\,B\,Y\,A\,Z\,B\,U$, the segments following the two copies of $B$ exchanged; one chip
 at a branch vertex carries one to the other.
 \end{proposition}
@@ -242,9 +290,11 @@ a single repeat of multiplicity two leaves no circular ambiguity (its two thread
 rotations of one another), so a surviving $\Z/2$ at $k=L$ must come from two interleaved
 repeats, and the one bit it records is which of the two $B$-exits follows which $A$. The
 first genome ever sequenced has exactly one such pair of $12$-mers, and the group finds it.
-At $k=11$ the $132$ classes of $\Z/2\oplus\Z/66$ are the corresponding statement one
-level down; Chapter~\ref{chap:ch03} splits the group as $(\Z/2)^{2}\oplus\Z/3\oplus\Z/11$ into a
-part that longer $k$-mers remove and a part that they do not (Table~\ref{ch03:tab:phix}).
+At $k=11$ the group $\Z/2\oplus\Z/66$ has $132$ elements, and here circuits and sequences
+differ: the two $12$-mers $A$ and $B$ are repeated, $\prod_em(e)!=4$, and the $132$
+labelled reconstructions spell $33$ sequences (Table~\ref{ch01:tab:phix}). Chapter~\ref{chap:ch03}
+splits the group as $(\Z/2)^{2}\oplus\Z/3\oplus\Z/11$, and the $(\Z/2)^{2}$ is exactly the
+part that the division removes (Table~\ref{ch03:tab:phix}).
 
 The biology of the one bit is worth stating, because it is not what one might hope. By
 the feature table of NC\_001422.1, the exchanged segment $U$ ($276..456$) spans the
@@ -252,8 +302,8 @@ junction of genes $C$ ($133..393$) and $D$ ($390..848$), and $Y$ ($2772..3204$) 
 junction of the spike genes $G$ ($2395..2922$) and $H$ ($2931..3917$); the four repeat
 occurrences lie in $C$, $D$, $G$ and $H$ respectively. Exchanging a $C/D$ junction for a
 $G/H$ junction breaks the reading frames on both sides, so the alternative reconstruction
-is not a viable isomer of the phage. It is the misassembly that a $12$-mer assembler is at
-risk of producing, and the group locates it exactly: one bit, two named $12$-mers, two
+is not a viable isomer of the phage. It is the misassembly that an assembler working at
+$k=12$ is at risk of producing, and the group locates it exactly: one bit, two named $12$-mers, two
 named segments.
 
 \section{Verification}\label{ch02:sec:battery}

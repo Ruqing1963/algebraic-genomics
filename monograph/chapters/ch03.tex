@@ -19,7 +19,12 @@ dual of the repeat graph of Pevzner, Tang and Tesler --- and
 \]
 The skeleton is canonical, and the repeat graph itself is the case in which every chain
 has length two. The first summand is what longer $k$-mers remove; the second, the
-sandpile group of the repeat-adjacency skeleton, is what no $k$ removes. For repeats of
+sandpile group of the repeat-adjacency skeleton, is what no $k$ removes. The first summand
+counts labels and not sequences. The steps of a repeat's chain are repeated $(k{+}1)$-mers,
+and the division by $\prod_em(e)!$ that turns Eulerian circuits into sequences
+(Proposition~\ref{ch01:prop:decomp}) cancels them exactly: for clean repeats of
+multiplicities $r_i$ the number of sequences with the spectrum is
+$|\K(D_w)|\prod_i(r_i-1)!$ at every $k$ up to the shortest repeat. For repeats of
 multiplicity two the second summand is the critical group of the one-vertex map whose
 edges are the repeats: it is $\coker(A+I)$ for Bouchet's signed interlace matrix $A$
 (Merino--Moffatt--Noble), its order is the interlace polynomial at $1$
@@ -29,8 +34,10 @@ five repeats. For $\varphi$X174 the decomposition is
 verified against direct computation at $k=10,11,12$ and extends the computable spectrum
 to $k=9$, where the compacted graph ($146$ branch vertices) exceeded our exact Smith-form
 range but its skeleton does not: $\K(G_9)=(\Z/2)^{42}\oplus(\Z/4)^{4}\oplus\Z/7\oplus
-\cdots\oplus\Z/2707831823$, of which $(\Z/2)^{36}$ is length-driven and the rest is the
-arrangement of repeats. Seven checks, all exact.
+\cdots\oplus\Z/2707831823$, of which $(\Z/2)^{36}$ is the chain part and the rest is the
+group of the skeleton. The phage has $33$ reconstructions from its $12$-mers and
+$4\,305\,354\,316$ from its $11$-mers, and these are the orders of the skeleton groups at
+$k=11$ and $k=10$. Seven checks, all exact.
 \end{chaptersummary}
 
 \section{Introduction}\label{ch03:sec:intro}
@@ -201,7 +208,8 @@ multiplicities $r_i$, and suppose the \emph{clean} hypothesis of Theorem~\ref{ch
 inside $W_i$ occur exactly $r_i$ times each and every other $k$-mer once. Write $w$ for
 the circular word of repeat occurrences and $D_w$ for the \emph{connector digraph}: one
 vertex per repeat, one arc $i\to j$ for each occurrence of $W_i$ immediately followed
-around the circle by an occurrence of $W_j$ (loops deleted). $D_w$ is balanced with
+around the circle by an occurrence of $W_j$. Loops, which arise when $j=i$, are kept: they
+do not enter $\Delta$ or $\K(D_w)$, but they are arcs. $D_w$ is balanced with
 out-degree $r_i$ at vertex $i$.
 
 \begin{corollary}[Clean sequences]\label{ch03:cor:clean}
@@ -216,6 +224,50 @@ After unitig contraction the graph consists of the $m$ spines --- bundle chains 
 multiplicity $r_i$ and length $s_i$ --- joined by the connector arcs; contracting the
 spines gives $D_w$. Apply Theorem~\ref{ch03:thm:split}.
 \end{proof}
+
+\begin{corollary}[Sequences]\label{ch03:cor:seq}
+Under the clean hypothesis, suppose in addition that the segments between consecutive
+repeat occurrences are non-empty. Then for every $k\le\min_iL_i$ the number of
+reconstructions of $S$ at level $k$ is
+\[
+|\K(D_w)|\cdot\prod_{i=1}^{m}(r_i-1)!\,,
+\]
+the number of Eulerian circuits of $D_w$. It does not depend on $k$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{ch01:prop:decomp} the number is $|\K(G_k)|\,\Loc(G_k)/\prod_em(e)!$;
+every reconstruction is primitive because some $k$-mer occurs once. The branch vertices are
+the $s_i$ $k$-mers of each $W_i$, of out-degree $r_i$, so $\Loc(G_k)=\prod_i((r_i-1)!)^{s_i}$.
+The repeated $(k{+}1)$-mers are the $s_i-1$ steps of each spine, of multiplicity $r_i$: any
+other $(k{+}1)$-mer begins or ends with a $k$-mer that occurs once. So
+$\prod_em(e)!=\prod_i(r_i!)^{s_i-1}$. With Corollary~\ref{ch03:cor:clean},
+\[
+\frac{\prod_ir_i^{\,s_i-1}\cdot|\K(D_w)|\cdot\prod_i((r_i-1)!)^{s_i}}{\prod_i(r_i!)^{s_i-1}}
+=|\K(D_w)|\prod_i(r_i-1)!\,.
+\]
+This is the BEST count for $D_w$, whose arcs are the segments between the repeats and are
+pairwise distinct.
+\end{proof}
+
+So each step of a spine contributes a factor $r_i$ to the group, a factor $(r_i-1)!$ to the
+local factor and a factor $r_i!$ to the divisor, and the three cancel. The length-driven
+summand of $\K(G_k)$ is real as a summand of the group and invisible in the count of
+sequences. Remarks~\ref{ch01:rem:repeatcount} and~\ref{ch01:rem:seqcount} are the cases
+$m=1$ and $m=2$.
+
+\begin{remark}[Chains that are not spines]\label{ch03:rem:bubble}
+The cancellation is a property of a chain step whose $r$ parallel arcs are $r$ copies of one
+$(k{+}1)$-mer. In the compacted graph of a real genome a chain step can also consist of $r$
+\emph{different} unitigs joining the same two repeated $k$-mers. No $(k{+}1)$-mer is repeated
+there, nothing is cancelled, and the factor $r$ of that step counts sequences. The smallest
+example is $\varphi$X174 at $k=12$ (Section~\ref{ch03:sec:phix}): the compacted graph is the
+doubled $2$-cycle on the two interleaved $12$-mers, it is a single closed chain, and its
+$\Z/2$ is the interleaving bit of Theorem~\ref{ch01:thm:interleave}, with two sequences. For
+this reason we call the first summand of Theorem~\ref{ch03:thm:split} the \emph{chain part}
+when the graph is not clean, and reserve \emph{length-driven} for the spines of
+Corollary~\ref{ch03:cor:clean}.
+\end{remark}
 
 \begin{corollary}[The cases of Chapter~\ref{chap:ch01}]\label{ch03:cor:cases}
 For $m=1$, $D_w$ is a single vertex and $\K=(\Z/r)^{s-1}$ (Theorem~\ref{ch01:thm:repeat}). For $m=2$,
@@ -287,13 +339,14 @@ analogue exists.
 Increasing $k$ shortens every spine: $s_i$ decreases by one per unit of $k$, and the
 length-driven summand $\bigoplus(\Z/r_i)^{s_i-1}$ shrinks accordingly, vanishing at
 $k=\max L_i$. The skeleton summand $\K(D_w)$ does not depend on $k$ at all, as long as
-$k\le\min_iL_i$. So the global ambiguity of an assembly splits into a part that longer
-$k$-mers resolve and a part that only information beyond the repeats --- long reads,
-pairs, a reference --- can resolve, and the second part is exactly the sandpile group of
-the repeat-adjacency skeleton. By BEST applied to $D_w$, $|\K(D_w)|\cdot\prod_i(r_i-1)!$ is the number
-of Eulerian circuits of $D_w$, i.e.\ of circular words with the same adjacency counts as
-$w$: the number of ways to thread the repeats, ignoring their lengths. That this is
-$|\K(D_w)|$ up to the local factor is the repeat-level form of Proposition~\ref{ch01:prop:decomp}.
+$k\le\min_iL_i$. So the group splits into a part that longer $k$-mers remove and a part
+that they do not. By Corollary~\ref{ch03:cor:seq} the first part was never an ambiguity of
+the sequence: the number of reconstructions is $|\K(D_w)|\cdot\prod_i(r_i-1)!$, the number
+of ways to thread the repeats, at every $k\le\min_iL_i$. Raising $k$ inside the repeats
+resolves nothing. The count changes only when $k$ passes the length of a repeat, which
+then leaves $D_w$, and what remains can be resolved only by information beyond the repeats
+--- long reads, pairs, a reference. This is the repeat-level form of
+Proposition~\ref{ch01:prop:decomp}.
 \end{remark}
 
 \section{\texorpdfstring{$\varphi$X174}{phiX174}}\label{ch03:sec:phix}
@@ -305,36 +358,53 @@ the group is also computed directly for comparison. Two things happen. The direc
 decomposed groups agree wherever both exist ($k=10,11,12$). And at $k=9$, where the
 compacted graph has $146$ branch vertices and was beyond the dense exact Smith form used
 for Table~\ref{ch01:tab:phix}, the skeleton has $110$ and is not: the spectrum extends by one level, with
-the length-driven part $(\Z/2)^{36}$ split off exactly and the arrangement part read off
+the chain part $(\Z/2)^{36}$ split off exactly and the arrangement part read off
 the skeleton.
 
 \begin{table}[ht]
-\centering\footnotesize
-\begin{tabular}{rrrrll}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrllr}
 \toprule
-$k$ & branch & chains & skeleton & $\K(\Sk)$ (arrangement part) & length-driven part\\
+$k$ & branch & chains & skeleton & $\K(\Sk)$ & chain part & sequences\\
 \midrule
-12 &   2 &  1 &   1 & $0$ & $\Z/2$\\
-11 &  10 &  2 &   8 & $\Z/3\oplus\Z/11$ & $(\Z/2)^{2}$\\
-10 &  47 &  8 &  37 & $\Z/4\oplus\Z/1076338579$ & $(\Z/2)^{10}$\\
- 9 & 146 & 28 & 110 & $(\Z/2)^{6}\oplus(\Z/4)^{4}\oplus\Z/7\oplus\Z/523\oplus\Z/3779$ & $(\Z/2)^{36}$\\
-   &     &    &     & $\quad\oplus\Z/5297\oplus\Z/6561\oplus\Z/7669\oplus\Z/2707831823$ & \\
- 8 & 401 & 65 & 312 & (skeleton beyond the exact-SNF range used) & \\
+12 &   2 &  1 &   1 & $0$ & $\Z/2$ & $2$\\
+11 &  10 &  2 &   8 & $\Z/3\oplus\Z/11$ & $(\Z/2)^{2}$ & $33$\\
+10 &  47 &  8 &  37 & $\Z/4\oplus\Z/1076338579$ & $(\Z/2)^{10}$ & $4\,305\,354\,316$\\
+ 9 & 146 & 28 & 110 & $(\Z/2)^{6}\oplus(\Z/4)^{4}\oplus\Z/7\oplus\Z/523\oplus\Z/3779$ & $(\Z/2)^{36}$ & $1.53\times10^{31}$\\
+   &     &    &     & $\quad\oplus\Z/5297\oplus\Z/6561\oplus\Z/7669\oplus\Z/2707831823$ & & \\
+ 8 & 401 & 65 & 312 & (skeleton beyond the exact-SNF range used) & & \\
 \bottomrule
 \end{tabular}
 \caption{$\varphi$X174 under bundle-chain contraction: number of branch vertices of the
 compacted graph, number of bundle chains contracted, number of skeleton vertices, and the
 two summands. $\K(G_k)$ is their direct sum; at $k=10,11,12$ this agrees with the group
 computed directly on the compacted graph (check~(F)). All chains have multiplicity $2$.
-All entries exact.}
+The last column is the number of circular sequences with the $(k{+}1)$-mer spectrum of the
+phage (Proposition~\ref{ch01:prop:decomp}); at $k=9$ it is
+$15\,336\,571\,116\,651\,852\,593\,407\,468\,801\,536$. All entries exact.}
 \label{ch03:tab:phix}
 \end{table}
 
 The reading at $k=11$ is the cleanest: $\K(G_{11})=(\Z/2)^{2}\oplus\Z/3\oplus\Z/11$, and
-the theorem says which is which --- the two $\Z/2$'s are two repeat families each with one
-extra shared $11$-mer beyond the minimum, and $\Z/3\oplus\Z/11$, of order $33$, is the
-arrangement ambiguity of the eight-vertex skeleton, which no choice of $k\le11$ can
-reduce.
+the theorem says which is which. The two $\Z/2$'s are the two repeated $12$-mers $A$ and
+$B$ of Proposition~\ref{ch02:prop:phix}, each a chain of two $11$-mers whose step is a
+$12$-mer of multiplicity $2$. They are cancelled by $\prod_em(e)!=4$, and
+$\Z/3\oplus\Z/11$, of order $33$, is the group of the eight-vertex skeleton: the phage has
+exactly $33$ reconstructions from its $12$-mers. At $k=10$ the same happens with ten
+repeated $11$-mers: the chain part has order $2^{10}$, the divisor is $2^{10}$, and the
+number of reconstructions is $|\K(\Sk)|=4\,305\,354\,316$. In both cases every branch
+vertex has out-degree $2$ and the skeleton has no repeated arc, so the order of the
+skeleton group is the number of sequences.
+
+The other two rows show that this is not a general rule. At $k=12$ the compacted graph is
+the doubled $2$-cycle on $A$ and $B$. It is a single closed chain, so the skeleton is a
+point and $\K(\Sk)=0$, and the chain part $\Z/2$ is the interleaving bit. Its two steps are
+pairs of different unitigs, no $13$-mer is repeated, and the $\Z/2$ counts the two
+reconstructions of Proposition~\ref{ch02:prop:phix} (Remark~\ref{ch03:rem:bubble}). At $k=9$
+there are $47$ repeated $10$-mers and only $36$ chain steps, so the divisor $2^{47}$ is
+larger than the chain part $2^{36}$: eleven repeated $10$-mers are arcs of the skeleton, and
+the number of reconstructions, $1.53\times10^{31}$, is the order of $\K(\Sk)$ times the
+local factor divided by $2^{11}$.
 
 \section{Verification}\label{ch03:sec:battery}
 
@@ -380,8 +450,9 @@ delta-matroids the group is well defined on the delta-matroid; whether $\K(D_w)$
 determined by the interlace graph whenever that graph is prime (no split) we have not
 examined. For $r_i>2$ nothing of the kind is available (Chapter~\ref{chap:ch04}). (b) Real genomes are not clean: the
 skeleton of $\varphi$X174 at $k=9$ has $110$ vertices and carries factors as large as
-$2707831823$. All six factors above $100$ in Table~\ref{ch03:tab:phix} ($523$, $3779$, $5297$,
-$7669$, $1076338579$, $2707831823$) are prime, which is what the sandpile group of a
+$2707831823$. Six of the seven factors above $100$ in Table~\ref{ch03:tab:phix} ($523$, $3779$, $5297$,
+$7669$, $1076338579$, $2707831823$) are prime, and the seventh is $6561=3^{8}$. Large cyclic
+factors are what the sandpile group of a
 generic digraph looks like (typically cyclic, or nearly so); we see no reason to expect a
 topological reading of a large prime cyclic factor and claim none. (c) Double strands: reverse complementation reverses arc
 direction, so a bidirected version of Lemma~\ref{ch03:lem:bundle} must start from the signed

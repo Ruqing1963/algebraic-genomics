@@ -7,10 +7,12 @@ dbg_sandpile.py -- verification battery for
 
 Setting.  A circular sequence S of length N over an alphabet of size sigma has, for each
 k, a de Bruijn multigraph G_k(S): vertices = distinct k-mers, one arc per occurrence of a
-(k+1)-mer.  S is an Eulerian circuit of G_k(S), and every Eulerian circuit is a sequence
-with the same k-mer spectrum -- a candidate reconstruction.  K(G_k) denotes the sandpile
-(critical) group, whose order is the number of spanning arborescences.  All reconstruction
-counts are ARC-ROOTED (based at a fixed occurrence), the BEST convention.
+(k+1)-mer.  S is an Eulerian circuit of G_k(S), and the Eulerian circuits spell exactly the
+circular sequences with the same (k+1)-mer spectrum.  K(G_k) denotes the sandpile (critical)
+group, whose order is the number of spanning arborescences.  The BEST count |K| prod (d-1)!
+is the number of Eulerian circuits as cyclic sequences of LABELLED arcs (equivalently,
+circuits beginning with a fixed arc); the number of sequences is that count divided by
+prod m(e)! over the distinct (k+1)-mers e, m(e) the multiplicity -- check (S).
 
  (T)  tower identity: G_{k+1} is a spanning subgraph of the line digraph L(G_k), with
       equality for the complete de Bruijn graph; the line-digraph recursion of [ANCFT III]
@@ -29,6 +31,10 @@ counts are ARC-ROOTED (based at a fixed occurrence), the BEST convention.
       unchanged (they cancel in D - A).                                             exact
  (F)  REAL DATA: the critical-group spectrum of phiX174 (NC_001422.1, 5386 bp), computed
       on the compacted graph; 99% vertex reduction makes it a sub-second computation. exact
+ (S)  from circuits to sequences: the number of linear words whose circular (k+1)-mer
+      spectrum is that of S equals N |K| prod(d-1)! / prod m(e)!, exhaustively on short
+      words; the witnesses of (N) have 1 and 16 sequences; a single repeat has (r-1)!,
+      two repeats 1, 1, 2 (disjoint, nested, interleaved); phiX174 at k = 10..13.   exact
 
 Exact integer arithmetic throughout; rows marked "sampled" report statistics of a
 randomized search and are labelled as such.  Requires sympy (via the Paper X helper).
@@ -702,6 +708,151 @@ def check_phix174():
     return table
 
 
+# ----------------------------------------------------------------------------- (S)
+
+def arc_factorials(S, k):
+    """prod m(e)! over the distinct (k+1)-mers e of the circular sequence S."""
+    N = len(S)
+    SS = S + S[:k]
+    p = 1
+    for m in collections.Counter(SS[i:i + k + 1] for i in range(N)).values():
+        p *= factorial(m)
+    return p
+
+
+def sequence_weight(S, k):
+    """(numerator, denominator) of |K(G_k)| prod(d-1)! / prod m(e)!  =  sum over the circular
+    sequences T with the (k+1)-mer spectrum of S of 1/d(T), d(T) the number of rotations
+    fixing T.  It is the number of such T when they are all primitive."""
+    nv, arcs, _ = dbg_from_sequence(S, k)
+    cn, ca = compact(nv, arcs)
+    o = sandpile(cn, ca)[0] if cn > 1 else 1
+    return o * local_factor(nv, arcs), arc_factorials(S, k)
+
+
+def circular_sequences_bruteforce(S, k):
+    """the circular sequences spelled by the Eulerian circuits of G_k(S), as a set of
+    canonical rotations, by enumeration of the circuits that begin with arc 0."""
+    nv, arcs, verts = dbg_from_sequence(S, k)
+    outs = collections.defaultdict(list)
+    for j, (u, v) in enumerate(arcs):
+        outs[u].append(j)
+    m = len(arcs)
+    used = [False] * m
+    found, path = set(), [0]
+
+    def walk(v):
+        if len(path) == m:
+            if v == arcs[0][0]:
+                T = "".join(verts[arcs[j][0]][0] for j in path)
+                found.add(min(T[i:] + T[:i] for i in range(m)))
+            return
+        for j in outs[v]:
+            if not used[j]:
+                used[j] = True
+                path.append(j)
+                walk(arcs[j][1])
+                path.pop()
+                used[j] = False
+
+    used[0] = True
+    walk(arcs[0][1])
+    return found
+
+
+def check_sequences():
+    print("\n=== (S) from Eulerian circuits to sequences: divide by prod m(e)! ===")
+    # (a) exhaustive: linear words with the circular (k+1)-mer spectrum of S
+    ok_all, cases, nonint = True, 0, 0
+    for n in range(3, 11):
+        for k in (1, 2, 3):
+            if k >= n:
+                continue
+            classes = collections.Counter()
+            spec = {}
+            for bits in itertools.product("AC", repeat=n):
+                S = "".join(bits)
+                SS = S + S[:k]
+                key = tuple(sorted(collections.Counter(SS[i:i + k + 1] for i in range(n)).items()))
+                spec[S] = key
+                classes[key] += 1
+            seen = set()
+            for S, key in spec.items():
+                if key in seen:
+                    continue
+                seen.add(key)
+                nv, arcs, _ = dbg_from_sequence(S, k)
+                num = n * arborescences(nv, arcs) * local_factor(nv, arcs)
+                den = arc_factorials(S, k)
+                ok_all &= (num == classes[key] * den)
+                nonint += ((num // n) % den != 0)
+                cases += 1
+    print(f"    {cases} spectrum classes of binary words, N = 3..10, k = 1, 2, 3; in {nonint} of them "
+          f"|K| Loc / prod m! is not an integer (a periodic word is in the class)")
+    row("S", "#linear words with the (k+1)-mer spectrum of S = N |K| prod(d-1)! / prod m(e)!",
+        f"{cases} classes, exhaustive", EXACT, ok_all)
+    # (b) the witnesses of (N)
+    res = []
+    for S in (W_LO, W_HI):
+        num, den = sequence_weight(S, 4)
+        res.append((num, den, len(circular_sequences_bruteforce(S, 4))))
+    (n1, d1, b1), (n2, d2, b2) = res
+    print(f"    W_LO: {n1} circuits / prod m! = {d1}  ->  {n1 // d1} sequence(s); brute force {b1}")
+    print(f"    W_HI: {n2} circuits / prod m! = {d2}  ->  {n2 // d2} sequence(s); brute force {b2}")
+    ok_b = (n1 // d1, n2 // d2) == (b1, b2) == (1, 16) and n1 % d1 == 0 and n2 % d2 == 0
+    row("S", f"the witnesses of (N) have {b1} and {b2} circular sequences with their 5-mer spectrum",
+        "formula = enumeration", EXACT, ok_b)
+    # (c) one repeat: (r-1)! sequences at every k; two repeats: 1, 1, 2
+    rng = random.Random(2718)
+    ok_c, tot = True, 0
+    for (Lrep, r) in [(8, 2), (8, 3), (10, 4), (12, 3)]:
+        for k in range(Lrep - 3, Lrep + 1):
+            got = 0
+            while got < 5:
+                rep = "".join(rng.choice(AB) for _ in range(Lrep))
+                S = "".join(rep + "".join(rng.choice(AB) for _ in range(30)) for _ in range(r))
+                nv, arcs, _ = dbg_from_sequence(S, k)
+                if branch_degrees(nv, arcs) != (r,) * (Lrep - k + 1):
+                    continue
+                got += 1
+                num, den = sequence_weight(S, k)
+                ok_c &= (num == factorial(r - 1) * den)
+            tot += 1
+    ok_d, tot2 = True, 0
+    for (L, k, spacer) in [(8, 6, 20), (8, 7, 20), (8, 8, 20), (10, 8, 24), (10, 10, 24)]:
+        s = L - k + 1
+        got = 0
+        while got < 5:
+            A = "".join(rng.choice(AB) for _ in range(L))
+            B = "".join(rng.choice(AB) for _ in range(L))
+            spc = ["".join(rng.choice(AB) for _ in range(spacer)) for _ in range(4)]
+            cfg = arrangements(A, B, spc)
+            if any(branch_degrees(*dbg_from_sequence(cfg[t], k)[:2]) != (2,) * (2 * s) for t in TAGS):
+                continue
+            got += 1
+            cnt = []
+            for t in TAGS:
+                num, den = sequence_weight(cfg[t], k)
+                cnt.append(num // den if num % den == 0 else None)
+            ok_d &= (cnt == [1, 1, 2])
+        tot2 += 1
+    row("S", "a single repeat of multiplicity r has (r-1)! sequences at every k <= L; two repeats "
+             "have 1, 1, 2 (disjoint, nested, interleaved)", f"{tot} + {tot2} parameter settings",
+        EXACT, ok_c and ok_d)
+    # (d) phiX174
+    S = open(os.path.join(HERE, "phix174_NC_001422.1.txt")).read().strip().upper()
+    print("      k   |K| prod(d-1)!       prod m(e)!   sequences with the (k+1)-mer spectrum")
+    vals = {}
+    for k in (10, 11, 12, 13):
+        num, den = sequence_weight(S, k)
+        vals[k] = num // den if num % den == 0 else None
+        print(f"     {k:2d}   {num:<18d} {den:<12d} {vals[k]}")
+    row("S", f"phiX174: {vals[10]}, {vals[11]}, {vals[12]}, {vals[13]} circular sequences with its "
+             f"11-, 12-, 13-, 14-mer spectrum", "5386 bp", EXACT,
+        None not in vals.values() and (vals[11], vals[12], vals[13]) == (33, 2, 1))
+    return ok_all and ok_b and ok_c and ok_d
+
+
 # --------------------------------------------------------------------------- main
 
 def main():
@@ -716,10 +867,11 @@ def main():
     check_collapse()
     check_compaction()
     check_phix174()
+    check_sequences()
 
     print("\n=== battery summary ===")
     bad = [r for r in ROWS if not r[4]]
-    for key in ("T", "L", "E", "R", "I", "M", "N", "C", "P", "F"):
+    for key in ("T", "L", "E", "R", "I", "M", "N", "C", "P", "F", "S"):
         sub = [r for r in ROWS if r[0] == key]
         if sub:
             print(f"  ({key})  {sum(1 for r in sub if r[4])}/{len(sub)} passed")

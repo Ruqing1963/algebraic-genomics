@@ -427,6 +427,23 @@ fingers change places ($10$--$15\%$ of positions). The alignment score drops to 
 self-score, so the two sequences are far apart for an alignment-based encoder, and yet they are
 indistinguishable for PseAAC.
 
+Figure~\ref{ch12:fig:znf91} looks at one of these proteins, ZNF91, in detail. Its fibre-mate there is
+not the one of Table~\ref{ch12:tab:mates}: it is the most rearranged of $300$ random Eulerian trails,
+and differs from ZNF91 at $139$ of the $1191$ positions ($11.7\%$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_spectral_fibre.pdf}
+\caption{ZNF91 and a fibre-mate $T$ with the same $25$-spectrum. \textbf{a}: the $31$ C2H2 zinc
+fingers found by the pattern C-x(2,4)-C-x(12)-H-x(3,5)-H, one colour per finger sequence. The two
+proteins have the same fingers in a different order, and the red ticks mark the $139$ positions at
+which they differ. \textbf{b}: the $68$ components of the amphiphilic PseAAC vector with $\lambda=24$
+are equal for the two, exactly. A random shuffle of ZNF91 (grey) has the same amino-acid
+composition and a different vector. \textbf{c}: the eight outputs of a random
+window-$25$ convolutional network with mean pooling are equal as well.}
+\label{ch12:fig:znf91}
+\end{figure}
+
 \section{The chemical side: ECFP}\label{ch12:sec:ecfp}
 
 ECFP is the molecular analogue of a $k$-mer spectrum \cite{RH10}. After $r$ rounds, each atom carries
