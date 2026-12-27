@@ -4,14 +4,8 @@
 
 DOI 10.5281/zenodo.25676722.
 
-Version 2 adds the bound volume and corrects how the single-strand chapters count sequences.
-
-### The bound volume
-
-`monograph/AG_monograph.pdf` is new in this release: the 17 chapters with a preface, an
-epilogue, a guide to the verification scripts and a build record, with unified notation,
-numbering, cross-references and bibliography. Version 1.0.0 contained the papers, the
-contents page and the title page only.
+Version 2 corrects how the single-strand chapters count sequences. The bound volume,
+`monograph/AG_monograph.pdf`, has 160 pages (version 1.0.0: 154).
 
 ### Correction: Eulerian circuits are not sequences (chapters 1, 2, 3 and 15)
 
@@ -103,5 +97,5 @@ each will be checked and corrected in a later version.
 
 ## 1.0.0 (24 September 2026)
 
-First release: the 17 papers with their verification scripts, reference transcripts and input
-data, the contents page and the title page. DOI 10.5281/zenodo.22943487.
+First release: the bound volume (17 chapters, 154 pages) and the 17 papers with their
+verification scripts, reference transcripts and input data. DOI 10.5281/zenodo.22943487.
