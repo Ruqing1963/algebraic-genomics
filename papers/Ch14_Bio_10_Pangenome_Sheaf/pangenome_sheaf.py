@@ -427,6 +427,18 @@ def main():
         ok, inv, free = sheaf_check(G)
         okF &= ok
         print(f"    {name}: coker(sheaf Laplacian) = {group_str(inv, free)} = (+)_i (Z + K(|G_i|)): {ok}")
+    # the summand K(|G_i|) is the critical group of the strain's subgraph AS SUBDIVIDED BY THE POOL:
+    # the same strain alone has a different one
+    ok, inv, free = sheaf_check(Pool([S], k))
+    okF &= ok and sorted(inv) == [4]
+    print(f"    the strain S alone: coker(sheaf Laplacian) = {group_str(inv, free)}; in the two pools above "
+          f"the same strain contributes Z/38 and Z/84")
+    print("    (|G_i| is two vertices joined by four paths; with e_1..e_4 edges on them it has "
+          "sum_i prod_{j != i} e_j spanning trees:")
+    for es in ((1, 1, 1, 1), (1, 5, 3, 1), (1, 5, 3, 3)):
+        t = sum(math.prod(e for j, e in enumerate(es) if j != i) for i in range(4))
+        print(f"       paths of {es} edges: {t}")
+    print("     the pool enters only through the number of its branch vertices on each unitig of the strain)")
     row("F", "the pan-genome sheaf (stalk Z^{strains through v}, projections) is (+)_i Z_{G_i}: its "
              "Laplacian cokernel is the direct sum of the strains' undirected critical groups plus Z^p; "
              "no interaction term", "2 pools", "exact", okF)

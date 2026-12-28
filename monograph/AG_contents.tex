@@ -41,15 +41,16 @@ reproduces its numbers.
 
 A genome's $k$-mer data determine it only up to a \emph{fibre}: the set of sequences with the same
 data. For one strand the fibre is the set of Eulerian circuits of a de Bruijn graph. Its size is the BEST
-determinant, which factors into a local part and a global part, the order of the sandpile group, and the
+determinant, which factors into a local part and a global part, the order of the sandpile group; the
+number of sequences is that count divided by the multiplicities of the repeated words, and the
 sandpile group splits along the repeats (Part~I). For two strands the fibre is a union of such sets over the
 points of a lattice in a box. Its size is a lattice sum of determinants. We compute it exactly for
-$\phi$X174 at $k=10$, $\#\DS=31\,925\,753\,246\,212$, and prove that no closed formula exists: the
-problem is $\sP$-hard (Part~II). The fibre is traversed by explicit moves. These are chips on one strand,
+$\phi$X174 at $k=10$, $\#\DS=31\,925\,753\,246\,212$, and prove that for even $k$ the
+problem is $\sP$-hard, so that no polynomial-time formula is to be expected (Part~II). The fibre is traversed by explicit moves. These are chips on one strand,
 and transpositions and inversion flips on two, with a Tate-cohomology dichotomy for the lattice the flips
 span. The same fibres are exactly what local sequence encoders cannot see (Part~III). Where the problem
 is tractable it is so for a reason that can be named: bounded frontier or snarl width, repeat-only
-compaction, or linear structure. Those reasons give linear-time algorithms on real genomes (Part~IV).
+compaction, or linear structure. Those reasons make the computations feasible on real genomes (Part~IV).
 
 \section*{Contents}
 
@@ -83,8 +84,8 @@ verbatim. Multiplicities add across strands. $D_k$ is connected iff $S$ has an i
 $\ge k$. The involution $\rho$ reverses arcs.\\
 6 & Bio~7 (XX) & \emph{The reverse-complement quotient is a signed graph.} The quotient $D_k/\rho$ is a
 Zaslavsky signed graph, unbalanced iff there is an inverted repeat, and the Reiner--Tseng sequence holds.
-But $P\Delta P=\Delta^{\mathsf T}$: $\rho$ is an anti-automorphism, and the directed sandpile group lies
-in no covering sequence. What $\rho$ gives is a symmetric linking form.\\
+But $P\Delta P=\Delta^{\mathsf T}$: $\rho$ is an anti-automorphism, and the covering sequence has no
+counterpart for the directed sandpile group. What $\rho$ gives is a symmetric linking form.\\
 7 & Bio~8 (XXI) & \emph{Double-stranded genome assembly as a lattice sum, and the inversion-flip group.}
 $\#\DS(S,k)=\sum_{f\in\Lm,\,|f|\le m}\Nseq\bigl((m+f)/2\bigr)$, with the mandatory division by
 $\prod c(a)!$. $\operatorname{rank}\Lm=(|A|-|V|+2-\#\mathrm{fix}_A-\#\mathrm{fix}_V)/2$ by the Hopf trace formula.
@@ -99,40 +100,43 @@ $t(G_c)$ is a Berezin integral with one even factor per arc. Fixing a root on th
 $c\mapsto m-c$ halves the box; integrality follows. The fermionic and arborescence frontiers are exact but
 too wide. Compiled enumeration with forced-arc contraction gives
 $\#\DS(\phi\mathrm X174,10)=31\,925\,753\,246\,212$.\\
-10 & Bio~19 (XXXII) & \emph{Why there is no closed formula for $\#\DS$.} From any graph $G$ of maximum
-degree~$4$ we build a genome with $\#\DS=2\varepsilon(G)$ using palindromic vertices. So $\#\DS$ and the
-box-point count are $\sP$-hard, and no polynomial or ``meshless'' formula exists unless
-$\mathrm{FP}=\sP$. Odd $k$ is open.\\[4pt]
+10 & Bio~19 (XXXII) & \emph{Double-stranded reconstruction is $\sP$-hard.} From any loopless graph $G$
+with degrees $2$ and $4$ we build, in deterministic polynomial time, a genome with
+$\#\DS=2\varepsilon(G)$ using palindromic vertices. So $\#\DS$ is $\sP$-hard for even $k$, and no
+polynomial-time formula is correct on all inputs unless $\mathrm{FP}=\sP$. The box points are the
+Eulerian orientations of $G$. Odd $k$ is open.\\[4pt]
 \multicolumn{3}{l}{\textbf{Part III. Spectral fibres and rearrangements}}\\[2pt]
 11 & Bio~17 (XXX) & \emph{Inversions at inverted repeats and the double-stranded fibre.} Flips (Bio~8)
 together with transpositions and reverse complement generate $\DS(S,k)$ in every case closed. This is
 stated as a conjecture, and proved on the class of Bio~19 by Kotzig's theorem. The Tate dichotomy:
 $[\Lm:(1-\rho)Z_1]=2$ iff there is no palindromic vertex and no self-complementary content, and the flip
-lattice is always $\Lm$.\\
+lattice is $\Lm$ whenever the double cover is connected.\\
 12 & Chen \& Chen & \emph{What a local encoder cannot see: spectral fibres of the human proteome.}
 Encoders local of order $k$ are constant on fibres, and fibre sizes are exact BEST counts. Across the
 reviewed human proteome the median $\kappa$ is $5$. Separation of the proteome is not resolution. The
-unresolved order lives in segmental-duplication families and KZFPs. Explicit PseAAC and CNN collisions
+unresolved order lives in segmental-duplication families and C2H2 zinc-finger proteins. Explicit PseAAC and CNN collisions
 are exhibited.\footnote{Joint work with Zhengyi Chen (Guangxi Key Laboratory of Drug Discovery and
 Optimization, School of Pharmacy, Guilin Medical University), published separately; included here with
 the co-author's agreement.}\\
 13 & Bio~9 (XXII) & \emph{Polyploid phasing as a $p$-fold decomposition of a balanced flow.} Labelled
 phasings form a lattice sum over ordered decompositions $m=c_1+\dots+c_p$. $\mathrm{Sym}_p$ gives a
 homogeneous space of alleles, not a monodromy.\\
-14 & Bio~10 (XXIII) & \emph{The pan-genome sheaf sees nothing.} The natural sheaf is a direct sum. The
+14 & Bio~10 (XXIII) & \emph{The pan-genome sheaf sees no interaction.} The natural sheaf is a direct sum. The
 information lies in the recombination group $\mathrm{Rec}=Z_1(G)/\sum_iZ_1(G_i)$, which is the $H_1$ of
 the nerve and can have torsion ($\mathbb Z/2$ for $\mathbb{RP}^2$-patterned strains).\\[4pt]
 \multicolumn{3}{l}{\textbf{Part IV. Algorithmic implementations on genomes}}\\[2pt]
 15 & Bio~5 (XVIII) & \emph{The bundle-chain decomposition of a bacterial genome: E.\ coli K-12.} A vertex
-survives unitig contraction iff its $k$-mer is repeated. At $k=150$, $4\,641\,652$ vertices reduce to
-$23\,933$ and then to $115$ in $13$ seconds. The length-driven summand is $10^{10439}$ and the
-irreducible one $10^{49.7}$. The ribosomal operons split by strand.\\
+survives unitig contraction iff its $k$-mer is repeated. At $k=150$, $4\,594\,348$ vertices reduce to
+$23\,933$ and then to $115$. The chain summand of the group is $10^{10439}$ and the
+skeleton summand $10^{49.7}$; the genome has $10^{20735}$ Eulerian circuits and $10^{38.9}$
+sequences with its spectrum. The ribosomal operons split by strand.\\
 16 & Bio~14 (XXVII) & \emph{The BEST determinant along the snarl tree.} Snarl elimination is a Schur
-complement. The boundary data form a Laplacian, and $\det L_{II}$ counts boundary-rooted forests. Snarl
-order runs in linear time: front $8$ and $\approx10\,\mu$s per vertex up to $39\,714$ vertices.\\
+complement. The boundary data form a Laplacian, and $\det L_{II}$ counts boundary-rooted forests.
+Elimination of bounded width is linear for each prime modulus and quadratic for the integer: front
+$8$ up to $39\,714$ vertices.\\
 17 & Bio~11 (XXIV) & \emph{The isoform decomposition polytope of a splicing graph.}
 $\dim\Theta(w)=\#\text{paths}-(|E|-|V|+2)$. Deconvolution is unique for one alternative event and fails
-for two. Vertices of $\Theta$ need not be integral. A BEST identity holds for the integer points.\\
+for two. Vertices of $\Theta$ need not be integral. A product formula holds for the integer points.\\
 \bottomrule
 \end{longtable}
 

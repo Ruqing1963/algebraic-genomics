@@ -18,7 +18,7 @@ identifiers:
 repository-code: "https://github.com/Ruqing1963/algebraic-genomics"
 url: "https://doi.org/10.5281/zenodo.25676722"
 date-released: 2026-12-27
-version: 2.0.0
+version: 2.1.0
 license:
   - MIT
   - CC-BY-4.0

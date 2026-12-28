@@ -5,44 +5,44 @@ Reallocating 'name_of_file' (item size: 1) to 6 items.
 The style file: plain.bst
 Reallocating 'name_of_file' (item size: 1) to 13 items.
 Database file #1: AG_monograph.bib
-You've used 89 entries,
+You've used 96 entries,
             2118 wiz_defined-function locations,
-            761 strings with 21890 characters,
-and the built_in function-call counts, 12838 in all, are:
-= -- 979
-> -- 89
+            781 strings with 23040 characters,
+and the built_in function-call counts, 13846 in all, are:
+= -- 1056
+> -- 96
 < -- 0
-+ -- 89
++ -- 96
 - -- 0
-* -- 358
-:= -- 1168
-add.period$ -- 89
-call.type$ -- 89
-change.case$ -- 267
+* -- 386
+:= -- 1259
+add.period$ -- 96
+call.type$ -- 96
+change.case$ -- 288
 chr.to.int$ -- 0
-cite$ -- 89
-duplicate$ -- 623
-empty$ -- 2048
+cite$ -- 96
+duplicate$ -- 672
+empty$ -- 2209
 format.name$ -- 0
-if$ -- 3205
+if$ -- 3457
 int.to.chr$ -- 0
-int.to.str$ -- 89
+int.to.str$ -- 96
 missing$ -- 0
-newline$ -- 270
+newline$ -- 291
 num.names$ -- 0
-pop$ -- 979
+pop$ -- 1056
 preamble$ -- 1
-purify$ -- 267
+purify$ -- 288
 quote$ -- 0
-skip$ -- 711
+skip$ -- 767
 stack$ -- 0
-substring$ -- 445
-swap$ -- 89
+substring$ -- 480
+swap$ -- 96
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 356
+type$ -- 384
 warning$ -- 0
 while$ -- 0
-width$ -- 91
-write$ -- 447
+width$ -- 98
+write$ -- 482

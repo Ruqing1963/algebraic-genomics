@@ -8,6 +8,16 @@
      10   125     3    222     0     252      111             96          126   ok
   [ok]   (D) the double cover rebuilt from the definition reproduces the invariants of Bio 8, Table 1, and every k carries an orbit of odd multiplicity, which is what the half-box needs   [k = 10, 11, 12] [exact]
 
+=== (B) an a-priori bound on Nseq, and the size of the five primes ===
+    k=12: U = 8; over the 10 box points d_c(v) + d_c(vbar) = d_D(v): True; Nseq is an integer: True; max Nseq = 2 <= U: True
+    k=11: U = 32768; over the 528 box points d_c(v) + d_c(vbar) = d_D(v): True; Nseq is an integer: True; max Nseq = 33 <= U: True
+    k=10: 125 vertices in 61 orbits and 3 fixed; degrees d_D: {2: 123, 3: 2}; smallest orbit multiplicity 1
+          U = 6917529027641081856 = 2^62.58
+          half-sum <= 1,240,843,950 x U = 8583574042897819192472371200 = 8.584e+27 = 2^92.79
+          the five largest primes below 2^31: [2147483647, 2147483629, 2147483587, 2147483579, 2147483563]
+          their product = 45671921168693645933699105804560590380377589537 = 2^155.00; bound < product: True
+  [ok]   (B) Nseq(c) <= prod over the vertex orbits of d_D(v)!, so the half-sum at k = 10 is below the product of the five primes of ds_count.py and the Chinese remainder theorem recovers it exactly; an orbit of multiplicity 1 makes every Nseq an integer   [k = 10, 11, 12] [exact]
+
 === (F) the Berezin product against the reduced determinant ===
     phiX174 k=12: 8 of 8 points agree (2 have the test root outside supp c)
     12 random covers, |V| = [8, 8, 8, 9, 4, 6, 6, 6, 6, 9, 8, 8]: all points agree
@@ -42,15 +52,15 @@
     36 orbits pinned: 32 points, 24 connected, sum Nseq = 151398; sweep agrees (peak 103,974)
     30 orbits pinned: 166 points, 96 connected, sum Nseq = 1092496; sweep agrees (peak 92,722)
     30 orbits pinned: 58 points, 26 connected, sum Nseq = 2469705; sweep agrees (peak 623,000)
-    [602s]
+    [743s]
   [ok]   (Q) on random sub-boxes of the k = 10 half-box small enough to enumerate, the arborescence frontier (the same order, windows and root as the full run) equals the point-by-point sum of Nseq   [5 sub-boxes] [exact]
 
 === (X) k = 10: the size of the fermionic frontier ===
     skipped
 
 === (K) phiX174 at k = 10: the last blank of Bio 8, Table 2 ===
-    k=10: skipped (--quick)
+    k=10: not run here -- the arborescence frontier passes 400,000 states already on sub-boxes of a few hundred points (Q); the number is computed by ds_count.py.  (--arbor-k10 forces the attempt.)
 
 === battery summary ===
-  TOTAL 7/7 passed
-  elapsed 605s
+  TOTAL 8/8 passed
+  elapsed 747s

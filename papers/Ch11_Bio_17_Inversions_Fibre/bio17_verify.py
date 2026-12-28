@@ -486,6 +486,7 @@ def main():
     fam = [("T", "transpositions"), ("TR", "transp. + rev. compl."), ("TI", "transp. + IR-inversions"),
            ("TIR", "all three")]
     tally = collections.Counter()
+    exceptional = []
     for idx, (T, k, cov, cnt) in enumerate(cases):
         tk = Tok(cov)
         st = tk.circuit_S()
@@ -499,9 +500,18 @@ def main():
         okG &= sizes["T"] == cov.n_seq(cov.point(tk.point(st)))
         for kinds, _ in fam:
             tally[kinds] += sizes[kinds] == cnt
+        if sizes["TI"] != cnt:
+            # reverse complementation is a flip only at a palindromic visit (the whole cycle
+            # flipped at one visit, Proposition 7.flip(c)); the move family I takes two DIFFERENT
+            # visits, so it never contains that flip.  Is there a palindromic vertex here at all?
+            exceptional.append((len(T), k, sizes["TI"], cnt, cov.n_fixV, cov.n_fixA))
     print("    closure equals all of DS(S,k), out of", len(cases), "random cases:")
     for kinds, name in fam:
         print(f"      {name:26s} {tally[kinds]:3d}")
+    for (N_, k_, ti, full, fv, fa) in exceptional:
+        print(f"      the case in which transp. + IR-inversions fall short: N={N_} k={k_}, closure "
+              f"{ti} of {full}; palindromic vertices {fv}, self-complementary contents {fa}")
+        okG &= (2 * ti == full)
     for k, want in ((12, 10), (11, 864)):
         cov = Cover(S, k)
         tk = Tok(cov)

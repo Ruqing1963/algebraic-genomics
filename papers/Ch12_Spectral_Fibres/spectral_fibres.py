@@ -17,7 +17,10 @@ Checks (all exact):
   (C) forced-arc contraction against the full reduced determinant;
   (P) the proteome: N_k(S) = |F_k(S)| for k = 1, 2, ..., and the spectral resolution
       kappa(S) = min{k : N_k'(S) = 1 for all k' >= k};
-  (X) collisions: distinct human proteins with identical k-spectra, k = 1, 2, 3;
+  (X) collisions: distinct human proteins with identical k-spectra, k = 1, 2, 3, 4, and the
+      proteins whose first and last (k-1)-mers coincide; none share a k-spectrum for any k >= 2;
+  (D) DNA, two strands: a strand-invariant ADDITIVE local encoder is constant on the
+      double-stranded fibre, and a strand-invariant local encoder that is not additive need not be;
   (M) fibre-mates: for proteins with N_25 > 1, an explicit different sequence with the same
       25-spectrum; APAAC (lambda = 24, as used for PseAAC in UniPert's benchmark, any property
       scales) and a random integer CNN of window 25 with mean pooling give IDENTICAL outputs, while
@@ -391,6 +394,56 @@ def load():
     return items
 
 
+def load_family_annotations():
+    """accession -> the whole 'Protein families' field (load() keeps its first entry only)"""
+    full = {}
+    with gzip.open(DATA, "rt", encoding="utf-8") as fh:
+        fh.readline()
+        for line in fh:
+            p = line.rstrip("\n").split("\t")
+            if len(p) >= 5 and p[4]:
+                full[p[0]] = p[2]
+    return full
+
+
+def borders(S):
+    """the lengths b >= 1 with S[:b] == S[-b:], b < len(S), by the prefix function"""
+    n = len(S)
+    pi = [0] * n
+    for i in range(1, n):
+        j = pi[i - 1]
+        while j and S[i] != S[j]:
+            j = pi[j - 1]
+        if S[i] == S[j]:
+            j += 1
+        pi[i] = j
+    out, b = [], pi[-1] if n else 0
+    while b:
+        out.append(b)
+        b = pi[b - 1]
+    return out
+
+
+# ------------------------------------------------------------------ DNA: two strands
+
+_COMP = str.maketrans("ACGT", "TGCA")
+
+
+def revcomp(s):
+    return s.translate(_COMP)[::-1]
+
+
+def circ_spectrum(s, K):
+    ss = s + s[:K - 1]
+    return collections.Counter(ss[i:i + K] for i in range(len(s)))
+
+
+def ds_spectrum(s, K):
+    c = circ_spectrum(s, K)
+    c.update(circ_spectrum(revcomp(s), K))
+    return c
+
+
 # ------------------------------------------------------------------ main
 
 def main():
@@ -447,6 +500,17 @@ def main():
     Ls = sorted(len(x[3]) for x in items)
     print(f"    {len(items):,} reviewed human proteins (UniProt, organism 9606); length median "
           f"{Ls[len(Ls)//2]}, max {Ls[-1]:,}; {sum(Ls):,} residues", flush=True)
+    print(f"    cached file {os.path.basename(DATA)} last modified "
+          f"{time.strftime('%d %B %Y', time.localtime(os.path.getmtime(DATA)))}; one canonical "
+          f"sequence per entry, no isoforms")
+    std = set("ACDEFGHIKLMNPQRSTVWY")
+    odd = collections.Counter(ch for x in items for ch in x[3] if ch not in std)
+    n_odd = sum(1 for x in items if any(ch not in std for ch in x[3]))
+    dup = collections.Counter(x[3] for x in items)
+    print(f"    non-standard residues: {dict(odd)} in {n_odd} entries, kept as letters of their own; "
+          f"{len(dup):,} distinct sequences, {sum(1 for c in dup.values() if c > 1)} of them carried "
+          f"by more than one entry ({sum(c for c in dup.values() if c > 1)} entries), all entries kept",
+          flush=True)
     t = time.time()
     order = sorted(range(len(items)), key=lambda i: -len(items[i][3]))
     res = [None] * len(items)
@@ -501,25 +565,100 @@ def main():
     allk = sorted(r["kappa"] or KCAP for r in res)
     print(f"    all proteins: median kappa {allk[len(allk)//2]}, median log2 N_3 / L "
           f"{sorted((r['logN'].get(3) or 0.0)/r['L'] for r in res)[n//2]:.3f}")
+    # the C2H2 zinc-finger proteins (the family annotation does not record the KRAB domain)
+    fullfam = load_family_annotations()
+    zf = [r for r in res if "C2H2-type zinc-finger" in fullfam.get(r["acc"], "")]
+    amb10 = [r for r in res if (r["logN"].get(10) or 0.0) > 1e-9]
+    zf10 = sum(1 for r in zf if (r["logN"].get(10) or 0.0) > 1e-9)
+    print(f"    C2H2-type zinc-finger in the family annotation: {len(zf)} proteins "
+          f"({100*len(zf)/n:.1f}% of the proteome); {zf10} of them have N_10 > 1, "
+          f"{100*zf10/len(amb10):.0f}% of the {len(amb10)} proteins with N_10 > 1")
+    kz = sorted((r for r in res if r["fam"] == "Krueppel C2H2-type zinc-finger protein family"),
+                key=lambda r: -(r["kappa"] or 0))
+    print(f"    Krueppel C2H2 family: the largest kappa are "
+          + ", ".join(f"{r['gene']} {r['kappa']}" for r in kz[:5]))
+    a25 = sum(1 for r in res if (r["logN"].get(25) or 0.0) > 1e-9)
+    print(f"    N_25 > 1 for {a25} proteins, {100*a25/n:.2f}% of the proteome")
     okP = all(r["kappa"] is None or r["kappa"] >= 1 for r in res)
     row("P", f"N_k and kappa computed exactly for all {n:,} proteins", okP)
 
     # (X) collisions within the proteome
     print("\n=== (X) distinct human proteins with identical k-spectra ===")
     seqs = sorted({x[3] for x in items})
+    ncoll = {}
     for k in (1, 2, 3, 4):
         g = collections.defaultdict(list)
         for s in seqs:
             if len(s) >= k:
                 g[spectrum(s, k)].append(s)
         coll = [v for v in g.values() if len(v) > 1]
+        ncoll[k] = len(coll)
         print(f"    k={k}: {len(seqs):,} distinct sequences, {len(coll)} spectra shared by >= 2 of them "
               f"({sum(len(v) for v in coll)} sequences)")
         if coll and k >= 2:
             ex = coll[0]
             names = [next((x[1] or x[0]) for x in items if x[3] == s) for s in ex[:4]]
             print(f"      e.g. {names}, lengths {[len(s) for s in ex[:4]]}")
-    row("X", "collisions of k-spectra among distinct human proteins counted for k = 1-4", True)
+    # closed trails: proteins whose first and last (k-1)-mers coincide.  For such a protein the
+    # ends are not determined by the k-spectrum; for all others they are, and then a shared
+    # k-spectrum restricts to a shared (k-1)-spectrum, and so on down to k = 2.
+    closed = collections.Counter()
+    for x in items:
+        for b in borders(x[3]):
+            closed[b + 1] += 1
+    kmax_closed = max(closed) if closed else 0
+    print("    proteins whose first and last (k-1)-mers coincide: "
+          + ", ".join(f"k={k}: {closed[k]}" for k in sorted(closed))
+          + f"; none for k > {kmax_closed}")
+    no_coll_234 = all(ncoll[k] == 0 for k in (2, 3, 4))
+    okX = no_coll_234 and kmax_closed <= 4
+    print(f"    hence no two distinct proteins share a k-spectrum for any k >= 2: checked directly "
+          f"for k = 2, 3, 4 ({no_coll_234}), and by restriction to k = 2 for k >= 5, where every "
+          f"trail is open ({kmax_closed <= 4})")
+    row("X", "collisions of k-spectra among distinct human proteins counted for k = 1-4; none for "
+             "any k >= 2", okX)
+
+    # (D) two strands: which strand-invariant local encoders are constant on DS
+    print("\n=== (D) DNA: a strand-invariant local encoder is constant on the double-stranded fibre "
+          "if it is additive, and need not be otherwise ===")
+    Sd, Td, K = "AAAAAT", "AATTTT", 2
+    same_ds = ds_spectrum(Sd, K) == ds_spectrum(Td, K)
+    quad = lambda s: sum(v * v for v in circ_spectrum(s, K).values())
+    inv_ok = quad(Sd) == quad(revcomp(Sd)) and quad(Td) == quad(revcomp(Td))
+    print(f"    circular S = {Sd}, T = {Td}, 2-mers: double-stranded spectra equal {same_ds}; "
+          f"phi = sum of squared 2-mer counts is strand-invariant ({inv_ok}), "
+          f"phi(S) = {quad(Sd)}, phi(T) = {quad(Td)}")
+    rd = random.Random(12)
+    okD, nd = same_ds and inv_ok and quad(Sd) != quad(Td), 0
+    for _ in range(300):
+        N = rd.randrange(8, 40)
+        Kk = rd.randrange(2, 6)
+        s = "".join(rd.choice("ACGT") for _ in range(N))
+        f = {}
+        add = lambda x: sum(c * f.setdefault(w, rd.randrange(-9, 10)) for w, c in circ_spectrum(x, Kk).items())
+        # an inversion flanked by an inverted repeat of length Kk - 1 stays in the fibre
+        k1 = Kk - 1
+        pos = collections.defaultdict(list)
+        for i in range(N):
+            pos[(s + s)[i:i + k1]].append(i)
+        mates = []
+        for w, P in pos.items():
+            for i in P:
+                for j in pos.get(revcomp(w), ()):
+                    d = (j - i) % N
+                    if d and d + k1 <= N:
+                        t = s[i:] + s[:i]
+                        mates.append(revcomp(t[:d + k1]) + t[d + k1:])
+        for t in mates[:5]:
+            if ds_spectrum(t, Kk) != ds_spectrum(s, Kk):
+                okD = False
+            # additive and symmetrised: phi(x) = sum_w n_w(x) f(w) + the same for the other strand
+            okD &= add(s) + add(revcomp(s)) == add(t) + add(revcomp(t))
+            nd += 1
+    print(f"    {nd} pairs (S, an inversion of S at an inverted repeat), windows 2-5: the symmetrised "
+          f"sum-pooled encoder with random integer weights agrees on every pair: {okD}")
+    row("D", "a strand-invariant additive local encoder is constant on the double-stranded fibre; the "
+             "strand-invariant local encoder 'sum of squared counts' is not", okD)
 
     # (M) fibre-mates and local encoders
     print("\n=== (M) fibre-mates at k = 25: APAAC(lambda = 24) and a window-25 CNN cannot tell them apart ===")

@@ -20,7 +20,7 @@ cancelled exactly by the division: the number of sequences is $(r-1)!$ at every 
 Third, the
 group detects how repeats \emph{interleave}: for two repeats of length $L$ occurring twice
 each, the disjoint and nested arrangements $A\,A\,B\,B$ and $A\,B\,B\,A$ have isomorphic
-compacted graphs and $\K(G_k)\cong(\Z/2)^{2s-2}$, the direct sum of the two single-repeat
+compacted graphs and $\K(G_k)\cong(\Z/2)^{2s-2}$ with $s=L-k+1$, the direct sum of the two single-repeat
 contributions, while the interleaved arrangement $A\,B\,A\,B$ has $\K(G_k)\cong(\Z/2)^{2s-1}$,
 one extra $\Z/2$ that survives to $k=L$ after both individual contributions have died. The
 degree data and the multiplicities are identical in all three cases, and the extra $\Z/2$ is
@@ -60,7 +60,8 @@ behind it.
 Two literatures meet here, and we claim nothing in either. On the combinatorial side the
 critical groups of \emph{complete} de Bruijn graphs are completely understood: Knuth
 \cite{Knuth} gave the line-digraph recursion, Levine \cite{Levine} the group structure
-$\K(\DB(2,n))\cong\bigoplus_{j=1}^{n-1}(\Z/2^{j})^{2^{\,n-1-j}}$, and Chan, Hollmann and
+$\K(\DB(2,n))\cong\bigoplus_{j=1}^{n-1}(\Z/2^{j})^{2^{\,n-1-j}}$, Bidkhori and Kishore
+\cite{BidkhoriKishore} a bijective proof of Knuth's count, and Chan, Hollmann and
 Pasechnik \cite{CHP} the generalised de Bruijn and Kautz cases. On the assembly side,
 counting reconstructions via BEST is established \cite{KSP,Loukides}, as are uniqueness and
 safety criteria \cite{ObscuraTomescu} and feasibility thresholds \cite{BBT,NagarajanPop}.
@@ -128,8 +129,12 @@ the isomorphism class does not depend on the root, and $|\K(G)|$ is the number o
 arborescences. We compute it as a Smith normal form.
 
 \begin{remark}[The tower]\label{ch01:rem:tower}
-$G_{k+1}(S)$ is a spanning subgraph of the line digraph $L(G_k(S))$, with equality for the
-complete de Bruijn graph; the prefix and suffix maps are the tail and head maps of $G_k$.
+The vertices of $G_{k+1}(S)$ are the distinct arcs of $G_k(S)$, and its arcs are the $N$
+pairs of consecutive arcs along $S$. So $G_{k+1}(S)$ is obtained from the line digraph
+$L(G_k(S))$ by keeping the $N$ arcs that $S$ traverses and identifying the vertices that
+are parallel arcs of $G_k$; for the complete de Bruijn graph, which has no parallel arcs
+and in which every pair of consecutive arcs occurs, it is the line digraph itself. The
+prefix and suffix maps are the tail and head maps of $G_k$.
 The line-digraph recursion for arborescences \cite{Knuth} gives Knuth's formula and reproduces
 $|\K(\DB(\sigma,k))|=\sigma^{\sigma^{k}-k-1}$ (check~(T)); check~(L) reproduces Levine's
 decomposition. These are consistency checks on our conventions, not results.
@@ -185,12 +190,14 @@ is $8\cdot1/16=\tfrac12$, the single reconstruction having $d(T)=2$.
 Let $v$ be a vertex of a connected balanced multidigraph $G$ with $d^{-}(v)=d^{+}(v)=1$,
 whose incoming and outgoing arcs are distinct, say $u\to v$ and $v\to w$. Let $G'$ be
 obtained by deleting $v$ and replacing those two arcs by a single arc $u\to w$. Then
-$\K(G')\cong\K(G)$. Self-loops may be deleted freely: a loop at $v$ adds $1$ to both
+$\K(G')\cong\K(G)$; here $u=w$ is allowed, and the new arc is then a loop. Self-loops may
+be deleted freely: a loop at $v$ adds $1$ to both
 $D^{+}_{vv}$ and $A_{vv}$ and so does not appear in $\Delta$.
 \end{lemma}
 
 \begin{proof}
-Root away from $v$ and $u$. The row of $v$ in $\Delta$ is $e_v-e_w$ and the column of $v$
+If $u$ and $v$ are the only vertices, both groups are trivial. Otherwise root away from
+$v$ and $u$. The row of $v$ in $\Delta$ is $e_v-e_w$ and the column of $v$
 has a single off-diagonal entry, in the row of $u$; adding the row of $v$ to the row of $u$
 clears it and turns the row of $u$ into its row in $\Delta(G')$, after which the row and
 column of $v$ form a unit block. Both operations are unimodular. The statement about loops
@@ -201,15 +208,18 @@ Iterating the lemma yields the \emph{compacted} (unitig) de Bruijn graph, in whi
 maximal non-branching path is one arc and only branch vertices survive.
 
 \begin{theorem}[A repeat of length $L$ and multiplicity $r$]\label{ch01:thm:repeat}
-Let $W$ have length $L$ and let $S$ be circular with every $k$-mer occurring once except
-the $L-k+1$ $k$-mers of $W$, each occurring exactly $r\ge2$ times. Then for $1\le k\le L$
+Let $W$ be a word of length $L$ and let $1\le k\le L$. Let $S$ be a circular sequence in
+which $W$ occurs exactly $r\ge2$ times, the $L-k+1$ $k$-mers of $W$ are pairwise distinct
+and occur exactly $r$ times each, and every other $k$-mer occurs once. Then
 \[
 \K\bigl(G_k(S)\bigr)\;\cong\;(\Z/r)^{\,L-k}.
 \]
 \end{theorem}
 
 \begin{proof}
-Put $s=L-k+1$ and let $v_1,\dots,v_s$ be the $k$-mers of $W$ in order. Every other vertex
+Put $s=L-k+1$ and let $v_1,\dots,v_s$ be the $k$-mers of $W$ in order. Each $v_i$ occurs
+$r$ times in the $r$ copies of $W$ and nowhere else, so for $i<s$ all $r$ arcs leaving
+$v_i$ go to $v_{i+1}$. Every other vertex
 has in- and out-degree $1$; contract them. What remains is the spine $v_i\to v_{i+1}$ with
 multiplicity $r$ and $r$ arcs $v_s\to v_1$. Rooted at $v_1$, on $v_2,\dots,v_s$ the
 out-Laplacian is $r(I-N)$ with $N$ the nilpotent shift; $I-N$ is unimodular, so the
@@ -217,7 +227,8 @@ cokernel is $(\Z/r)^{s-1}$.
 \end{proof}
 
 \begin{remark}[The group of a repeat counts labels, not sequences]\label{ch01:rem:repeatcount}
-In Theorem~\ref{ch01:thm:repeat} the $s-1$ spine arcs are $(k{+}1)$-mers of multiplicity $r$,
+In Theorem~\ref{ch01:thm:repeat} suppose that every copy of $W$ is followed by a $k$-mer
+that is not in $W$. The $s-1$ spine arcs are $(k{+}1)$-mers of multiplicity $r$,
 and every other $(k{+}1)$-mer occurs once, because it begins or ends with a $k$-mer that
 occurs once. So $|\K|=r^{s-1}$, $\Loc=((r-1)!)^{s}$ and $\prod_em(e)!=(r!)^{s-1}$,
 and by Proposition~\ref{ch01:prop:decomp} the number of reconstructions is
@@ -233,8 +244,11 @@ the same cancellation applies to it there.
 
 \section{Two repeats: the group sees interleaving}\label{ch01:sec:interleave}
 
-Fix two distinct words $A,B$ of length $L$ and a circular sequence in which each occurs
-exactly twice, non-overlapping, with every other $k$-mer unique; put $s=L-k+1$. The four
+Fix two distinct words $A,B$ of length $L$, a word length $k\le L$, and a circular sequence
+in which each of $A$, $B$ occurs exactly twice. Put $s=L-k+1$. We assume, as in
+Theorem~\ref{ch01:thm:repeat}, that the $2s$ $k$-mers of $A$ and $B$ are pairwise distinct and
+occur exactly twice each, that every other $k$-mer occurs once, and that the four
+occurrences are separated by segments containing such $k$-mers. The four
 occurrences can be arranged in three ways around the circle:
 \[
 \text{disjoint}\ A\,A\,B\,B,\qquad \text{nested}\ A\,B\,B\,A,\qquad
@@ -277,7 +291,9 @@ coincide; interleaved gives $a_s\!\to\!b_1$ twice and $b_s\!\to\!a_1$ twice.
 is $2(I-N)$, $N$ the shift along that path (both arcs of $b_s$ go to the deleted root).
 $I-N$ is unimodular, so $\K\cong(\Z/2)^{2s-1}$.
 
-(i) Root at $a_1$; write $x_v$ for the generator of the cokernel presentation at $v$. The
+(i) For $s=1$ the compacted graph has the two vertices $a_1,b_1$, one arc each way and a
+loop at each, so the reduced Laplacian is $(1)$ and $\K$ is trivial. Let $s\ge2$.
+Root at $a_1$; write $x_v$ for the generator of the cokernel presentation at $v$. The
 rows of $a_s$ and $b_s$ read $2x_{a_s}-x_{b_1}$ and $2x_{b_s}-x_{b_1}$, so $x_{b_1}=2x_{a_s}$
 and $x_{b_1}$ can be eliminated. On the remaining $2s-2$ generators
 $a_2,\dots,a_s,b_2,\dots,b_s$ every relation is now even --- the spine relations
@@ -311,7 +327,10 @@ but its two exits lead to different places and there is only one way to thread i
 two interleaved repeats at $k=L$ there is a genuine choice --- leave $A$ for the first $B$
 or the second --- and $\Z/2$ records it. Nested and disjoint repeats offer no such
 choice: whichever way one threads $A$, the two $B$'s are traversed consecutively. This is
-the algebraic form of the folklore that interleaved repeats are what makes assembly hard.
+the algebraic form of a known fact. By the theorem of Ukkonen and Pevzner
+\cite{Ukk92,Pev95}, two sequences with the same spectrum differ by transpositions of
+segments bounded by repeated words. Such a transposition takes place at a pair of
+interleaved repeats, and the exchange of the segments after the two copies of $B$ is one.
 Additivity of $\K$ over two repeats therefore holds exactly when they do not interleave;
 the general correction term is indexed by the interleaving pattern,
 Theorem~\ref{ch01:thm:interleave} is its two-repeat case, and Chapter~\ref{chap:ch03} identifies it in
@@ -346,10 +365,12 @@ interleaving correction is a function of the chord diagram of the six occurrence
 the rank over $\mathbb F_2$ of its intersection matrix. It is not.
 
 \begin{proposition}[Three repeats]\label{ch01:prop:three}
-Let $A,B,C$ be distinct words of length $L$, each occurring exactly twice, with every other
-$k$-mer unique and $s=L-k+1$. Let $D_w$ be the digraph on the three symbols with one arc
-from the symbol of each occurrence to the symbol of the next occurrence around the circle,
-loops deleted. Then $\K(G_L)\cong\K(D_w)$, and according to which pairs of the three chords
+Let $A,B,C$ be distinct words of length $L$, each occurring exactly twice, under the
+hypotheses of this section: with $s=L-k+1$, their $3s$ $k$-mers are pairwise distinct and
+occur twice each, and every other $k$-mer occurs once. Let $D_w$ be the digraph on the three
+symbols with one arc
+from the symbol of each occurrence to the symbol of the next occurrence around the circle;
+loops do not enter $\K(D_w)$. Then $\K(G_L)\cong\K(D_w)$, and according to which pairs of the three chords
 cross:
 \begin{center}\small
 \begin{tabular}{lccc}
@@ -367,12 +388,11 @@ In every case $\K(G_k)\cong(\Z/2)^{3(s-1)}\oplus\K(D_w)$ for $s=1,2$.
 \end{proposition}
 
 \begin{proof}
-At $s=1$ the compacted graph is $D_w$ by construction (Lemma~\ref{ch01:lem:contract} deletes
-the loops), which gives $\K(G_L)=\K(D_w)$; the four values are the sandpile groups of the
+At $s=1$ the compacted graph is $D_w$ by construction, which gives $\K(G_L)=\K(D_w)$; the four values are the sandpile groups of the
 four $2$-regular digraphs on three vertices that occur. For instance the path pattern
 $A\,B\,A\,C\,B\,C$ gives the complete symmetric digraph on three vertices, whose sandpile
 group is $\Z/3$. The $s=2$ column and the splitting are verified exactly on all $90$
-circular words with two of each letter (check~(M)); the splitting for general $s$, and for
+words with two of each letter, read circularly (check~(M)); the splitting for general $s$, and for
 any number of repeats, is Corollary~\ref{ch03:cor:clean}.
 \end{proof}
 
@@ -442,7 +462,7 @@ genome length; the next section shows what this means in practice.
 \section{A real genome}\label{ch01:sec:real}
 
 Bacteriophage $\varphi$X174 (GenBank NC\_001422.1, $5386$ bp, circular) was the first
-genome ever sequenced. Its longest exact circular repeat has length $R=12$.
+DNA genome to be sequenced. Its longest exact circular repeat has length $R=12$.
 Table~\ref{ch01:tab:phix} gives the critical-group spectrum around that scale. The compaction
 is dramatic: at $k=10$ the graph has $5339$ vertices and $47$ branch points, and the Smith
 normal form takes ten milliseconds. The group order at $k=10$ is $4.4\times10^{12}$; it
@@ -488,8 +508,8 @@ Theorem~\ref{ch01:thm:interleave} at $s=1$.
 
 \paragraph{False.} The collapse order is not one more than the longest repeat. With $R(S)$
 the longest repeated substring and $k^{*}(S)$ the least $k$ with $\K(G_k)$ trivial, over
-$40$ random sequences of length $100$ we find $k^{*}=R$ in $26$ cases and $k^{*}=R+1$ in
-$13$ (check~(C)). Exhaustive search over short binary sequences gives minimal witnesses:
+$40$ random sequences of length $100$ we find $k^{*}=R$ in $26$ cases, $k^{*}=R+1$ in
+$13$ and neither in one (check~(C)). Exhaustive search over short binary sequences gives minimal witnesses:
 \texttt{AACAC} has $R=3$, $k^{*}=3$; \texttt{AACACC} has $R=2$, $k^{*}=3$; and homopolymer
 runs such as \texttt{AAAA} have $k^{*}<R$, because a repeat that always extends the same
 way branches nowhere. Theorem~\ref{ch01:thm:repeat} explains the first family and
@@ -532,7 +552,7 @@ key & check & \# & mode\\
 (E) & BEST \eqref{ch01:eq:best} against brute-force enumeration of arc-rooted circuits & 6/6 & exact\\
 (R) & Theorem~\ref{ch01:thm:repeat}, $54$ parameter settings & 1/1 & exact\\
 (I) & Theorem~\ref{ch01:thm:interleave}: sequences, compacted graphs, symbolic SNF & 3/3 & exact\\
-(M) & Proposition~\ref{ch01:prop:three}: all $90$ circular words of three repeats, $s=1,2$ & 1/1 & exact\\
+(M) & Proposition~\ref{ch01:prop:three}: all $90$ words of three repeats, $s=1,2$ & 1/1 & exact\\
 (N) & Theorem~\ref{ch01:thm:notdeg} witnesses; degree-class splitting rate & 2/2 & exact / sampled\\
 (C) & collapse order: statistics; minimal binary witnesses & 2/2 & sampled / exact\\
 (P) & Lemma~\ref{ch01:lem:contract}: contraction and self-loops & 2/2 & exact\\
@@ -557,6 +577,3 @@ count genome reconstructions is due to \cite{KSP}. What we claim as new is
 Theorems~\ref{ch01:thm:repeat}, \ref{ch01:thm:interleave} and \ref{ch01:thm:notdeg} with
 Corollary~\ref{ch01:cor:insufficient}, and Lemma~\ref{ch01:lem:contract} with its use in
 Sections~\ref{ch01:sec:compute}--\ref{ch01:sec:real}.
-
-A detailed reading of an earlier version of this chapter made four corrections; all were
-right and all are incorporated, and we are grateful for them.

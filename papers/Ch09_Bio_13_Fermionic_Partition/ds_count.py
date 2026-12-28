@@ -14,8 +14,10 @@ imbalance-bounded backtracking as Bio 8, compiled with numba, and evaluates Nseq
     use one of them in every in-tree, so t(G) = w t(G / (v->u)) -- and a determinant of the
     small remainder;
   * everything modulo five primes below 2^31, Loc and 1/prod c(a)! from tables; the half-sum
-    is recovered by the Chinese remainder theorem, which is exact because it is below Bio 8's
-    upper bound 1.368e36 < the product of the primes.
+    is recovered by the Chinese remainder theorem, which is exact because every Nseq(c) is an
+    integer (an orbit of multiplicity 1 excludes periodic reconstructions) and the half-sum is
+    at most (number of half-box points) x prod over vertex orbits of d_D(v)! = 8.6e27, far below
+    the product of the primes, 2^155 (ds_fermion.py, check B; the chapter's a-priori bound).
 
 Checks, all exact:
   (P) half-box point count and connected count at k = 10 against Bio 12 (halved: the
@@ -650,9 +652,13 @@ def main():
         okP = (npts == 1240843950 and ncon == 454551605 and nof == 0)
         row("P", "the half-box has 1,240,843,950 points of which 454,551,605 have connected "
                  "support, exactly half of Bio 12's two counts", "k = 10", okP)
-        okK = okP and (8610708632 <= n <= 1.368e36) and half < M4 // 2
-        row("K", f"#DS(phiX174, 10) = {n:,}, inside Bio 8's bounds 8,610,708,632 <= #DS <= "
-                 "1.368e36", "k = 10", okK)
+        # upper bound: Lemma "bound" of the chapter, 2 * 1,240,843,950 * U with
+        # U = 6,917,529,027,641,081,856 (printed by ds_fermion.py, check B)
+        UPPER = 2 * 1240843950 * 6917529027641081856
+        okK = okP and (8610708632 <= n <= UPPER) and UPPER < M4 // 2 and half < M4 // 2
+        row("K", f"#DS(phiX174, 10) = {n:,}, between the single-strand lower bound "
+                 f"8,610,708,632 and the proved upper bound {UPPER:.3e}, which is below half "
+                 "the product of the primes", "k = 10", okK)
 
     print("\n=== battery summary ===")
     bad = [k for k, ok in ROWS if not ok]

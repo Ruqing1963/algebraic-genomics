@@ -12,14 +12,16 @@ describe the moves that connect their members, prove where exact counting stops 
 show where the same fibres reappear in modern machine-learning representations of biological
 sequences.
 
-\paragraph{One strand (Part I).} For a single strand the fibre is the set of Eulerian circuits of a
-de Bruijn multigraph, and its size is a determinant, by the theorem of van Aardenne-Ehrenfest,
-de Bruijn, Smith and Tutte. The determinant factors into a local part, fixed by the branch
-statistics, and a global part: the order of the graph's sandpile group. Chapter~1 shows that the
-global part is not determined by the branch statistics. Chapter~2 turns the group into a coordinate
-system on reconstructions, one chip per rearrangement. Chapter~3 splits it along the repeats into a
-part that longer words remove and a part that no word length removes. Chapter~4 shows where pairwise
-repeat data stop describing it.
+\paragraph{One strand (Part I).} For a single strand the fibre is spelled by the Eulerian circuits
+of a de Bruijn multigraph, and the number of circuits is a determinant, by the theorem of
+van Aardenne-Ehrenfest, de Bruijn, Smith and Tutte. The determinant factors into a local part, fixed
+by the branch statistics, and a global part: the order of the graph's sandpile group. The number of
+sequences is the number of circuits divided by the factorials of the multiplicities of the repeated
+words. Chapter~1 shows that the global part is not determined by the branch statistics. Chapter~2
+turns the group into a coordinate system on labelled reconstructions, one chip per rearrangement.
+Chapter~3 splits it along the repeats into a part that longer words remove, which counts labels and
+not sequences, and a part that no word length removes. Chapter~4 shows where pairwise repeat data
+stop describing it.
 
 \paragraph{Two strands (Part II).} Real data do not know which strand a word came from. The
 reverse-complement double cover keeps every single-strand lemma (Chapter~5). But its involution is an
@@ -27,7 +29,9 @@ anti-automorphism of the Laplacian (Chapter~6), and the double-stranded count is
 determinant but a sum of determinants over the lattice points of a box (Chapter~7). For the phage
 $\phi$X174 at word length $10$ the box has $2\,481\,687\,900$ points (Chapter~8), and the count is
 $31\,925\,753\,246\,212$ (Chapter~9). Chapter~10 proves that this is not a failure of ingenuity:
-the double-stranded count is $\#$P-hard, so no closed formula computes it unless $\mathrm{FP}=\#\mathrm P$.
+for even word length the double-stranded count is $\#$P-hard, so no polynomial-time formula is
+correct on all inputs unless $\mathrm{FP}=\#\mathrm P$. The hard instances have word length of order
+$\log|S|$, and odd word length is open.
 
 \paragraph{Fibres and moves (Part III).} The members of a fibre are connected by explicit moves:
 transpositions between direct repeats and inversions between inverted repeats. Chapter~11 computes
@@ -41,9 +45,10 @@ group.
 \paragraph{Algorithms (Part IV).} Hardness is a statement about the worst case. Real genomes are
 tractable when their tangled parts are small, and the book names the reason each time. Chapter~15
 reduces the $4.6$-million-vertex graph of \emph{E.~coli} to $115$ vertices by contracting everything
-except repeats. Chapter~16 computes the single-strand determinant in linear time along the snarl tree
-of a genome graph. Chapter~17 describes the polytope of isoform abundances compatible with splicing
-data.
+except repeats, and finds that the genome has about $10^{39}$ reconstructions from its $151$-mers.
+Chapter~16 computes the single-strand determinant along the snarl tree of a genome graph by sparse
+elimination, in linear time for each prime modulus. Chapter~17 describes the polytope of isoform
+abundances compatible with splicing data, and a product formula for its integer points.
 
 \paragraph{How the results are checked.} Every chapter comes with a verification script, and every
 number in the text, the tables and the figures is printed by one of them. The scripts check three
@@ -62,11 +67,12 @@ and the reference transcripts. The script \texttt{build\_all.py} compiles every 
 every check; \texttt{-{}-quick} takes about half an hour, \texttt{-{}-full} an afternoon. The state of
 that build for this release is recorded at the end of the book.
 
-\paragraph{What the book corrects.} Several chapters began as specifications that turned out to be
-wrong in part: a rank that was not the number of inverted repeats, a normalisation that was missing,
-a tensor network that was a Schur complement, a polynomial formula that cannot exist. Each chapter
-says which parts of its specification failed and why. We have kept these corrections in the text
-because they are part of the result.
+\paragraph{What the book corrects.} Several natural expectations turn out to be wrong: a rank that
+is not the number of inverted repeats, a normalisation that cannot be omitted, a tensor network that
+is a Schur complement, a polynomial formula that cannot exist. The chapters say where an expectation
+fails and why, because that is part of the result. This version of the book corrects errors of
+the earlier ones, the most important being that the first counted Eulerian circuits where it meant
+sequences; the file \texttt{CHANGELOG.md} of the repository lists every correction.
 
 \paragraph{How to read it.} Part~I is self-contained. Part~II assumes Chapters~1 and~3. Part~III can be
 read after Chapter~7. Part~IV uses Chapter~3 (Chapter~15) and the BEST theorem (Chapters~16, 17). The

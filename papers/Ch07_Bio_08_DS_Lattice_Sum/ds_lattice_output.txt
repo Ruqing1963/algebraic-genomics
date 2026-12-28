@@ -3,13 +3,15 @@
 
 === (D) the double cover with labelled arcs; (L) rank of Lambda^- ===
       k   |V|  fixV   |A_c|  fixA   sum m   b0   rank Z_1   rank Lambda^-   (|A_c|-|V|+2-fixA-fixV)/2
-     13     0     0       0     0       0    -          -               0                          -     (no repeated k-mer on either strand: D_k is the two disjoint cycles S, Sbar)
+     13     2     0       2     0       2    2          2               1                          1.0     ok     (no repeated k-mer on either strand: D_k is the two disjoint cycles S, Sbar, with one marker vertex on each)
      12     7     1      14     0      14    1          8               4                          4.0     ok
      11    30     0      53     1      60    1         24              12                         12.0     ok
      10   125     3     222     0     252    1         98              48                         48.0     ok
       9   396     0     685     3     812    1        290             144                        144.0     ok
-  [ok]   (D) D_k with labelled arcs is balanced; rho is a free involution on labelled arcs with rc contents; m(rho a) = m(a); rho-fixed contents have even multiplicity   [k = 9..12] [exact]
-  [ok]   (L) rank Lambda^- = (|A_c| - |V| + 2 - #fixA - #fixV)/2, the Hopf trace of the arc-reversing involution -- not the number of inverted repeats   [k = 9..12] [exact]
+     k=13: 2 box points, 2 with connected support, #DS = 2; the points are spec(S) and spec(Sbar): True
+     gcd of the multiplicities m(a): k=13: 1, k=12: 1, k=11: 1, k=10: 1, k=9: 1;  contents of multiplicity one: k=13: 2, k=12: 14, k=11: 46, k=10: 192, k=9: 560
+  [ok]   (D) D_k with labelled arcs is balanced; rho is a free involution on labelled arcs with rc contents; m(rho a) = m(a); rho-fixed contents have even multiplicity; the multiplicities have no common divisor, so every reconstruction is aperiodic   [k = 9..13] [exact]
+  [ok]   (L) rank Lambda^- = (|A_c| - |V| + 2 - #fixA - #fixV)/2, the Hopf trace of the arc-reversing involution -- not the number of inverted repeats; at k = 13 the box has two points, spec(S) and spec(Sbar), and #DS = 2   [k = 9..13] [exact]
 
     the k-mers shared by the two strands (what glues D_k):
       k=12: 1 inverted-repeat pair(s), 1 palindrome(s); rank Lambda^- = 4
@@ -43,8 +45,8 @@
     N_seq histogram over the connected points: 2x2, 1x6
 
 === k = 11: the box  Lambda^- cap {|f| <= m, f == m mod 2} ===
-    528 box points   [0.1s]
-    every point: c >= 0, balanced, c + rho c = m   [0.4s]
+    528 box points   [0.0s]
+    every point: c >= 0, balanced, c + rho c = m   [0.2s]
     connected support (N_seq > 0): 218 of 528 points
     #DS = sum_f N_seq(c_f) = 864      un-normalised sum_f t(c_f) prod(d+-1)! = 2756
   [ok]   (B) k=11: all 528 box points give c >= 0, balanced, c + rho c = m   [528 points] [exact]
@@ -96,4 +98,4 @@
 
 === battery summary ===
   TOTAL 9/9 passed
-  elapsed 2s
+  elapsed 1s

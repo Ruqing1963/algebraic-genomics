@@ -24,7 +24,7 @@ reconstructions are
 exhibited, they are $A\,X\,B\,Y\,A\,Z\,B\,U$ and $A\,X\,B\,U\,A\,Z\,B\,Y$ for two interleaved
 repeated $12$-mers, and a single chip exchanges the $433$ and $181$ bp segments. This is
 the $\Z/2$ of the interleaving theorem of Chapter~\ref{chap:ch01}, realised in the first
-genome ever sequenced. Eight checks, exact except the two sampling rows.
+DNA genome to be sequenced. Eight checks, exact except the two sampling rows.
 \end{chaptersummary}
 
 \section{Introduction}\label{ch02:sec:intro}
@@ -209,15 +209,22 @@ metric of $\K(G)$.
 
 This is the sense in which the group is a coordinate system rather than merely a count.
 Check~(W) computes the word for two independently sampled reconstructions of a
-$27$-element torsor: three chips.
+$27$-element torsor: three chips. The distance is not symmetric already on the example
+above: among its $12$ arborescences the largest distance is $4$, and
+$\delta(T,T')\ne\delta(T',T)$ for $96$ of the $132$ ordered pairs, for instance $2$ one way
+and $3$ back (check~(M)).
 
 One thing a chip is \emph{not} is a single transposition. The rotor walk re-threads every
 branch vertex it passes on its way to the sink, so one chip can change the tree arc at
 several junctions at once. On the compacted $\varphi$X174 graph at $k=11$, which has ten
 branch vertices, the nine generators change $6,5,3,2,4,2,3,1,0$ tree arcs respectively
-(check~(J)); only one of them is a single re-threading. The directed distance of
-Proposition~\ref{ch02:prop:distance} is therefore not the transposition or reversal distance
-of comparative genomics, and we see no immediate inequality between them.
+(check~(J)); only one of them is a single re-threading. The moves that the literature
+already has are different. By the theorem of Ukkonen and Pevzner \cite{Ukk92,Pev95}, two
+sequences with the same spectrum are joined by transpositions of segments bounded by
+repeated words; the exchange of Proposition~\ref{ch02:prop:phix} is one such transposition,
+and there it coincides with one chip. In general the directed distance of
+Proposition~\ref{ch02:prop:distance} is not the transposition distance, nor the reversal
+distance of comparative genomics, and we see no immediate inequality between them.
 
 \section{Sampling, and what the group adds}\label{ch02:sec:sampling}
 
@@ -241,16 +248,19 @@ conditioned on a prescribed value of some coordinates. What it does \emph{not} g
 linear way to impose local constraints, as the next remark records.
 
 \begin{remark}[Local constraints are not cosets]\label{ch02:rem:cosets}
-A long read that spans a branch vertex $v$ fixes which out-arc of $v$ is the tree arc,
-selecting $S_{e}=\{T\in\Arb(G):T(v)=e\}$. If several such constraints could be combined
-by linear algebra in $\K(G)$, each $S_e$, transported to the group through the torsor,
-would have to be a coset of a subgroup. It is not: on the graph of \texttt{ACACCAAAACCA}
+The simplest local constraint on the torsor fixes which out-arc of a branch vertex $v$ is
+the tree arc, that is, the last exit from $v$: it selects
+$S_{e}=\{T\in\Arb(G):T(v)=e\}$. A long read that spans $v$ gives a constraint of another
+kind. It pairs an in-arc of $v$ with an out-arc, which is a condition on the exit order at
+$v$ as well as on the tree, and it is not tested here. If constraints of the simple kind
+could be combined by linear algebra in $\K(G)$, each $S_e$, transported to the group
+through the torsor, would have to be a coset of a subgroup. It is not: on the graph of \texttt{ACACCAAAACCA}
 at $k=2$ ($|\K|=12$) two of the seven non-empty constraint sets are not cosets, on
 \texttt{CCAACAACCAAC} at $k=3$ three of nine, on \texttt{AABABBAABABB} two of eight;
 only the single-repeat graph \texttt{AABBAABBAABB} ($\K=(\Z/3)^{3}$) has every
 constraint a coset (check~(N)). The group structure is global; the local structure of
-arborescences is not linear in it, and a ``congruence solver'' for long-read
-disambiguation would have to be a search over the torsor, not a system of congruences.
+arborescences is not linear in it. So even the simplest local constraints are not a system
+of congruences, and we see no reason to expect the constraints of long reads to be one.
 \end{remark}
 
 \section{\texorpdfstring{$\varphi$X174: one global choice}{phiX174: one global choice}}\label{ch02:sec:phix}
@@ -287,9 +297,11 @@ the same content.
 
 This is precisely the situation of Theorem~\ref{ch01:thm:interleave} at $s=1$:
 a single repeat of multiplicity two leaves no circular ambiguity (its two threadings are
-rotations of one another), so a surviving $\Z/2$ at $k=L$ must come from two interleaved
-repeats, and the one bit it records is which of the two $B$-exits follows which $A$. The
-first genome ever sequenced has exactly one such pair of $12$-mers, and the group finds it.
+rotations of one another), so among the arrangements of that theorem a surviving $\Z/2$ at
+$k=L$ comes from two interleaved
+repeats, and the one bit it records is which of the two $B$-exits follows which $A$. That
+the phage is in this situation is the computation above, not a consequence of the theorem. The
+first DNA genome to be sequenced has exactly one such pair of $12$-mers, and the group finds it.
 At $k=11$ the group $\Z/2\oplus\Z/66$ has $132$ elements, and here circuits and sequences
 differ: the two $12$-mers $A$ and $B$ are repeated, $\prod_em(e)!=4$, and the $132$
 labelled reconstructions spell $33$ sequences (Table~\ref{ch01:tab:phix}). Chapter~\ref{chap:ch03}
@@ -300,8 +312,9 @@ The biology of the one bit is worth stating, because it is not what one might ho
 the feature table of NC\_001422.1, the exchanged segment $U$ ($276..456$) spans the
 junction of genes $C$ ($133..393$) and $D$ ($390..848$), and $Y$ ($2772..3204$) spans the
 junction of the spike genes $G$ ($2395..2922$) and $H$ ($2931..3917$); the four repeat
-occurrences lie in $C$, $D$, $G$ and $H$ respectively. Exchanging a $C/D$ junction for a
-$G/H$ junction breaks the reading frames on both sides, so the alternative reconstruction
+occurrences lie in $C$, $D$, $G$ and $H$ respectively. The exchange replaces the end of
+gene $C$ and the start of $D$ by the end of $G$ and the start of $H$, and conversely, so
+four genes are disrupted and the alternative reconstruction
 is not a viable isomer of the phage. It is the misassembly that an assembler working at
 $k=12$ is at risk of producing, and the group locates it exactly: one bit, two named $12$-mers, two
 named segments.
@@ -352,7 +365,8 @@ as it stands; a sandpile theory for bidirected de Bruijn graphs would have to st
 the signed or bidirected Laplacian \cite{Zas82}; Part~II takes this up. (b) What the
 invariant factors of a real genome's group mean position by position; Chapter~\ref{chap:ch03}
 separates the length-driven factors from the arrangement factors, and goes no further. (c) Whether the directed distance of
-Proposition~\ref{ch02:prop:distance} relates to any edit distance between assemblies; since a
+Proposition~\ref{ch02:prop:distance} relates to any edit distance between assemblies, in
+particular to the number of transpositions of \cite{Ukk92,Pev95}; since a
 single chip can re-thread many junctions (Section~\ref{ch02:sec:moves}), it is not the
 transposition distance, and any relation would have to pass through the structure of
 rotor walks on the compacted graph.
@@ -363,4 +377,4 @@ Theorem~\ref{ch02:thm:torsor} is a composition of published results and is
 verified, not reproved; Proposition~\ref{ch02:prop:distance} is immediate from it;
 Proposition~\ref{ch02:prop:phix} is an exact computation reproducible in seconds. We searched
 for prior use of the sandpile torsor on genome graphs and for any critical-group treatment
-of bidirected de Bruijn graphs, and found neither; a search cannot establish a negative.
+of bidirected de Bruijn graphs, and found neither.

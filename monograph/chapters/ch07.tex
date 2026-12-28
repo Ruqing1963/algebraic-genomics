@@ -15,8 +15,8 @@ lattice of $D_k$, in the box $|f|\le m$, in the parity class of $m$. The count i
 multigraph divided by $\prod_a c(a)!$ --- and that division, invisible on one strand where it
 is a constant, is mandatory here because it varies from point to point. The rank of $\Lm$ is
 $(|A|-|V|+2-\#\mathrm{fix}_A-\#\mathrm{fix}_V)/2$ by the Hopf trace formula applied to an
-arc-reversing involution; it is \emph{not} the number of inverted repeats, and the guess that
-it is --- made in the planning of this chapter --- is refuted at $k=12$, where one inverted-repeat
+arc-reversing involution; it is \emph{not} the number of inverted repeats, and the natural guess
+that it is is refuted at $k=12$, where one inverted-repeat
 pair and one palindrome meet a lattice of rank four. For $\phi$X174 the sum gives $10$
 reconstructions at $k=12$ and $864$ at $k=11$, against $|\K(D_k)|=33$ and $25\,318\,912$, and
 an independent enumeration of closed walks with the strand-pairing constraint returns the
@@ -33,16 +33,16 @@ of the genome and not a theorem: a sequence with repeats and no inverted repeat 
 flip graph.
 \end{chaptersummary}
 
-\section{What was asked, and what is true}
+\section{The question}
 
 Part~I reads the reconstruction count of a circular sequence $S$ at word length $k$ off the
 critical group of its de Bruijn multidigraph $G_k(S)$ through the BEST theorem
 \cite{BEST,SmithTutte}. Chapter~\ref{chap:ch05} passed to the reverse-complement double cover
 $D_k(S)$ of Definition~\ref{ch05:def:cover} and found that everything single-stranded applies to
-it verbatim but that its involution $\rho(v)=\bar v$ reverses arcs. Chapter~\ref{chap:ch06} proved
-(Theorem~\ref{ch06:thm:anti}) that this is fatal for every covering-theoretic route: $P\Delta P=\Delta^{\mathsf T}$, the
-eigenlattices of $\rho$ are not $\Delta$-stable, the sandpile group $\K(D_k)$ sits in no
-covering sequence, and what $\rho$ provides instead is a symmetric linking form on $\K(D_k)$
+it verbatim but that its involution $\rho(v)=\bar v$ reverses arcs. Chapter~\ref{chap:ch06} showed
+(Theorem~\ref{ch06:thm:anti}) that this closes the covering-theoretic route: $P\Delta P=\Delta^{\mathsf T}$, the
+eigenlattices of $\rho$ are not $\Delta$-stable, the covering sequence of the quotient has no
+counterpart for the sandpile group $\K(D_k)$, and what $\rho$ provides instead is a symmetric linking form on $\K(D_k)$
 which for $\phi$X174 has no metabolizer because $|\K(D_k)|$ is not a square. That chapter closed
 with the statement that whatever counts double-stranded reconstructions is not the order of a
 distinguished subgroup of $\K(D_k)$, and left open what it is.
@@ -75,10 +75,10 @@ at least four. This is the de Bruijn-graph shadow of the fact, familiar from sor
 reversals \cite{HP99,BP96}, that a transposition is a product of reversals; here each reversal
 must be flanked by an inverted-repeat pair, and the price is four rather than three.
 
-Three corrections to the specification of this chapter are recorded in
-Remark~\ref{ch07:rem:corrections}: the rank of $\Lm$ is not the number of inverted repeats; the
-per-point count must be divided by $\prod c(a)!$; and flip-connectivity is a property of the
-genome, not a theorem.
+Three statements that are natural to expect turn out to be false, and
+Remark~\ref{ch07:rem:corrections} collects them: the rank of $\Lm$ is not the number of inverted
+repeats; the per-point count must be divided by $\prod c(a)!$; and flip-connectivity is a
+property of the genome, not a theorem.
 
 Throughout, $S$ is a circular sequence of length $N$ over $\{A,C,G,T\}$, $\bar S$ its reverse
 complement, $\bar w$ that of a word $w$, and a \emph{circular sequence} is a word up to
@@ -99,7 +99,11 @@ vertex set, $A$ the set of contents, $m\colon A\to\Z_{\ge1}$ the number of arcs 
 content, $\ell(a)$ the number of $(k{+}1)$-mers of the content $a$, and $\partial\colon
 \Z^A\to\Z^V$, $\partial a=\mathrm{head}(a)-\mathrm{tail}(a)$. The involution $\rho$ sends a
 vertex $w$ to $\bar w$, a content $a$ to $\bar a$, and the arc at position $p$ of one strand to
-the arc at the mirrored position of the other.
+the arc at the mirrored position of the other. If no $k$-mer is repeated on either strand,
+$D_k$ is the pair of disjoint cycles $S$ and $\bar S$ and the contraction would leave no vertex.
+In that case we keep one marker vertex on each cycle, a $k$-mer $w$ of $S$ and $\bar w$ on
+$\bar S$, so that each cycle is a single content from its marker to itself; nothing below
+depends on the choice of $w$.
 \end{definition}
 
 \begin{lemma}\label{ch07:lem:rho}
@@ -131,8 +135,10 @@ occurrences of $a$, in pairs, so $m(a)$ is even.
 $\bar S$ by $\bar S$, and the two walks meet exactly at $k$-mers common to $S$ and $\bar S$.
 \end{proof}
 
-Part (b) has a consequence worth stating: $\rho$ is never free on vertices and contents at
-once, since palindromic $k$-mers need even $k$ and palindromic $(k{+}1)$-mers need odd $k$.
+Part (b) has a consequence worth stating: $\rho$ never has a fixed vertex and a fixed content
+at once. A fixed vertex is a palindromic $k$-mer and needs even $k$; a fixed content has even
+multiplicity, so it is a single palindromic $(k{+}1)$-mer and needs odd $k$. When there is
+no palindrome of either kind, $\rho$ is free on both.
 For $\phi$X174, $k=12$ has one palindromic repeated $12$-mer (\texttt{TGGAGGCCTCCA} at
 $4483$) and no fixed content; $k=11$ has no fixed vertex and one fixed content, the $12$-mer
 just named, now read as an arc between its two halves. The same word moves from one column
@@ -216,16 +222,35 @@ $t(c)\Loc(c)=\prod_a c(a)!\sum_T 1/d(T)$. If the support of $c$ is disconnected 
 has no spanning arborescence and $t(c)=0$.
 \end{proof}
 
+\begin{lemma}[Aperiodicity]\label{ch07:lem:aper}
+Let $T$ be a double-stranded reconstruction with spectrum $c$. Then $d(T)$ divides $c(a)$ and
+$m(a)$ for every content $a$. In particular, if the multiplicities $m(a)$ have no common
+divisor --- for instance if some content has multiplicity one --- then every reconstruction
+is aperiodic, and the left side of Theorem~\ref{ch07:thm:lattice} is $\#\DS(S,k)$.
+\end{lemma}
+
+\begin{proof}
+The rotations of $T$ onto itself form a group of order $d(T)$. It permutes the occurrences
+of $a$ around $T$, and it acts freely on them, because a non-trivial rotation moves every
+position. So $d(T)$ divides $c(a)$. The reverse complement $\bar T$ has the same rotations,
+so $d(T)$ divides $\spec(\bar T)(a)=c(\bar a)$ as well, and $m(a)=c(a)+c(\bar a)$.
+\end{proof}
+
+For $\phi$X174 the hypothesis holds at every level from $k=9$ to $k=13$: in each row of
+Table~\ref{ch07:tab:rank} the sum $\sum m$ is less than $2|A|$, so some content has
+multiplicity one (check (D)). Wherever Theorem~\ref{ch07:thm:lattice} is quoted for this genome,
+here and in Chapters~\ref{chap:ch08} and~\ref{chap:ch09}, the weighted count is therefore the
+count.
+
 \begin{remark}[The normalisation is not optional]\label{ch07:rem:norm}
-On one strand there is a single lattice point, $c=m$, and $\prod_a m(a)!$ is a constant; the
-single-strand notes count in the \emph{arc-rooted} convention $t(m)\Loc(m)$ and never had to
-divide. Across the lattice the divisor $\prod_a c(a)!$ changes from point to point, and the
+On one strand there is a single lattice point, $c=m$, and $\prod_a m(a)!$ is a constant: it
+is the divisor of Proposition~\ref{ch01:prop:decomp}. Across the lattice the divisor $\prod_a c(a)!$ changes from point to point, and the
 un-normalised sum $\sum_f t(c_f)\Loc(c_f)$ is $\sum_T \prod_a c_T(a)!/d(T)$, which counts each
 reconstruction with a weight of its own. The two agree whenever $m\le1$, which is the case at
 $k=12$ for $\phi$X174, and disagree as soon as a content has two copies: at $k=11$ the
-un-normalised sum is $2756$ and the count is $864$ (check (N)). The single-strand number
-quoted for $\phi$X174 at $k=11$ in Table~\ref{ch01:tab:phix}, $|\K(G_{11})|\Loc=132$, is the arc-rooted
-count; the number of circular sequences with the spectrum of $S$ is $132/4=33$, and $33$ is
+un-normalised sum is $2756$ and the count is $864$ (check (N)). On one strand,
+Table~\ref{ch01:tab:phix} gives for $\phi$X174 at $k=11$ the $|\K(G_{11})|\Loc=132$ labelled
+reconstructions and the $132/4=33$ circular sequences with the spectrum of $S$, and $33$ is
 what appears at the point $c=\spec(S)$ of Table~\ref{ch07:tab:lattice}.
 \end{remark}
 
@@ -246,7 +271,7 @@ number of $\rho$-fixed contents of $D_k(S)$. Then
   \rank\Lp=\frac{|A|-|V|-2+\#\mathrm{fix}_A+\#\mathrm{fix}_V}{2}+b_0 ,
 \]
 where $b_0\in\{1,2\}$ is the number of components. The expression does not depend on the
-compaction: $|A|-|V|$ and $\#\mathrm{fix}_A-\#\mathrm{fix}_V$ are the same for the
+compaction: $|A|-|V|$ and $\#\mathrm{fix}_A+\#\mathrm{fix}_V$ are the same for the
 unitig-contracted graph and for the full de Bruijn graph of $S\bar S$.
 \end{theorem}
 
@@ -294,7 +319,7 @@ summands, and $f\mapsto(f,-\rho f)$ identifies $Z_1(G_k(S))$ with $\Lm$.
 $k$ & $|V|$ & $\#\mathrm{fix}_V$ & $|A|$ & $\#\mathrm{fix}_A$ & $\sum m$ & $b_0$ &
 $\rank Z_1$ & $\rank\Lm$\\
 \midrule
-13 &   0 & 0 &   0 & 0 &   0 & -- & -- & 0\\
+13 &   2 & 0 &   2 & 0 &   2 & 2 &   2 &   1\\
 12 &   7 & 1 &  14 & 0 &  14 & 1 &   8 &   4\\
 11 &  30 & 0 &  53 & 1 &  60 & 1 &  24 &  12\\
 10 & 125 & 3 & 222 & 0 & 252 & 1 &  98 &  48\\
@@ -304,13 +329,15 @@ $\rank Z_1$ & $\rank\Lm$\\
 \caption{$\phi$X174 (NC\_001422.1, $5386$\,bp). $\rank\Lm$ is computed as the corank of the
 balance matrix on orbit representatives, modulo two large primes, and agrees with
 Theorem~\ref{ch07:thm:rank} in every row. At $k=13$ no $k$-mer is repeated on either strand and
-$D_k$ is the pair of disjoint cycles $S,\bar S$. Check (L).}
+$D_k$ is the pair of disjoint cycles $S,\bar S$, each with the marker vertex of
+Definition~\ref{ch07:def:cover}; the box then has two points, $\spec(S)$ and $\spec(\bar S)$,
+and $\#\DS=2$. Check (L).}
 \label{ch07:tab:rank}
 \end{table}
 
 \begin{remark}[Not the number of inverted repeats]\label{ch07:rem:notIR}
 It is tempting to read $\rank\Lm$ as the number of independent inversions available to the
-genome, and both the specification of this chapter and its planning did. Table~\ref{ch07:tab:rank}
+genome. Table~\ref{ch07:tab:rank}
 refutes it. At $k=12$, $\phi$X174 carries exactly one inverted-repeat pair of length $\ge12$
 (\texttt{ATTAAGCTCATT} at $441$ against its reverse complement at $1448$) and one palindromic
 repeated $12$-mer, and $\rank\Lm=4$. At the other extreme, Corollary~\ref{ch07:cor:parity} says
@@ -358,7 +385,9 @@ a rearrangement of the whole genome in which two blocks are read from the other 
 $k=11$ the $218$ connected points carry $\Nseq$ values $33$ (twice), $18,16$ (twice each),
 $15$ (four times), $11$ (six), $10$ (two), $9$ (six), $6$ (22), $5$ (20), $4$ (six), $3$ (36),
 $2$ (56) and $1$ (54), summing to $864$. Every one of the $874$ reconstructions at the two
-levels is aperiodic, so $d(T)=1$ throughout and the weighted count is the count (check (A)).
+levels is aperiodic, so $d(T)=1$ throughout and the weighted count is the count: this is
+Lemma~\ref{ch07:lem:aper}, and it is confirmed on the enumerated walks (checks (A12) and (A11)
+of \texttt{ds\_flips.py}).
 
 \paragraph{The brute force.}
 Check (E) enumerates, by depth-first search on the content multigraph, every closed walk
@@ -388,8 +417,9 @@ $w\,X\,\bar w$ of $T$ by $w\,\overline X\,\bar w$, for a $k$-mer $w$ and a later
 $\bar w$, is a flip in the sense of Definition~\ref{ch07:def:flip}.
 \item[\rm(b)] $\spec(T')=\spec(T)-c_B+\rho c_B$, where $c_B$ is the usage of the block. A flip
 preserves the spectrum if and only if $c_B=\rho c_B$.
-\item[\rm(c)] Flipping the complementary block gives $\overline{T'}$; flipping the whole
-cycle at a palindromic visit gives $\bar T$.
+\item[\rm(c)] Flipping the complementary block gives $\overline{T'}$. The degenerate case
+$i=j$, at a visit of a palindromic vertex, would flip the whole cycle and give $\bar T$;
+Definition~\ref{ch07:def:flip} excludes it, and $T\mapsto\bar T$ is treated as a separate move.
 \item[\rm(d)] If $S$ carries no inverted repeat of length $\ge k$, no reconstruction admits a
 flip: the flip graph is discrete, with $2\Nseq(S)$ vertices.
 \end{enumerate}
@@ -408,18 +438,19 @@ in $\bar T$, so $w$ occurs at least twice in $T\bar T$, hence at least twice in 
 the spectrum identity, hence is a repeated $k$-mer, i.e.\ a vertex. (b) is the computation in
 (a). (c) The complementary block runs from $v_j$ to $v_i=\rho(v_j)$, and flipping it yields
 the walk $\bar a_{i-1}\cdots\bar a_{0}\bar a_{L-1}\cdots\bar a_{j}\;a_j\cdots$, which as a
-circular sequence is the reverse complement of $T'$; taking $i=j$ at a palindromic vertex
-flips everything. (d) By Lemma~\ref{ch07:lem:rho}(c) $D_k$ is then disconnected, $T$ lies in one
+circular sequence is the reverse complement of $T'$; for $i=j$ at a palindromic vertex the
+block is the whole cycle and its image is $\bar T$. (d) By Lemma~\ref{ch07:lem:rho}(c) $D_k$ is then disconnected, $T$ lies in one
 half, and $\rho(v_i)$ lies in the other for every visit, so no pair of visits qualifies; the
 reconstructions are those of $S$ and of $\bar S$.
 \end{proof}
 
-Part (d) says that connectivity of the flip graph is not a theorem: a genome with a
-multi-copy repeat and no inverted repeat has $2\Nseq(S)>2$ reconstructions and no move between
+Part (d) says that connectivity of the flip graph is not a theorem: a genome with no inverted
+repeat of length $\ge k$ and with $\Nseq(S)>1$ --- two interleaved repeats are enough
+(Remark~\ref{ch01:rem:seqcount}) --- has $2\Nseq(S)>2$ reconstructions and no move between
 any of them. What can be asked is whether a \emph{given} genome is flip-connected, and the
 answer for $\phi$X174 is yes, in a strong form.
 
-\begin{theorem}[$\phi$X174, computed]\label{ch07:thm:flips}
+\begin{theorem}[$\phi$X174; a computation, not a general theorem]\label{ch07:thm:flips}
 At $k=12$ and $k=11$:
 \begin{enumerate}
 \item[\rm(a)] the flip graph on all reconstructions ($10$, resp.\ $864$ vertices; $16$,
@@ -457,9 +488,8 @@ to flip first at an inverted-repeat pair of $S$, then at $\{a,\bar a\}$, and the
 first flip.
 \end{remark}
 
-\begin{remark}[Corrections to the specification]\label{ch07:rem:corrections}
-Three statements in the specification of this chapter, one of them originating in its planning,
-are not correct as stated. \emph{First}, $\rank\Lm$ is not the number of independent inverted
+\begin{remark}[Three expectations that fail]\label{ch07:rem:corrections}
+Three statements that are natural to expect are not correct as stated. \emph{First}, $\rank\Lm$ is not the number of independent inverted
 repeats of length $\ge k$ (Remark~\ref{ch07:rem:notIR}); it is given by Theorem~\ref{ch07:thm:rank}.
 \emph{Second}, the per-point term is not $t(c_f)\prod(d^+-1)!$ but that quantity divided by
 $\prod_a c_f(a)!$ (Remark~\ref{ch07:rem:norm}); the un-normalised sum is $2756$ where the count is
@@ -473,14 +503,14 @@ unconstrained model.
 \section{Scope, provenance, and what is open}
 
 \paragraph{Scope.} Lemma~\ref{ch07:lem:rho}, Lemma~\ref{ch07:lem:spectrum}, Theorem~\ref{ch07:thm:lattice},
-Theorem~\ref{ch07:thm:rank}, Corollary~\ref{ch07:cor:parity} and Proposition~\ref{ch07:prop:flip} are proved
+Lemma~\ref{ch07:lem:aper}, Theorem~\ref{ch07:thm:rank}, Corollary~\ref{ch07:cor:parity} and Proposition~\ref{ch07:prop:flip} are proved
 in full generality for a single circular sequence. Theorem~\ref{ch07:thm:flips} is a computation
 for one genome at two word lengths. The lattice sum is evaluated at $k=12$ and $k=11$; at
 $k=10$ the lattice has rank $48$ and the capacity-pruned backtracking enumerator of
 \texttt{ds\_lattice.py} produces no point in ten minutes, so only the rank row of
 Table~\ref{ch07:tab:rank} is reported there; Chapters~\ref{chap:ch08} and~\ref{chap:ch09} fill the
 rest. The count is a count of circular sequences, each
-weighted by $1/d(T)$; in the data $d(T)=1$ throughout.
+weighted by $1/d(T)$; for $\phi$X174 $d(T)=1$ throughout, by Lemma~\ref{ch07:lem:aper}.
 
 \paragraph{Provenance.} The BEST theorem is \cite{BEST,SmithTutte}; its use to count genome
 reconstructions is \cite{KSP}; the bidirected-graph model of double-stranded assembly, in
@@ -496,9 +526,10 @@ eigenlattice of the strand involution, or of prior work on the flip graph of a d
 graph; a targeted search found none.
 
 \paragraph{Open.} \emph{First}, the number of connected box points --- the number of spectrum
-classes, or equivalently the size of the orbit of $\spec(S)$ under the flip pseudo-group ---
+classes, which for $\phi$X174 at $k=12$ and $k=11$ is also the size of the orbit of $\spec(S)$
+under flips (Theorem~\ref{ch07:thm:flips}) ---
 has no formula; $8$ and $218$ are known here, Chapter~\ref{chap:ch08} adds $909\,103\,210$ at $k=10$,
-and Chapter~\ref{chap:ch10} shows that counting the box points is $\sP$-hard in general. \emph{Second}, the genome-scale question:
+and on the instances of Chapter~\ref{chap:ch10} the box points are the Eulerian orientations of a graph with degrees $2$ and $4$, so that counting them is as hard as counting those orientations. \emph{Second}, the genome-scale question:
 Theorem~\ref{ch07:thm:rank} evaluates the rank of $\Lm$ for \emph{E.\ coli} in one line from the
 double cover of Chapter~\ref{chap:ch05}, but the sum is not enumerable there, and what is wanted is a
 transfer-matrix or generating-function evaluation of $\sum_f\Nseq(c_f)$ along the genome, or

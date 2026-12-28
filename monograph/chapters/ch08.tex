@@ -17,13 +17,14 @@ $2\,481\,687\,900$ box points at $k=10$. Carrying in addition the partition of t
 into the classes already joined counts the points with connected support, of which there are
 $909\,103\,210$; both columns Chapter~\ref{chap:ch07} left empty are now filled, and only $\#\DS$ itself is not
 (Chapter~\ref{chap:ch09} fills it).
-Two further things follow. Connectivity of $\supp c$,
-carried in Chapter~\ref{chap:ch07} as a separate filter, is not a side condition at all: a balanced digraph has
-strongly connected weak components, so its out-Laplacian has nullity equal to the number of
-them, and $t(G_c)$ --- hence $\Nseq(c)$ --- vanishes on a disconnected support of its own
-accord. And the order that works is not the genome's own: along the reference coordinate the
-frontier at $k=10$ is $62$ wide and the elimination does not finish, while a greedy order is
-$26$ wide, which is the interleaving of repeats of Theorem~\ref{ch01:thm:interleave} seen as a width.
+Two further points. Connectivity of $\supp c$ is not a side condition: as
+Theorem~\ref{ch07:thm:lattice} already notes, $t(G_c)$ --- hence $\Nseq(c)$ --- vanishes on a
+disconnected support of its own accord, and we give the reason in the form the elimination
+uses: a balanced digraph has strongly connected weak components, so its out-Laplacian has
+nullity equal to the number of them. And the order that works is not the genome's own: along
+the reference coordinate the frontier at $k=10$ is $62$ wide and the elimination does not
+finish, while a greedy order is $26$ wide. We attribute the difference to the interleaving of
+repeats, without proving a bound.
 \end{chaptersummary}
 
 \section{What is being counted}\label{ch08:sec:setup}
@@ -40,7 +41,9 @@ Definition~\ref{ch07:def:ds}, and by Theorem~\ref{ch07:thm:lattice}
 \end{equation}
 the sum over $f\in\Lm$ in the box $|f|\le m$, $f\equiv m\ (2)$, with $G_c$, $t(G_c)$ and
 $\Loc(G_c)$ as there; the division by $\prod_a c(a)!$ passes from labelled arcs to sequences
-(Remark~\ref{ch07:rem:norm}).
+(Remark~\ref{ch07:rem:norm}). The theorem gives the weighted count $\sum_T1/d(T)$; it is
+$\#\DS(S,k)$ when the multiplicities $m(a)$ have no common divisor
+(Lemma~\ref{ch07:lem:aper}), and for $\phi$X174 they have none at any $k$ treated here.
 
 Chapter~\ref{chap:ch07} enumerated the box by backtracking over a basis of $\Lm$ with capacity pruning, and
 recorded the cost: $10$ points at $k=12$ where $\rank\Lm=4$, $528$ at $k=11$ where
@@ -70,9 +73,12 @@ two endpoints of $a_j$ and the two of $\rho a_j$ --- whatever the rank of $B$ ma
 Fix an order $\pi=(j_1,\dots,j_R)$ of the orbits. A vertex $v$ is \emph{open after step $i$}
 if some $j_\ell$ with $\ell\le i$ and some $j_\ell$ with $\ell>i$ both have $B(v,j_\ell)\ne0$.
 Write $\Fr_i(\pi)$ for the set of open vertices and $w(\pi)=\max_i|\Fr_i(\pi)|$ for the
-\emph{width} of $\pi$. The minimum of $w(\pi)$ over all orders is the pathwidth of the
-hypergraph whose vertices are the vertices of $D_k$ and whose hyperedges are the supports of
-the columns of $B$.
+\emph{width} of $\pi$. The minimum of $w(\pi)$ over all orders agrees, up to an additive
+constant, with the pathwidth $p$ of the hypergraph whose vertices are the vertices of $D_k$ and
+whose hyperedges are the supports of the columns of $B$: the bags
+$\Fr_{i-1}\cup\supp B(\cdot,j_i)$ form a path decomposition, so $p\le w(\pi)+3$, and ordering
+the hyperedges by the first bag of a path decomposition that contains them gives an order with
+$w(\pi)\le p+1$.
 \end{definition}
 
 \begin{theorem}[frontier elimination]\label{ch08:thm:elim}
@@ -140,6 +146,8 @@ $\prod_a c(a)!$ takes $h_v=1$ and $u_j(g)=\big(\tfrac{m_j+g}{2}\big)!\big(\tfrac
 
 Chapter~\ref{chap:ch07} carried, beside the box conditions, a predicate: the support of $c$ must be connected,
 or the point contributes nothing. The predicate is real but it is not an extra condition.
+Theorem~\ref{ch07:thm:lattice} says so in one line of its proof. We restate it with the
+determinant criterion and the nullity count, because that is the form used below.
 
 \begin{lemma}[connectivity is not a side condition]\label{ch08:lem:conn}
 Let $c\in\Z_{\ge0}^A$ be balanced, $V_c=\supp c$ the set of vertices it meets, $L_c$ the
@@ -178,6 +186,9 @@ Enlarge the state of Theorem~\ref{ch08:thm:elim} by (i) the partition of $\Fr_i$
 connected by arcs already chosen, (ii) for each class, whether it meets a chosen arc, and
 (iii) the number of classes that have left the frontier while carrying a chosen arc. Prune
 whenever (iii) exceeds one, and accept only states with (iii) equal to one and empty frontier.
+A self-reverse-complementary content $a$ has $f(a)=0$, hence $c(a)=m(a)/2\ge1$ at every box
+point: it is an arc of every support, and it is entered into the partition as a chosen arc,
+with both of its endpoints put on the frontier, at the first step that meets one of them.
 The resulting count is the number of box points with connected support. The state count is at
 most $|X_i|\cdot B(|\Fr_i|)\cdot2^{|\Fr_i|}\cdot2$ with $B$ the Bell numbers.
 \end{theorem}
@@ -189,13 +200,22 @@ component of $\supp c$, and conversely every component is finished exactly once,
 where its last vertex closes. A support is connected iff it has exactly one component, which
 is condition (iii); classes meeting no chosen arc are not vertices of $\supp c$ and must be
 ignored, which is what (ii) records. Since the class of a vertex and its flag are determined
-by the chosen arcs among the processed orbits, the state is again Markov.
+by the chosen arcs among the processed orbits, the state is again Markov. The
+self-reverse-complementary contents are chosen arcs of every point, so they only add
+identifications that do not depend on the point.
 \end{proof}
+
+The self-reverse-complementary contents matter. $\phi$X174 has none at $k=10$ and $k=12$ and
+one at $k=11$, and the count there is the same with and without it. In general a support can
+be connected only through such an arc, and an elimination that left them out would miscount.
+Check (N) compares the elimination with the determinant test of
+Lemma~\ref{ch08:lem:conn}, point by point, on $240$ random circular sequences, $127$ of them
+with self-reverse-complementary contents, and they agree on all.
 
 \begin{remark}[the connectivity state is cheaper than it looks]\label{ch08:rem:bell}
 The Bell factor in Theorem~\ref{ch08:thm:connected} is a gross overestimate, because the rule
 ``at most one finished component'' forbids most partitions from ever arising: at $k=12$ and
-$k=11$ the connected elimination peaks at $8$ and $136$ states against $4$ and $20$ for the
+$k=11$ the connected elimination peaks at $8$ and $100$ states against $4$ and $20$ for the
 plain one. It is nevertheless the factor that decides the cost at $k=10$, where a frontier of
 $26$ vertices is small for imbalances and large for partitions: $9\,749\,212$ states against
 $50\,758$, and seventy-eight minutes against eight seconds. $B(26)$ is $5\times10^{19}$, so
@@ -261,14 +281,15 @@ A vertex stays open from its first to its last incident orbit, so the coordinate
 position $x$ counts the repeat classes straddling $x$. Two things inflate it. First,
 $\rho$ pairs an arc of $S$ with an arc of $\bar S$, and the two lie at reflected coordinates,
 so an orbit is not local on the reference at all: every orbit near the origin of $S$ is also an
-orbit near the end of $\bar S$. Second, and this is the substance, inverted repeats of a real
-sequence \emph{interleave} --- that is the content of the interleaving theorem (Theorem~\ref{ch01:thm:interleave}),
-where the crossing pattern of repeats is exactly what the sandpile group of the de Bruijn graph
-records. Interleaved repeats are nested intervals crossing each other, and a family of
-pairwise crossing intervals forces every one of them to be open at the crossing point. The
-coordinate width is therefore a measure of interleaving, and a genome with interleaved
-inverted repeats has no narrow sweep. The greedy order abandons the chromosome and follows the
-constraint hypergraph instead.
+orbit near the end of $\bar S$. Second, the repeats of a real sequence \emph{interleave}:
+the occurrences of one repeated $k$-mer alternate along the genome with those of another, the
+arrangement that Theorem~\ref{ch01:thm:interleave} singles out on one strand. A repeated
+$k$-mer is open on the interval from its first to its last occurrence, two interleaved repeats
+have overlapping intervals, and intervals that overlap pairwise have a common point, at which
+all of them are open. So a family of pairwise interleaved repeats forces a wide frontier on
+any sweep along the coordinate. We offer this as the reason for the width $62$ and not as a
+theorem: no bound relating the coordinate width to a statistic of interleaving is proved
+here. The greedy order abandons the chromosome and follows the constraint hypergraph instead.
 \end{remark}
 
 \section{\texorpdfstring{$\phi$X174 at $k=10$}{phiX174 at k=10}}\label{ch08:sec:phix}
@@ -282,15 +303,16 @@ constraint hypergraph instead.
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 $k$ & $\rank\Lm$ & points & states & points & states & \%\ conn. & $\#\DS$\\
 \midrule
-13 & 0 & 1 & --- & 1 & --- & 100 & 1\\
+13 & 1 & 2 & --- & 2 & --- & 100 & 2\\
 12 & 4 & 10 & 4 & 8 & 8 & 80.0 & 10\\
-11 & 12 & 528 & 20 & 218 & 136 & 41.3 & 864\\
+11 & 12 & 528 & 20 & 218 & 100 & 41.3 & 864\\
 10 & 48 & \textbf{2\,481\,687\,900} & 50\,758 & \textbf{909\,103\,210} & 9\,749\,212 & 36.6 & ---\\
 \bottomrule
 \end{tabular}
 \caption{The blank row of Table~\ref{ch07:tab:lattice}, filled in both of its counting columns. The
 rows for $k=12$ and $k=11$ reproduce that table exactly, by the elimination and independently
-by the backtracking enumerator; the box count at $k=10$ is confirmed by pinning one coordinate
+by the backtracking enumerator; the row for $k=13$, where $D_k$ is two disjoint cycles, is that
+of Chapter~\ref{chap:ch07} (Table~\ref{ch07:tab:rank}); the box count at $k=10$ is confirmed by pinning one coordinate
 and summing the elimination over its values. ``states'' is the peak number of frontier states:
 $8.4$ seconds for the box, $78$ minutes and $10$\,GB for the connected count.
 Checks (T), (K), (W), (M).}
@@ -314,9 +336,9 @@ took $8.4$ seconds because it never listed a point.
 \begin{remark}[the connected fraction]\label{ch08:rem:frac}
 The proportion of box points with connected support falls with $k$: $100\%$, $80\%$, $41.3\%$,
 $36.6\%$ at $k=13,12,11,10$. This is what one expects and it is worth saying why. A point
-chooses one arc from each free $\rho$-orbit, so the support of $c$ has close to $|A|/2$ arcs on
-$|V|$ vertices whatever the point; at $k=10$ that is about $111$ arcs on $125$ vertices, which
-is sparse enough that a random choice usually falls apart. What the elimination shows is that
+divides the $m(a)$ copies of each orbit between $a$ and $\rho a$, so $c$ has $\sum m/2$ arcs,
+counted with multiplicity, whatever the point; at $k=10$ that is $126$ arcs on at most $125$
+vertices, which is sparse enough that a random choice usually falls apart. What the elimination shows is that
 $36.6\%$ of them do not, and that the surviving set is still of size $9\times10^8$ --- so the
 failure to reach $\#\DS$ at $k=10$ is not for want of a small enough index set.
 \end{remark}
@@ -338,9 +360,13 @@ determinants of order up to $125$. So $\#\DS(\phi X174,10)$ remains out of reach
 point by point), and it is
 now clear that what stands in the way is the arborescence factor and not the lattice --- the
 index set is known exactly, and it is the summand that cannot be carried. Table~\ref{ch07:tab:lattice}
-gives the two ends of the interval it lies in: the single-strand count
-$\Nseq(S)+\Nseq(\bar S)=8\,610\,708\,632$ is a lower bound, since $\spec(S)$ and $\spec(\bar S)$
-are two of the connected points, and $\mathrm{ec}(D_{10})=1.368\times10^{36}$ is an upper one.
+gives a lower bound: the single-strand count
+$\Nseq(S)+\Nseq(\bar S)=8\,610\,708\,632$, since $\spec(S)$ and $\spec(\bar S)$
+are two of the connected points. The number of Eulerian circuits of the double cover,
+$\mathrm{ec}(D_{10})=1.368\times10^{36}$, is of a different kind --- a circuit of $D_{10}$ runs
+through both strands --- and we have no proof that it bounds $\#\DS$ from above; when $D_k$
+is disconnected it is zero and $\#\DS$ is not. An upper bound that is proved,
+$\#\DS(\phi\mathrm X174,10)\le1.7\cdot10^{28}$, is Lemma~\ref{ch09:lem:bound}.
 \end{remark}
 
 \section{Verification}\label{ch08:sec:checks}
@@ -369,7 +395,7 @@ $\#\DS=10$ and $864$\\
 order does not finish\\
 (K) & $\phi$X174 at $k=10$: $2\,481\,687\,900$ box points, and the same total after pinning
 each of two orbits\\
-(N) & the connectivity-class elimination returns Chapter~\ref{chap:ch07}'s $8$ and $218$\\
+(N) & the connectivity-class elimination returns Chapter~\ref{chap:ch07}'s $8$ and $218$, and agrees with the determinant test on $240$ random sequences\\
 (M) & $\phi$X174 at $k=10$: $909\,103\,210$ box points with connected support\\
 \bottomrule
 \end{tabular}
@@ -394,7 +420,7 @@ digraphs is \cite{Tutte48}. Frontier elimination is not new: it is the standard
 dynamic-programming-over-a-path-decomposition, and in the form used in
 Theorem~\ref{ch08:thm:connected} --- carrying a partition of the frontier so as to count connected
 subgraphs --- it is the frontier-based search of \cite{KIIM17}, itself descended from Knuth's
-\textsc{Simpath} \cite{Knuth4A}; the width parameter is pathwidth \cite{Bodlaender98}. What is
+\textsc{Simpath} \cite{Knuth4A}; the width parameter is, up to a constant, pathwidth \cite{Bodlaender98}. What is
 specific here is the observation that the double-stranded reconstruction count is indexed by a
 system whose columns have support four, so that the frontier is narrow for reasons having
 nothing to do with $\rank\Lm$, and the identification of the coordinate order as the wrong one.
@@ -406,9 +432,8 @@ $t(G_c)$ (Chapter~\ref{chap:ch09} computes it by a different route); the natural
 which is a matrix state and not a scalar one, and whether that can be made to fit is the real
 question this chapter leaves. An order chosen to keep partitions few rather than imbalances small
 would help both it and Theorem~\ref{ch08:thm:connected}, whose cost at $k=10$ is entirely the
-partition factor. \emph{Second}, the width of a bacterial genome. The
-constraint hypergraph of \emph{E.~coli} at $k=31$ falls apart into many small blocks, one per
-repeat cluster, and the elimination factors over them; whether the largest block stays narrow
+partition factor. \emph{Second}, the width of a bacterial genome. We have not computed
+the constraint hypergraph of \emph{E.~coli}, and whether it admits an order of small width
 at the word lengths where the double cover is interesting is not known to us. \emph{Third},
 whether the coordinate width of Proposition~\ref{ch08:prop:coord} is, for a random sequence with a
 prescribed inverted-repeat structure, a computable function of that structure --- it would

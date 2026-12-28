@@ -4,18 +4,20 @@
 \begin{chaptersummary}
 The sandpile group of a genome's de Bruijn graph splits into a length-driven part and
 the group $\K(D_w)$ of the transition digraph of the circular word of repeat occurrences
-Chapter~\ref{chap:ch03}. For repeats of multiplicity two, $\K(D_w)$ is the critical group of a
+(Chapter~\ref{chap:ch03}). For repeats of multiplicity two, $\K(D_w)$ is the critical group of a
 one-vertex map: $\coker(A+I)$ for Bouchet's signed interlace matrix, by a theorem of
 Merino, Moffatt and Noble --- a presentation whose entries are \emph{pairwise} data
 about the repeats. This chapter asks what survives for repeats with three or more copies.
 Two families of any multiplicities $r,s$ give $\K(D_w)=\Z/c$, where $c$ is the number of
 transitions from one family to the other, $1\le c\le\min(r,s)$; this contains the
-interleaving theorem for two-copy repeats. Beyond two families nothing pairwise survives:
+interleaving theorem for two-copy repeats. Beyond two families the pairwise patterns no
+longer determine the group:
 for three-copy repeats, two words with identical pairwise occurrence patterns already
-have groups $\Z/3$ and $\Z/4$ at $m=3$, so no matrix with pairwise entries can present
+have groups $\Z/3$ and $\Z/4$ at $m=3$, so no matrix whose entries are functions of these
+patterns can present
 $\K(D_w)$; detaching a three-copy vertex into two-copy vertices does not control the
-group; and the literature has no interlacement formula for $r$-in $r$-out digraphs with
-$r\ge3$. A census of the groups realised by three- and four-copy arrangements is given
+group; and we have found no interlacement formula for $r$-in $r$-out digraphs with
+$r\ge3$ in the literature. A census of the groups realised by three- and four-copy arrangements is given
 ($9$, $17$ and $28$ groups for $(3,3,3)$, $(4,4,4)$ and $(3,3,3,3)$, up to $(\Z/3)^{3}$).
 On $\varphi$X174 the skeleton is $2$-in $2$-out at $k=11,10$, where the signed interlace
 matrix reproduces the group exactly, and acquires vertices of out-degree $3$ to $6$ from
@@ -37,7 +39,7 @@ is what no $k$ removes, and for $r_i=2$ it has a striking description: $D_w$ is 
 directed medial graph of a bouquet whose edges are the repeats, and by
 \cite[Thm.~7.3]{MMN} $\K(D_w)\cong\coker(A+I)$ with $A$ the skew-symmetric
 $\{0,\pm1\}$ matrix recording, for each pair of repeats, whether and in which order
-their occurrences interlace. The entries of $A$ are pairwise data; its determinant is the
+their occurrences interlace. The entries of $A$ are pairwise data; $\det(A+I)$ is the
 interlace polynomial at $1$ \cite{ABS}, the number of Euler circuits of $D_w$
 \cite{MacrisPule,Jonsson}.
 
@@ -52,7 +54,7 @@ elementary proofs by Lauri and Jonsson \cite{Jonsson}; the group statement is
 \cite{MMN}. Jonsson \cite[p.~192]{Jonsson} refers to an unpublished report generalising
 the intersection matrix to arbitrary Eulerian digraphs, where the determinant counts
 arborescences rather than circuits; we could not locate it. Lauri's own attempt at
-extensions \cite{Lauri} is described by its reviewer as inconclusive. For rotor-routing
+extensions is \cite{Lauri}. For rotor-routing
 the picture is different: T\'othm\'er\'esz \cite{Toth} constructs a canonical simply
 transitive action of the sandpile group on compatible Euler tours of any Eulerian ribbon
 digraph, whatever the degrees, so the torsor of Theorem~\ref{ch02:thm:torsor} generalises even though, as
@@ -61,8 +63,9 @@ we show, the matrix presentation does not.
 \section{Setting}\label{ch04:sec:setting}
 
 As in Section~\ref{ch03:sec:split}, $D_w$ is the transition digraph of the circular word $w$: vertices the letters, one arc
-$e\to f$ per occurrence of $e$ immediately followed by $f$ around the circle; loops are
-deleted (they do not affect the Laplacian). It is balanced with $d^{\pm}(e)=r_e$. Its
+$e\to f$ per occurrence of $e$ immediately followed by $f$ around the circle. Loops are
+kept as arcs, although they do not affect the Laplacian, so $D_w$ is balanced with
+$d^{\pm}(e)=r_e$. Its
 sandpile group is $\K(D_w)=\coker(\Delta_{\hat s}^{\mathsf T})$ with $\Delta=D^{+}-T$,
 $T_{ef}$ the number of transitions $e\to f$; as throughout Part~I, the sink does not
 matter and groups are compared by elementary divisors. The
@@ -94,7 +97,7 @@ for $A\,B\,A\,B$. For two families the arrangement ambiguity is thus a single cy
 factor whose order is a crossing number, and no sign is needed. Check~(A) verifies the
 theorem over all $119$ circular words with $r,s\le5$.
 
-\section{Beyond two families nothing pairwise survives}\label{ch04:sec:neg}
+\section{Beyond two families: pairwise patterns are not enough}\label{ch04:sec:neg}
 
 \begin{proposition}[Pairwise patterns do not determine the group]\label{ch04:prop:pair}
 The circular words
@@ -120,46 +123,71 @@ $\bigl(\begin{smallmatrix}2&-2\\-1&3\end{smallmatrix}\bigr)$, of determinant $4$
 content $1$: $\Z/4$.
 \end{proof}
 
-\begin{remark}[Why this is sharper than the two-copy failure]\label{ch04:rem:sharper}
+\begin{remark}[Comparison with the two-copy case, and what is not excluded]\label{ch04:rem:sharper}
 For two-copy repeats the pairwise pattern of $e,f$ is a single bit (interlaced or not),
 and the group is likewise not a function of these bits alone --- but the first failure
 is at $m=6$ \cite[Rem.~6.7]{MMN}, and it is repaired by a sign: reading from a base
 point, record whether the occurrences run $e\,f\,e\,f$ or $f\,e\,f\,e$. The sign depends
 on the base point, and the cokernel does not, because changing base point acts by
-pivots \cite[Lem.~4.8]{MMN}. For three or more copies the analogous base-pointed pairwise
-data --- the linear restriction of $w$ to each pair --- determine the whole word for
-every $m$ (they fix the relative order of any two occurrences), so ``the group is a
-function of them'' is vacuous, and the only genuine pairwise invariants are the rotation
-classes of Proposition~\ref{ch04:prop:pair}, which fail already at $m=3$. There is no room
-between the two for a sign.
+pivots \cite[Lem.~4.8]{MMN}. For three-copy repeats the failure is already at $m=3$.
+Proposition~\ref{ch04:prop:pair} excludes entries that depend on the rotation class of the
+pair only. It does not exclude the analogue of the sign: a matrix whose $(e,f)$ entry
+depends on the \emph{linear} restriction of $w$ to $\{e,f\}$, read from a base point, with
+a cokernel that does not depend on the base point. The transition counts $T_{ef}$ are not
+of this kind, since whether an occurrence of $e$ is followed by $f$ depends on the other
+letters. We know of no such matrix for three or more copies, and we have not shown that
+none exists.
 \end{remark}
 
 \begin{proposition}[No reduction to two copies]\label{ch04:prop:detach}
 Let $G$ be a balanced digraph with a vertex $v$ of in- and out-degree $3$, and let $G'$
 be obtained by detaching $v$ into $v'$ (two of the in-arcs, one of the out-arcs) and
 $v''$ (the remaining in-arc, the other two out-arcs) joined by a new arc $v'\to v''$, so
-that $G'$ is $2$-in $2$-out at both. Then $\K(G)$ is in general neither a quotient nor a
-subgroup of $\K(G')$: there is a $G$ with $\K(G)=\Z/4\oplus\Z/5$ whose nine detachments
-have groups $\Z/23$, $\Z/25$, $\Z/31$, $\Z/32$, $\Z/2\oplus\Z/13$, $\Z/3\oplus\Z/8$,
-$\Z/2\oplus\Z/3\oplus\Z/4$ and $\Z/2\oplus\Z/3\oplus\Z/5$.
+that $G'$ is $2$-in $2$-out at both; assume there is no loop at $v$. There are nine
+detachments, and
+\[
+\sum_{G'}|\K(G')|=12\,|\K(G)| ,
+\]
+where $|\K(G')|$ is the number of spanning arborescences of $G'$, which is $0$ if $G'$ is
+not connected.
+But $\K(G)$ need be neither a quotient nor a subgroup of any $\K(G')$. Let $G$ be the digraph
+on the vertices $0,\dots,4$ with the sixteen arcs
+\[
+23,\ 31,\ 13,\ 34,\ 42,\ 44,\ 41,\ 14,\ 02,\ 20,\ 30,\ 01,\ 11,\ 11,\ 10,\ 03
+\]
+($uv$ for an arc $u\to v$), and $v=0$. Then $\K(G)=\Z/4\oplus\Z/5$, and the nine detachments
+have the groups $\Z/23$, $\Z/25$ (twice), $\Z/31$, $\Z/32$, $\Z/2\oplus\Z/13$, $\Z/3\oplus\Z/8$,
+$\Z/2\oplus\Z/3\oplus\Z/4$ and $\Z/2\oplus\Z/3\oplus\Z/5$, of orders
+$23+25+25+31+32+26+24+24+30=240=12\cdot20$.
 \end{proposition}
 
+\begin{proof}
+An Euler circuit of $G$ pairs each in-arc of $v$ with the out-arc that follows it. Let the
+detachment send the in-arc $a$ to $v''$ and keep the out-arc $b$ at $v'$. The Euler
+circuits of $G'$ are the Euler circuits of $G$ in which $a$ is not followed by $b$, and each
+Euler circuit of $G$ satisfies this for exactly six of the nine pairs $(a,b)$. By the BEST
+theorem the number of Euler circuits is $|\K|$ times the local factor, which is $(3-1)!=2$ at
+$v$ and $1$ at each of $v',v''$, and is otherwise the same in $G$ and $G'$. Hence
+$\sum_{G'}|\K(G')|=6\cdot2\,|\K(G)|$. For the example the groups are computed (check~(C)).
+The group $\K(G)$ is cyclic of order $20$, and none of the nine groups has an element of
+order $20$, so it is a quotient of none of them; a finite abelian group is isomorphic to a
+subgroup of another exactly when it is isomorphic to a quotient of it.
+\end{proof}
+
 Over $150$ random balanced digraphs and all nine detachments each, $\K(G)$ is a quotient
-of $\K(G')$ in $140$ of $1350$ cases (check~(C)). Euler circuits of $G'$ are those of $G$
-compatible with the chosen transition at $v$, a subset of no fixed proportion, and the
-group follows the count. So the arrangement group of a multi-copy skeleton cannot be
-computed by splitting it into a two-copy one and applying \cite{MMN}.
+of $\K(G')$ in $140$ of $1350$ cases, and the sum formula holds in all $150$ (check~(C)).
+So the orders of the nine groups are tied to $|\K(G)|$ on average, with mean
+$\tfrac43|\K(G)|$, and individually they are not, nor are the groups. The arrangement group
+of a multi-copy skeleton cannot be
+computed by splitting it into a two-copy one in this way and applying \cite{MMN}.
 
 \begin{remark}[What does determine it]
 Trivially, the transition matrix $T$: the arrangement group is the sandpile group of the
 transition digraph, which is Corollary~\ref{ch03:cor:clean}. The content of the two-copy theory is
 that $T$ can be traded for interlacement --- a different, topological parametrisation of
 the same group. Propositions~\ref{ch04:prop:pair} and~\ref{ch04:prop:detach} say that for three or
-more copies no such trade is available through pairwise data or through two-copy
-surrogates. A Gram-matrix route (the form $x^{\mathsf T}(I-S)y$ of the position cycle
-restricted to consecutive-occurrence differences) was also tried and is not the
-Merino--Moffatt--Noble matrix even for two copies; it is recorded in the README of the
-chapter's folder in the repository so that it is not retried.
+more copies no such trade is available through the rotation classes of pairwise patterns or
+through detachment into two-copy vertices.
 \end{remark}
 
 \section{Census}\label{ch04:sec:census}
@@ -222,7 +250,8 @@ $k$ & skeleton & arcs & out-degree multiset\\
 \bottomrule
 \end{tabular}
 \caption{$\varphi$X174: size and out-degree profile of the skeleton ($d^{\,n}$ = $n$
-vertices of out-degree $d$). At $k=11,10$ the skeleton is $2$-in $2$-out and
+vertices of out-degree $d$). At $k=12$ the skeleton is a single vertex; its two loops are
+not counted. At $k=11,10$ the skeleton is $2$-in $2$-out and
 $\coker(A+I)$ equals $\K(\Sk)$; below, multi-copy vertices appear. Exact.}
 \label{ch04:tab:phix}
 \end{table}
@@ -242,7 +271,7 @@ key & check & mode\\
 \midrule
 (A) & Theorem~\ref{ch04:thm:two} on all $119$ two-letter circular words, $r,s\le5$ & exact\\
 (B) & Table~\ref{ch04:tab:census}; the witness of Proposition~\ref{ch04:prop:pair} & exact\\
-(C) & Proposition~\ref{ch04:prop:detach}: $150$ digraphs, $1350$ detachments; the witness & exact\\
+(C) & Proposition~\ref{ch04:prop:detach}: $150$ digraphs, $1350$ detachments; the sum formula; the witness & exact\\
 (D) & Table~\ref{ch04:tab:phix}; $\coker(A+I)=\K(\Sk)$ at $k=11,10$ & exact\\
 \bottomrule
 \end{tabular}
@@ -253,7 +282,7 @@ key & check & mode\\
 \section{Scope}\label{ch04:sec:scope}
 
 \emph{Proved.} Theorem~\ref{ch04:thm:two}; Propositions~\ref{ch04:prop:pair}
-and~\ref{ch04:prop:detach} by explicit witness.
+and~\ref{ch04:prop:detach}, the negative statements by explicit witness.
 
 \emph{Quoted.} The splitting theorem (Theorem~\ref{ch03:thm:split}); the two-copy presentation \cite{MMN};
 the determinant formula \cite{MacrisPule,Jonsson} and interlace polynomial \cite{ABS};
@@ -261,11 +290,14 @@ sink-independence \cite{HLMPPW}; the rotor torsor for Eulerian ribbon digraphs
 \cite{Toth}.
 
 \emph{Open.} (a) Whether any presentation of $\K(D_w)$ for $r\ge3$ exists whose entries
-are ``local'' in a weaker sense than pairwise --- e.g.\ functions of the patterns of
+are functions of the base-pointed restriction of $w$ to pairs
+(Remark~\ref{ch04:rem:sharper}), or are ``local'' in a weaker sense than pairwise ---
+e.g.\ functions of the patterns of
 triples --- and whether Jonsson's unpublished generalised intersection matrix, which
 counts arborescences, has a cokernel equal to $\K$. Theorem~\ref{ch04:thm:two} shows that at
 least for two families the group is a crossing number, so a multi-chord crossing calculus
-is not ruled out; Proposition~\ref{ch04:prop:pair} shows it cannot be pairwise. (b) The
+is not ruled out; Proposition~\ref{ch04:prop:pair} shows it cannot be a function of the
+rotation classes of pairs. (b) The
 census suggests questions we have not pursued: which groups occur for $(r,r,r)$ as $r$
 grows, and whether the largest order is always attained by an elementary abelian group.
 (c) The $\varphi$X174 skeleton at $k=8$ ($312$ vertices) is beyond the dense exact Smith
@@ -277,6 +309,6 @@ Theorem~\ref{ch04:thm:two} is elementary and, as far as we can find,
 unstated in this form; the propositions are negative results established by explicit
 computation and are the reason this chapter exists: the natural extension of \cite{MMN} to
 multi-copy repeats was the obvious next step after Chapter~\ref{chap:ch03}, and it does not exist in
-any pairwise form. We searched for an interlacement or determinant formula for Euler
+the two forms tested here. We searched for an interlacement or determinant formula for Euler
 circuits of $r$-in $r$-out digraphs with $r\ge3$ and found none; a search cannot
 establish a negative.

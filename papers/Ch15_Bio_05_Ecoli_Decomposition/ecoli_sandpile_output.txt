@@ -14,12 +14,12 @@
 
       k   distinct k-mers   branch   arcs    chains   skeleton   log10|K(Sk)|   log10|K|
       150           4594348    23933   71237      107        115        49.7092    10488.89    [3s]
-      100           4588709    26631   79574      166        175        71.1074    11690.57    [4s]
-       75           4584636    28579   85595      243        261        99.7995    12563.08    [4s]
-       51           4579164    31011   93499      342        366       143.1732    13716.83    [4s]
-       31           4570869    34272  105055      683        870       393.7465    15350.54    [5s]
+      100           4588709    26631   79574      166        175        71.1074    11690.57    [3s]
+       75           4584636    28579   85595      243        261        99.7995    12563.08    [3s]
+       51           4579164    31011   93499      342        366       143.1732    13716.83    [3s]
+       31           4570869    34272  105055      683        870       393.7465    15350.54    [4s]
   [ok]   (H) k-mer multiplicities: 64-bit hashing finds candidates, exact string comparison decides; no collision survives   [5 values of k] [exact]
-  [ok]   (C) compacted graph is balanced with d+(v) = mult(v) (spot-checked on <=2000 vertices)   [5 values of k] [exact]
+  [ok]   (C) compacted graph is balanced with d+(v) = d-(v) = mult(v) at every vertex   [5 values of k] [exact]
   [ok]   (B) maximal bundle chains found in one pass (Lemma 6 injectivity asserted)   [1541 chains] [exact]
   [ok]   (K) skeleton group exactly for <= 200 vertices, log10 of the order by float LU otherwise   [5 skeletons] [exact/numeric]
 
@@ -40,15 +40,22 @@
 
     the highest-multiplicity repeat families, annotated
       k=150
-        r= 8:   4 chains, longest s=425 (span 574 bp)   insertion sequence:IS5A; IS5 transposase and trans-activator
-        r= 7:   5 chains, longest s=150 (span 299 bp)   insertion sequence:IS5A; IS5 transposase and trans-activator
-        r= 5:  12 chains, longest s=626 (span 775 bp)   16S ribosomal RNA
-        r= 4:  15 chains, longest s=557 (span 706 bp)   insertion sequence:IS2A; IS2 element protein
+        r= 8:   4 chains, 681 k-mers, longest s=425 (span 574 bp) at [274522, 575158, 688418, 2066726, 2102316, 2289486, 3366123, 3652603]   insertion sequence:IS5A; IS5 transposase and trans-activator
+        r= 7:   5 chains, 365 k-mers, longest s=150 (span 299 bp) at [274112, 574748, 688008, 2101906, 2289076, 3365713, 3652193]   insertion sequence:IS5A; IS5 transposase and trans-activator
+        r= 5:  12 chains, 2334 k-mers, longest s=626 (span 775 bp) at [223997, 3942034, 4035757, 4166885, 4208373]   16S ribosomal RNA
+        r= 4:  15 chains, 1773 k-mers, longest s=557 (span 706 bp) at [381885, 1650843, 3186721, 4498806]   insertion sequence:IS2A; IS2 element protein
       k=31
-        r=23:   1 chains, longest s=2 (span 32 bp)   (unannotated)
-        r=22:   3 chains, longest s=5 (span 35 bp)   (unannotated)
-        r=13:   1 chains, longest s=4 (span 34 bp)   (unannotated)
-        r=11:   1 chains, longest s=2 (span 32 bp)   (unannotated)
+        r=23:   1 chains, 2 k-mers, longest s=2 (span 32 bp) at [377490, 411133, 508584, 610183, 632117, 707903, 715330, 815650, 2291267, 2549532, 2684183, 2714349, 2945961, 3139623, 3512569, 3676186, 4218438, 4235423, 4457187, 4554507, 4614259, 4614360, 4614461]   (unannotated)
+        r=22:   3 chains, 11 k-mers, longest s=5 (span 35 bp) at [25762, 216055, 508683, 508784, 551477, 805948, 832353, 1068418, 1134650, 2340361, 2655033, 2835115, 3234690, 3598462, 4027372, 4027470, 4063560, 4249412, 4285302, 4317966, 4373262, 4460465]   (unannotated)
+        r=13:   1 chains, 4 k-mers, longest s=4 (span 34 bp) at [375233, 899696, 2001968, 2316883, 2347160, 2538535, 3330460, 3984220, 4325851, 4325951, 4326051, 4326151, 4326251]   (unannotated)
+        r=11:   1 chains, 2 k-mers, longest s=2 (span 32 bp) at [357534, 357734, 845701, 899765, 984430, 1552139, 1552317, 3012526, 3070072, 3639278, 4137858]   (unannotated)
+
+    the highest multiplicity of a k-mer, and of a bundle chain, at each k
+      k= 150: a k-mer occurs 8 times (first at 273972, PF00078 domain-containing protein YkfC); highest chain multiplicity 8
+      k= 100: a k-mer occurs 9 times (first at 274522, insertion sequence:IS5A); highest chain multiplicity 9
+      k=  75: a k-mer occurs 9 times (first at 274522, insertion sequence:IS5A); highest chain multiplicity 9
+      k=  51: a k-mer occurs 9 times (first at 274351, insertion sequence:IS5A); highest chain multiplicity 9
+      k=  31: a k-mer occurs 24 times (first at 339756, putative uncharacterized protein YahH: TGCCGGATGCGGCGTGAACGCCTTATCCGGC); highest chain multiplicity 23
 
     the six longest bundle chains at each k, with their annotation
       k=150
@@ -80,7 +87,7 @@
 
 === (K) the arrangement group, exactly (skeletons of at most 200 vertices) ===
       k= 150: skeleton  115 vertices -> K(Sk) = (Z/2)^17 + (Z/3)^9 + (Z/4)^12 + (Z/5)^10 + (Z/7)^3 + (Z/8)^4 + (Z/9)^3 + (Z/16)^3 + Z/27 + (Z/32)^2 + Z/49 + Z/21308303   [0s]
-      k= 100: skeleton  175 vertices -> K(Sk) = (Z/2)^29 + (Z/3)^16 + (Z/4)^15 + (Z/5)^15 + (Z/7)^2 + (Z/8)^4 + (Z/9)^2 + (Z/16)^6 + Z/25 + Z/27 + (Z/32)^2 + Z/49 + Z/81 + Z/128 + Z/512 + Z/3448649   [1s]
+      k= 100: skeleton  175 vertices -> K(Sk) = (Z/2)^29 + (Z/3)^16 + (Z/4)^15 + (Z/5)^15 + (Z/7)^2 + (Z/8)^4 + (Z/9)^2 + (Z/16)^6 + Z/25 + Z/27 + (Z/32)^2 + Z/49 + Z/81 + Z/128 + Z/512 + Z/3448649   [0s]
       k=  75: skeleton  261 vertices -- beyond the exact range; |K(Sk)| = 10^99.80 (float LU)
       k=  51: skeleton  366 vertices -- beyond the exact range; |K(Sk)| = 10^143.17 (float LU)
       k=  31: skeleton  870 vertices -- beyond the exact range; |K(Sk)| = 10^393.75 (float LU)
@@ -107,4 +114,4 @@
 
 === battery summary ===
   TOTAL 6/6 passed
-  elapsed 21s
+  elapsed 16s

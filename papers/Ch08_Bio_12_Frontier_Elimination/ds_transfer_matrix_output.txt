@@ -27,21 +27,22 @@
     k=12 greedy     : width   6,              points 10, peak states         4   [0.0s]
     k=11 coordinate : width  18,             points 528, peak states       200   [0.0s]
     k=11 greedy     : width  10,             points 528, peak states        20   [0.0s]
-    k=10 coordinate : width  62,                ABORTED, peak states 1,968,896   [39.3s]
-    k=10 greedy     : width  26,      points 2481687900, peak states    50,758   [8.4s]
-  [ok]   (O) ordering the orbits along the genome gives a frontier of width 62 at k=10 and the elimination does not finish, while the greedy order has width 26 and finishes in seconds: the genome's own coordinate is not the good elimination order, because inverted repeats interleave   [k = 10, 11, 12] [exact]
+    k=10 coordinate : width  62,                ABORTED, peak states 1,968,896   [53.7s]
+    k=10 greedy     : width  26,      points 2481687900, peak states    50,758   [10.8s]
+  [ok]   (O) ordering the orbits along the genome gives a frontier of width 62 at k=10 and the elimination does not finish, while the greedy order has width 26 and finishes in seconds: the genome's own coordinate is not the good elimination order   [k = 10, 11, 12] [exact]
 
 === (K) phiX174 at k = 10: the blank row of Bio 8, Table 2 ===
     rank Lambda^- = 48, orbits = 111
-    box points = 2,481,687,900   peak states 50,758, max frontier 26   [8.4s]
+    box points = 2,481,687,900   peak states 50,758, max frontier 26   [10.5s]
     pinning orbit 0 and summing over its values: 2,481,687,900   ok
     pinning orbit 7 and summing over its values: 2,481,687,900   ok
   [ok]   (K) phiX174 at k = 10 has exactly 2,481,687,900 box points, a row Bio 8 left blank; the count is confirmed by pinning a coordinate and summing over its values   [1 value of k] [exact]
 
 === (N) connected points by frontier elimination with connectivity classes ===
     k=12: connected = 8 (Bio 8 8), peak states 8   ok
-    k=11: connected = 218 (Bio 8 218), peak states 136   ok
-  [ok]   (N) carrying the partition of the frontier into connected classes counts the connected points directly, reproducing Bio 8's 8 and 218   [k = 11, 12] [exact]
+    k=11: connected = 218 (Bio 8 218), peak states 100   ok
+    240 random circular sequences of length 14 to 33, k = 1..4, 127 of them with self-reverse-complementary contents: the elimination and the point-by-point determinant test disagree on 0
+  [ok]   (N) carrying the partition of the frontier into connected classes counts the connected points directly, reproducing Bio 8's 8 and 218, and agrees with the determinant test on random sequences with self-reverse-complementary contents   [k = 11, 12; 240 random sequences] [exact]
         orbit 1/111: frontier 2, states 1   [0s]
         orbit 11/111: frontier 12, states 48   [0s]
         orbit 21/111: frontier 20, states 1,776   [0s]

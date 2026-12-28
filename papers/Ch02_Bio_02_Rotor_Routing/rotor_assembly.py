@@ -387,6 +387,32 @@ def check_moves():
             shown += 1
             print(f"    + one chip at k-mer {verts[v]!r:6s}: {seq1}   "
                   f"({diff_positions(seq0, seq1)} positions changed, spectrum preserved: {same_spec})")
+    # the directed chip distance delta(T, T') = least number of chips carrying T to T'
+    # (Proposition "Distance"): breadth-first search over the arborescences
+    def dist_from(T):
+        d, frontier = {T: 0}, [T]
+        while frontier:
+            nxt = []
+            for X in frontier:
+                for v in range(nv):
+                    if v == root:
+                        continue
+                    Y = route(arcs, oa, dict(X), root, v)
+                    if Y not in d:
+                        d[Y] = d[X] + 1
+                        nxt.append(Y)
+            frontier = nxt
+        return d
+    D = {T: dist_from(T) for T in A}
+    ok &= all(len(D[T]) == len(A) for T in A)
+    asym = [(T, U) for T in A for U in A if D[T][U] != D[U][T]]
+    diam = max(D[T][U] for T in A for U in A)
+    if asym:
+        T, U = max(asym, key=lambda p: abs(D[p[0]][p[1]] - D[p[1]][p[0]]))
+        print(f"    directed chip distance on the {len(A)} arborescences: largest value {diam}; "
+              f"delta(T,T') != delta(T',T) for {len(asym)} of the {len(A) * (len(A) - 1)} ordered "
+              f"pairs, e.g. {D[T][U]} one way and {D[U][T]} back")
+    ok &= bool(asym)
     row("M", "each chip yields another reconstruction with the same k-mer spectrum; the "
              "move is explicit", "S=ACACCAAAACCA, k=2", EXACT, ok)
     return ok

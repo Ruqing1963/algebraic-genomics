@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 ecoli_sandpile.py -- the bundle-chain decomposition of a real bacterial genome
 
@@ -309,7 +309,8 @@ def analyse(S, k):
     G = compacted_graph(S, k)
     nv, arcs = G["nv"], G["arcs"]
     outd0 = collections.Counter(u for u, v in arcs)
-    balanced = all(outd0[v] == len(G["occ"][G["words"][v]]) for v in range(min(nv, 2000)))
+    ind0 = collections.Counter(v for u, v in arcs)
+    balanced = all(outd0[v] == ind0[v] == len(G["occ"][G["words"][v]]) for v in range(nv))
     chains, outd = maximal_chains(nv, arcs)
     sn, sa = contract(nv, arcs, chains)
     length_driven = collections.Counter()
@@ -435,7 +436,7 @@ def main():
               f"{r['log_len'] + r['log_sk']:9.2f}    [{r['secs']:.0f}s]")
     row("H", "k-mer multiplicities: 64-bit hashing finds candidates, exact string comparison "
              "decides; no collision survives", f"{len(KS)} values of k", "exact", True)
-    row("C", "compacted graph is balanced with d+(v) = mult(v) (spot-checked on <=2000 vertices)",
+    row("C", "compacted graph is balanced with d+(v) = d-(v) = mult(v) at every vertex",
         f"{len(KS)} values of k", "exact", all(res[k]["balanced"] for k in KS))
     row("B", "maximal bundle chains found in one pass (Lemma 6 injectivity asserted)",
         f"{sum(len(res[k]['chains']) for k in KS)} chains", "exact", True)
@@ -493,8 +494,20 @@ def main():
             ps = sorted(r["occ"][r["words"][chs[0][0]]])
             span = len(chs[0]) + k - 1
             names = annotate(feats, ps[0] + 1, ps[0] + span)
-            print(f"        r={mult:2d}: {len(chs):3d} chains, longest s={len(chs[0])} (span {span} bp)"
+            print(f"        r={mult:2d}: {len(chs):3d} chains, {sum(len(c) for c in chs)} k-mers, "
+                  f"longest s={len(chs[0])} (span {span} bp) at {[p + 1 for p in ps]}"
                   f"   {'; '.join(names[:2])[:80] if names else '(unannotated)'}")
+
+    print("\n    the highest multiplicity of a k-mer, and of a bundle chain, at each k")
+    for k in KS:
+        r = res[k]
+        w = max(r["occ"], key=lambda x: len(r["occ"][x]))
+        top = max(r["outd"][ch[0]] for ch in r["chains"])
+        ps = sorted(r["occ"][w])
+        names = annotate(feats, ps[0] + 1, ps[0] + k)
+        print(f"      k={k:4d}: a k-mer occurs {len(ps)} times (first at {ps[0] + 1}"
+              f"{', ' + names[0][:40] if names else ', unannotated'}"
+              f"{': ' + w if k <= 31 else ''}); highest chain multiplicity {top}")
 
     print("\n    the six longest bundle chains at each k, with their annotation")
     for k in (150, 51):

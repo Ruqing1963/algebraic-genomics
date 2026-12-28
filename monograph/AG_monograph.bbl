@@ -5,6 +5,10 @@ R.~Arratia, B.~Bollob\'as, D.~Coppersmith and G.~B.~Sorkin, \emph{Euler
   circuits and DNA sequencing by hybridization}, Discrete Appl.\ Math.\
   \textbf{104} (2000), 63--96. \doi{10.1016/s0166-218x(00)00190-6}.
 
+\bibitem{Abdesselam04}
+A.~Abdesselam, \emph{The Grassmann--Berezin calculus and theorems of the
+  matrix-tree type}, Adv.\ Appl.\ Math.\ \textbf{33} (2004), 51--70.
+
 \bibitem{ABS}
 R.~Arratia, B.~Bollob\'as and G.~B.~Sorkin, \emph{The interlace polynomial of a
   graph}, J.\ Combin.\ Theory Ser.~B \textbf{92} (2004), 199--233.
@@ -45,6 +49,10 @@ G.~Bresler, M.~Bresler and D.~Tse, \emph{Optimal assembly for high throughput
 R.~Chikhi, A.~Limasset and P.~Medvedev, \emph{Compacting de Bruijn graphs from
   sequencing data quickly and in low memory}, Bioinformatics \textbf{32}
   (2016), i201--i208. \doi{10.1093/bioinformatics/btw279}.
+
+\bibitem{Berezin66}
+F.~A.~Berezin, \emph{The Method of Second Quantization}, Academic Press, New
+  York, 1966.
 
 \bibitem{BEST}
 T.~van Aardenne-Ehrenfest, N.~G.~de Bruijn, \emph{Circuits and trees in
@@ -118,6 +126,11 @@ S.~H.~Chan, H.~D.~L.~Hollmann and D.~V.~Pasechnik, \emph{Sandpile groups of
   fields}, J.\ Algebra \textbf{421} (2015), 268--295.
   \doi{10.1016/j.jalgebra.2014.08.029}.
 
+\bibitem{CJSSS04}
+S.~Caracciolo, J.~L.~Jacobsen, H.~Saleur, A.~D.~Sokal and A.~Sportiello,
+  \emph{Fermionic field theory for trees and forests}, Phys.\ Rev.\ Lett.\
+  \textbf{93} (2004), 080601.
+
 \bibitem{CMN}
 C.~J.~Colbourn, W.~J.~Myrvold and E.~Neufeld, \emph{Two algorithms for
   unranking arborescences}, J.\ Algorithms \textbf{20} (1996), 268--281.
@@ -127,6 +140,10 @@ C.~J.~Colbourn, W.~J.~Myrvold and E.~Neufeld, \emph{Two algorithms for
 F.~D\"orfler, F.~Bullo, \emph{Kron reduction of graphs with applications to
   electrical networks}, IEEE Trans.\ Circuits Syst.\ I \textbf{60} (2013)
   150--163. \doi{10.1109/tcsi.2012.2215780}.
+
+\bibitem{DS98}
+P.~Diaconis and B.~Sturmfels, \emph{Algebraic algorithms for sampling from
+  conditional distributions}, Ann.\ Statist.\ \textbf{26} (1998), 363--397.
 
 \bibitem{DT22}
 F.~H.~C.~Dias, L.~Williams, B.~Mumey and A.~I.~Tomescu, \emph{Fast, flexible,
@@ -260,6 +277,11 @@ C.~Kingsford, M.~C.~Schatz and M.~Pop, \emph{Assembly complexity of prokaryotic
   genomes using short reads}, BMC Bioinformatics \textbf{11} (2010), 21.
   \doi{10.1186/1471-2105-11-21}.
 
+\bibitem{KSZ13}
+J.~Karhum\"aki, A.~Saarela and L.~Q.~Zamboni, \emph{On a generalization of
+  Abelian equivalence and complexity of infinite words}, J.\ Combin.\ Theory
+  Ser.\ A \textbf{120} (2013), 2189--2206.
+
 \bibitem{LasVergnas}
 M.~Las Vergnas, \emph{Le polyn\^ome de Martin d'un graphe eul\'erien}, Ann.\
   Discrete Math.\ \textbf{17} (1983), 397--411.
@@ -275,6 +297,11 @@ G.~Lancia, V.~Bafna, S.~Istrail, R.~Lippert and R.~Schwartz, \emph{SNPs
   problems, complexity, and algorithms}, in: Algorithms --- ESA 2001, Lecture
   Notes in Computer Science \textbf{2161}, Springer, 2001, pp.~182--193.
   \doi{10.1007/3-540-44676-1_15}.
+
+\bibitem{LEN02}
+C.~Leslie, E.~Eskin and W.~S.~Noble, \emph{The spectrum kernel: a string kernel
+  for SVM protein classification}, Pacific Symposium on Biocomputing \textbf{7}
+  (2002), 564--575.
 
 \bibitem{Levine}
 L.~Levine, \emph{Sandpile groups and spanning trees of directed line graphs},
@@ -347,6 +374,10 @@ V.~B.~Priezzhev, D.~Dhar, A.~Dhar and S.~Krishnamurthy, \emph{Eulerian walkers
 P.~A.~Pevzner, \emph{DNA physical mapping and alternating Eulerian cycles in
   colored graphs}, Algorithmica \textbf{13} (1995) 77--105.
   \doi{10.1007/bf01188582}.
+
+\bibitem{propy13}
+D.-S.~Cao, Q.-S.~Xu and Y.-Z.~Liang, \emph{propy: a tool to generate various
+  modes of Chou's PseAAC}, Bioinformatics \textbf{29} (2013), 960--962.
 
 \bibitem{PS04}
 L.~Pachter and B.~Sturmfels, \emph{Tropical geometry of statistical models},

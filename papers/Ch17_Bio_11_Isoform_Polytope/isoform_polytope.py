@@ -313,7 +313,12 @@ def nseq_augmented(G, w, F):
     denom = math.factorial(F)
     for a in range(G.nA):
         denom *= math.factorial(w[a])
-    return Fraction(t * loc, denom), t
+    # the product form: rooted at t the reduced Laplacian is triangular, so the arborescence
+    # count is prod_{v != t} d+(v), and  sum_theta F!/prod theta!  =  prod_{v != t} d+(v)!/prod_a w(a)!
+    prod_deg = math.prod(outd[v] for v in supp if v != G.t)
+    prod_mult = Fraction(math.prod(math.factorial(outd[v]) for v in supp if v != G.t),
+                         math.prod(math.factorial(w[a]) for a in range(G.nA)))
+    return Fraction(t * loc, denom), t, prod_deg, prod_mult
 
 
 def analyse(G, w=None, theta_true=None, small=True, verbose=True):
@@ -354,9 +359,10 @@ def analyse(G, w=None, theta_true=None, small=True, verbose=True):
     vset = set(verts)
     res["mins_are_vertices"] = all(mv in vset for mv in mins)
     # BEST identity
-    lhs, t = nseq_augmented(G, w, F)
+    lhs, t, prod_deg, prod_mult = nseq_augmented(G, w, F)
     rhs = sum(Fraction(math.factorial(F - 1), math.prod(math.factorial(x) for x in th)) for th in pts)
-    res["best"] = (lhs == rhs)
+    res["product"] = (t == prod_deg and F * rhs == prod_mult)
+    res["best"] = (lhs == rhs) and res["product"]
     if verbose:
         print(f"    w = {w}  (F = {F}); paths in supp(w): {len(Pw)}; rank there {rw}; dim Theta(w) = {len(Pw) - rw}")
         print(f"    integer points {len(pts)}; vertices {len(verts)} of which fractional {len(frac)};"
@@ -366,6 +372,9 @@ def analyse(G, w=None, theta_true=None, small=True, verbose=True):
             print(f"    a fractional vertex: " + ", ".join(f"{x}" for x in v))
         print(f"    BEST identity: N_seq(G_w + F returns) = {lhs}  vs  sum_theta (F-1)!/prod theta! = {rhs}"
               f"   {'ok' if lhs == rhs else 'MISMATCH'}   (arborescences {t})")
+        print(f"    product form: arborescences = prod over v != t of d+(v) = {prod_deg}: {t == prod_deg};"
+              f"  sum_theta F!/prod theta! = {F * rhs} = prod_v d+(v)!/prod_a w(a)! = {prod_mult}: "
+              f"{F * rhs == prod_mult}")
     return res
 
 
@@ -434,17 +443,22 @@ def main():
 
     # ------------------------------------------------------------ (V), (B): flows
     print("\n--- (V)/(B) integer points, vertices, MFD and the BEST identity ---")
+    eqs = []
+
+    def note(r):
+        eqs.append(r["mfd_real"] == r["mfd_int"])
+        return r
     # two cassettes: the classical unidentifiable pair
     G = models[3][1]
     P = G.paths()
     w = G.flow({P[0]: 2, P[3]: 3, P[1]: 1})          # inclusion-inclusion, skip-skip, mixed
-    r = analyse(G, w)
+    r = note(analyse(G, w))
     okV &= r["mins_are_vertices"]
     okB &= r["best"]
     # three parallel pairs: the fractional vertex
     G = models[6][1]
     w = [1] * G.nA
-    r = analyse(G, w)
+    r = note(analyse(G, w))
     okV &= r["mins_are_vertices"] and r["nfrac"] > 0 and r["mfd_int"] == 2 and r["mfd_real"] == 2
     okB &= r["best"]
     # tropomyosin-like with a sparse true isoform set
@@ -452,7 +466,7 @@ def main():
     P = G.paths()
     chosen = random.sample(P, 5)
     w = G.flow({p: random.randint(1, 3) for p in chosen})
-    r = analyse(G, w)
+    r = note(analyse(G, w))
     okV &= r["mins_are_vertices"]
     okB &= r["best"]
     # three cassettes, random flows
@@ -461,14 +475,19 @@ def main():
     for trial in range(3):
         chosen = random.sample(P, random.randint(2, 4))
         w = G.flow({p: random.randint(1, 3) for p in chosen})
-        r = analyse(G, w, verbose=(trial == 0))
+        r = note(analyse(G, w, verbose=(trial == 0)))
         okV &= r["mins_are_vertices"]
         okB &= r["best"]
+    print(f"\n    {len(eqs)} flows in this block (four printed above, two more on three cassettes): real and "
+          f"integer MFD equal on {sum(eqs)}; every integer minimum is a vertex on all: {okV}; "
+          f"product form and BEST identity on all: {okB}")
+    okV &= all(eqs)
     row("V", "every minimum-support decomposition is a vertex of Theta(w); vertices can be fractional "
              "for integer w (three parallel pairs: four weights 1/2 beside an integer MFD of two paths)",
         "6 flows", "exact", okV)
-    row("B", "BEST identity: N_seq of G_w with F return arcs equals sum over integer decompositions of "
-             "(F-1)!/prod theta_j!", "6 flows", "exact", okB)
+    row("B", "product formula sum_theta F!/prod theta_j! = prod_v d+(v)!/prod_a w(a)!, and as a BEST count: "
+             "N_seq of G_w with F return arcs equals sum over integer decompositions of "
+             "(F-1)!/prod theta_j!, with arborescence count prod_v d+(v)", "6 flows", "exact", okB)
 
     # ------------------------------------------------------------ (I): real vs integer MFD
     print("\n--- (I) real MFD vs integer MFD, random small DAGs ---")
@@ -500,8 +519,8 @@ def main():
         okB &= r["best"]
         if r["mfd_real"] < r["mfd_int"] and found is None:
             found = (G, w, r)
-    print(f"    {n_inst} instances; {n_frac} with a fractional vertex; BEST identity and vertex property held "
-          f"on all: {okB and okV}")
+    print(f"    {n_inst} instances; {n_frac} with a fractional vertex; product form, BEST identity and vertex "
+          f"property held on all: {okB and okV}")
     if found:
         G, w, r = found
         print(f"    instance with real MFD {r['mfd_real']} < integer MFD {r['mfd_int']}: arcs {G.arcs}, w = {w}")

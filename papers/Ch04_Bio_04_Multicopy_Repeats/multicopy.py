@@ -210,6 +210,7 @@ def check_detachment():
     tot = quo = 0
     witness = None
     graphs = 0
+    sum_ok = True
     while graphs < 150:
         nv, arcs = rs.random_eulerian(rng, rng.randint(4, 7), cycles=rng.randint(3, 5))
         if nv < 3 or not rs.strongly_connected(nv, arcs):
@@ -239,14 +240,24 @@ def check_detachment():
                 q = is_quotient(Kp, K)
                 quo += q
                 found.append(Kp)
+        # an Euler circuit of G is compatible with exactly 6 of the 9 detachments (those whose
+        # detached in-arc is not followed by the retained out-arc), and BEST carries a factor
+        # (3-1)! = 2 at v in G and 1 at each of v', v'' in G': sum |K(G')| = 12 |K(G)|
+        sum_ok &= (sum(order(Kp) for Kp in found) == 12 * order(K))
         if witness is None and len(K) == 2 and sum(1 for Kp in found if not is_quotient(Kp, K)) >= 3:
-            witness = (K, sorted(set(found)))
+            witness = (K, sorted(set(found)), nv, list(arcs), v, sorted(found),
+                       sum(1 for Kp in found if is_quotient(Kp, K)))
     print(f"    {graphs} graphs x 9 detachments: K(G) is a quotient of K(G') in {quo}/{tot}")
+    print(f"    sum over the nine detachments of |K(G')| = 12 |K(G)| in all {graphs} graphs: {sum_ok}")
     if witness:
         print(f"    witness: K(G) = {rs.gstr(witness[0])}; the nine detachments give "
               + ", ".join(rs.gstr(k) for k in witness[1]))
+        print(f"    witness graph: {witness[2]} vertices, arcs "
+              + " ".join(f"{u}{x}" for (u, x) in witness[3]) + f"; detached vertex {witness[4]}")
+        print(f"    its nine groups, with multiplicity: " + ", ".join(rs.gstr(k) for k in witness[5])
+              + f"; K(G) is a quotient of {witness[6]} of them")
     row("C", "K(G) is a quotient of the detached K(G') in a minority of cases; no containment either way",
-        f"{tot} detachments", EXACT, quo < tot // 2 and witness is not None)
+        f"{tot} detachments", EXACT, quo < tot // 2 and witness is not None and sum_ok)
     return witness
 
 

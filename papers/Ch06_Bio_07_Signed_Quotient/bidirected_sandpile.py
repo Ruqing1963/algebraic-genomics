@@ -286,44 +286,63 @@ def sigma_of(S, k):
 # --------------------------------------------------------------- sparse rank mod p
 
 def nullity_mod_p(m, sedges, p):
-    """dim ker Delta_Sigma over F_p, by sparse elimination with a min-degree order"""
+    """dim ker Delta_Sigma over F_p, by sparse Gaussian elimination.
+
+    Rows and columns are kept apart.  A pivot may be taken in ANY column in which the pivot
+    row is non-zero: every column used so far has been cleared from all remaining rows, so a
+    non-zero entry of a remaining row is always in an unused column.  (The version of release
+    1.0.0 required the pivot column to be the index of a row that had not yet been used as a
+    pivot row, and discarded a non-zero row, without counting it, when no such column was
+    left.  That undercounts the rank; check (S) compares this routine with dense elimination.)
+    """
     A = [dict() for _ in range(m)]
     for (i, j, s) in sedges:
         A[i][i] = (A[i].get(i, 0) + 1) % p
         A[j][j] = (A[j].get(j, 0) + 1) % p
-        A[i][j] = (A[i].get(j, 0) - s) % p
-        A[j][i] = (A[j].get(i, 0) - s) % p
+        if i != j:
+            A[i][j] = (A[i].get(j, 0) - s) % p
+            A[j][i] = (A[j].get(i, 0) - s) % p
+        else:
+            A[i][i] = (A[i][i] - 2 * s) % p        # a loop: degree 2, adjacency 2s
+    cols = collections.defaultdict(set)             # column -> rows with a non-zero entry
     for i in range(m):
         A[i] = {j: v for j, v in A[i].items() if v}
-    alive = set(range(m))
+        for j in A[i]:
+            cols[j].add(i)
+    # rows in order of their initial weight; fill-in is handled by re-queueing
+    import heapq
+    heap = [(len(A[i]), i) for i in range(m)]
+    heapq.heapify(heap)
+    done = [False] * m
     rank = 0
-    while alive:
-        piv = min(alive, key=lambda i: len(A[i]))
-        if not A[piv]:
-            alive.discard(piv)
+    while heap:
+        w, piv = heapq.heappop(heap)
+        if done[piv]:
             continue
-        col = piv if piv in A[piv] else next(iter(A[piv]))
-        if col not in alive:
-            col = next((c for c in A[piv] if c in alive), None)
-            if col is None:
-                alive.discard(piv)
-                continue
+        if w != len(A[piv]):                        # stale entry: the row has changed
+            heapq.heappush(heap, (len(A[piv]), piv))
+            continue
+        done[piv] = True
+        if not A[piv]:
+            continue                                # a zero row: contributes to the nullity
+        col = min(A[piv], key=lambda c: len(cols[c]))
         inv = pow(A[piv][col], p - 2, p)
         prow = {j: (v * inv) % p for j, v in A[piv].items()}
-        alive.discard(piv)
-        for i in list(alive):
-            f = A[i].get(col)
-            if not f:
-                continue
+        for j in prow:
+            cols[j].discard(piv)
+        for i in list(cols[col]):
             r = A[i]
+            f = r[col]
             for j, v in prow.items():
-                w = (r.get(j, 0) - f * v) % p
-                if w:
-                    r[j] = w
-                else:
-                    r.pop(j, None)
-        for i in alive:
-            A[i].pop(col, None)
+                x = (r.get(j, 0) - f * v) % p
+                if x:
+                    if j not in r:
+                        cols[j].add(i)
+                    r[j] = x
+                elif j in r:
+                    del r[j]
+                    cols[j].discard(i)
+        cols.pop(col, None)
         rank += 1
     return m - rank
 
@@ -706,6 +725,34 @@ def check_Q():
                "6 + 29 + 3 instances", "exact", okL and okP)
 
 
+def check_S():
+    """the sparse F_p-nullity used at genome scale, against dense Gaussian elimination"""
+    print("\n=== (S) the sparse F_p-nullity routine against dense elimination ===")
+    rng = random.Random(606)
+    tested = bad = 0
+    # the smallest graph on which the routine of release 1.0.0 was wrong: nullity 1, it gave 2
+    E = [(0, 1, 1), (0, 2, 1), (0, 3, 1)] + [(1, 2, 1)] * 3 + [(1, 3, 1)] * 3
+    small = (nullity_mod_p(4, E, 7), 4 - rank_mod(signed_lap(4, E), 7))
+    print(f"      4 vertices, bundles 01, 02, 03 single and 12, 13 triple, p = 7: sparse {small[0]}, "
+          f"dense {small[1]}")
+    for trial in range(600):
+        n = rng.randrange(3, 26)
+        E = []
+        # genome-like: a sparse signed multigraph whose bundles have multiplicities up to 7,
+        # with loops and isolated vertices allowed
+        for _ in range(rng.randrange(n, 3 * n)):
+            u, v = rng.randrange(n), rng.randrange(n)
+            E += [(u, v, rng.choice([1, -1]))] * rng.choice([1, 1, 1, 2, 3, 5, 7, 7, 14])
+        for p in (2, 3, 7):
+            tested += 1
+            bad += (nullity_mod_p(n, E, p) != n - rank_mod(signed_lap(n, E), p))
+    print(f"      {tested} comparisons on 600 random signed multigraphs with 3 to 25 vertices, "
+          f"p = 2, 3, 7: {bad} disagreements")
+    return row("S", "the sparse elimination that computes the F_7-nullity of E. coli agrees with "
+                    "dense Gaussian elimination", f"1 + {tested} comparisons", "exact",
+               bad == 0 and small[0] == small[1] == 1)
+
+
 def check_E():
     print("\n=== (E) E. coli K-12 NC_000913.3: the seven rRNA operons in Sigma_k ===")
     S = es.load_genome()
@@ -714,7 +761,8 @@ def check_E():
     print(f"      genome {len(S)} bp; {len(operons)} rRNA operons")
     ok = True
     print("      k    |V(D_k)|  |V(Sigma_k)|  rho-fixed  7-bundles  longest 7-chain  "
-          "its span (bp)  F_7-nullity  F_7 single strand")
+          "its span (bp)  interior to 7 | mult   F_7-nullity   single strand: interior, "
+          "F_7-nullity")
     spans = set()
     for k in (31, 51, 75):
         t0 = time.time()
@@ -747,14 +795,26 @@ def check_E():
                         seen.add(w)
                         st.append(w)
             longest = max(longest, len(comp))
+        def interior7(nvert, bund):
+            """vertices all of whose bundles have multiplicity divisible by 7: by the lemma on
+            p-divisible subgraphs their rows and columns vanish mod 7, so their number is a
+            lower bound for the F_7-nullity"""
+            good, badv = set(), set()
+            for (a, b), c in bund.items():
+                (good if c % 7 == 0 else badv).update((a, b))
+            return len(good - badv)
         n7 = nullity_mod_p(m, se, 7)
+        i7 = interior7(m, bundles)
+        # one strand: the Laplacian of the undirected shadow |G_k| of the compacted graph
         G = es.compacted_graph(S, k)
+        bs = collections.Counter((min(u, v), max(u, v)) for (u, v) in G["arcs"])
         n7s = nullity_mod_p(G["nv"], [(u, v, 1) for (u, v) in G["arcs"]], 7)
+        i7s = interior7(G["nv"], bs)
         spans.add(longest + k - 1)
         print(f"      {k:3d} {d['nv']:9d} {m:12d}  {len(d['fixed']):9d} "
-              f"{len(seven):10d} {longest:16d} {longest + k - 1:14d} {n7:12d} {n7s:18d}"
-              f"   [{time.time()-t0:.0f}s]")
-        ok &= (len(seven) > 0)
+              f"{len(seven):10d} {longest:16d} {longest + k - 1:14d} {i7:20d} {n7:13d} "
+              f"{i7s:26d}, {n7s}   [{time.time()-t0:.0f}s]")
+        ok &= (len(seven) > 0) and n7 >= i7 and n7s >= i7s
     print(f"      the longest 7-chain spans {sorted(spans)} bp -- the SAME block at every k, "
           f"and the 728 bp seven-copy block that Bio 6 matched one-to-one onto the seven "
           f"rRNA operons")
@@ -777,6 +837,7 @@ def main():
     check_D(phix)
     check_C()
     check_Q()
+    check_S()
     try:
         check_E()
     except Exception as exc:

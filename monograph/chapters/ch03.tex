@@ -11,9 +11,11 @@ any balanced multidigraph, a chain $v_1\to\cdots\to v_s$ in which every vertex s
 $r$ of its arcs to the next can be contracted to a point, and the sandpile group splits
 off a direct summand $(\Z/r)^{s-1}$ exactly. The proof is a unimodular change of
 variables and takes ten lines; the $r=1$ case is the familiar unitig contraction.
-Contracting every bundle chain leaves a \emph{skeleton} with one vertex per repeat family
+For clean repeats, contracting the chain of each repeat leaves the \emph{connector digraph}
+$D_w$, with one vertex per repeat family
 and one arc per adjacency of repeat occurrences around the genome --- a line-digraph
-dual of the repeat graph of Pevzner, Tang and Tesler --- and
+dual of the repeat graph of Pevzner, Tang and Tesler. Contracting every bundle chain,
+those of $D_w$ included, leaves the \emph{skeleton} $\Sk$, and
 \[
 \K(G_k)\;\cong\;\bigoplus_{\text{chains }c}(\Z/r_c)^{\,\ell_c-1}\;\oplus\;\K(\Sk).
 \]
@@ -96,8 +98,9 @@ vertices $v_1,\dots,v_s$ such that for each $t<s$ the vertex $v_t$ has out-degre
 all $r$ of its out-arcs go to $v_{t+1}$, and $v_s$ has out-degree $r$. Since $G$ is
 balanced, every in-arc of $v_{t+1}$ ($t<s$) comes from $v_t$. The \emph{contraction}
 $G/C$ replaces the chain by a single vertex carrying the in-arcs of $v_1$ and the
-out-arcs of $v_s$; it is again balanced, and an arc $v_s\to v_1$ becomes a loop, which
-does not affect $\Delta$.
+out-arcs of $v_s$; it is again balanced, and an arc $v_s\to v_1$ becomes a loop. Loops are
+kept: a loop is an arc and counts in the out-degree of its vertex, although it does not
+enter $\Delta$. In particular a vertex with a loop is not the tail of a chain step below.
 \end{definition}
 
 \section{The lemma}\label{ch03:sec:lemma}
@@ -161,12 +164,14 @@ of variables in the proof no longer separates.
 
 Contracting bundle chains one after another terminates, since each contraction reduces
 the number of vertices, and the result contains no bundle chain of length $\ge2$. We call
-it the \emph{skeleton} $\Sk(G)$. Its sandpile group is well defined by the lemma; the
-skeleton itself is too.
+it the \emph{skeleton} $\Sk(G)$. For a de Bruijn graph we always contract the compacted
+graph, in which the vertices of in- and out-degree one have been smoothed away
+(Lemma~\ref{ch01:lem:contract}), and write $\Sk$ for the result. Its sandpile group is well
+defined by the lemma; the skeleton itself is too.
 
 \begin{lemma}[The skeleton is canonical]\label{ch03:lem:canon}
 Call $v\to w$ a \emph{chain step} if $v\ne w$, all out-arcs of $v$ go to $w$, and
-$d^+(w)=d^+(v)$. In a balanced multidigraph the chain steps form a partial injection on
+$d^+(w)=d^+(v)$, loops counting as arcs. In a balanced multidigraph the chain steps form a partial injection on
 the vertex set, so the maximal bundle chains are its maximal paths: they are pairwise
 vertex-disjoint and determined by $G$. Contracting them in any order gives the same
 digraph up to isomorphism, which is chain-free.
@@ -204,8 +209,10 @@ Induction on the number of contractions, using Lemma~\ref{ch03:lem:bundle} at ea
 \end{proof}
 
 Now let $S$ be a sequence with repeats $W_1,\dots,W_m$ of lengths $L_i$ and
-multiplicities $r_i$, and suppose the \emph{clean} hypothesis of Theorem~\ref{ch01:thm:repeat}: the $k$-mers
-inside $W_i$ occur exactly $r_i$ times each and every other $k$-mer once. Write $w$ for
+multiplicities $r_i$, let $k\le\min_iL_i$, and suppose the \emph{clean} hypothesis of
+Theorem~\ref{ch01:thm:repeat}: each $W_i$ occurs exactly $r_i$ times, the $k$-mers of
+$W_1,\dots,W_m$ are pairwise distinct, those of $W_i$ occur exactly $r_i$ times each, and
+every other $k$-mer occurs once. Write $w$ for
 the circular word of repeat occurrences and $D_w$ for the \emph{connector digraph}: one
 vertex per repeat, one arc $i\to j$ for each occurrence of $W_i$ immediately followed
 around the circle by an occurrence of $W_j$. Loops, which arise when $j=i$, are kept: they
@@ -222,8 +229,16 @@ Under the clean hypothesis, with $s_i=L_i-k+1$,
 \begin{proof}
 After unitig contraction the graph consists of the $m$ spines --- bundle chains of
 multiplicity $r_i$ and length $s_i$ --- joined by the connector arcs; contracting the
-spines gives $D_w$. Apply Theorem~\ref{ch03:thm:split}.
+spines gives $D_w$. Apply Lemma~\ref{ch03:lem:bundle} to each spine in turn; if $m=1$ the
+graph is the chain alone and the statement is Theorem~\ref{ch01:thm:repeat}.
 \end{proof}
+
+The connector digraph is not the skeleton in general, because $D_w$ can contain bundle
+chains of its own. For $w=A\,B\,A\,B$ it is the doubled $2$-cycle, a single closed chain,
+and its skeleton is a point; so $\K(D_w)=\Z/2$ is, in the terms of
+Theorem~\ref{ch03:thm:split}, a chain summand and not the group of the skeleton. In general
+the skeleton of the compacted graph is $\Sk(D_w)$, by Lemma~\ref{ch03:lem:canon}, and
+$\K(D_w)$ is the sum of the chain summands of $D_w$ and $\K(\Sk)$. What does not depend on $k$ is $\K(D_w)$, not its splitting.
 
 \begin{corollary}[Sequences]\label{ch03:cor:seq}
 Under the clean hypothesis, suppose in addition that the segments between consecutive
@@ -337,8 +352,8 @@ analogue exists.
 
 \begin{remark}[What $k$ can and cannot remove]\label{ch03:rem:k}
 Increasing $k$ shortens every spine: $s_i$ decreases by one per unit of $k$, and the
-length-driven summand $\bigoplus(\Z/r_i)^{s_i-1}$ shrinks accordingly, vanishing at
-$k=\max L_i$. The skeleton summand $\K(D_w)$ does not depend on $k$ at all, as long as
+length-driven summand $\bigoplus(\Z/r_i)^{s_i-1}$ shrinks accordingly; it is trivial when
+every $s_i=1$. The summand $\K(D_w)$ does not depend on $k$ at all, as long as
 $k\le\min_iL_i$. So the group splits into a part that longer $k$-mers remove and a part
 that they do not. By Corollary~\ref{ch03:cor:seq} the first part was never an ambiguity of
 the sequence: the number of reconstructions is $|\K(D_w)|\cdot\prod_i(r_i-1)!$, the number
@@ -351,7 +366,7 @@ Proposition~\ref{ch01:prop:decomp}.
 
 \section{\texorpdfstring{$\varphi$X174}{phiX174}}\label{ch03:sec:phix}
 
-Table~\ref{ch03:tab:phix} applies the theorem to the first sequenced genome (NC\_001422.1,
+Table~\ref{ch03:tab:phix} applies the theorem to $\varphi$X174 (NC\_001422.1,
 $5386$ bp). At each $k$ the compacted graph is bundle-contracted; the chains, the
 skeleton, and the two summands are listed, and where the compacted graph is small enough
 the group is also computed directly for comparison. Two things happen. The direct and
@@ -435,7 +450,9 @@ key & check & mode\\
 
 \emph{Proved.} Lemma~\ref{ch03:lem:bundle}, Theorem~\ref{ch03:thm:split} and its corollaries, for
 arbitrary balanced multidigraphs and arbitrary multiplicities; the clean hypothesis
-enters only in identifying the skeleton with $D_w$.
+enters only in identifying the graph left by contracting the spines with $D_w$, and in
+Corollary~\ref{ch03:cor:seq}. The skeleton of a clean sequence is $\Sk(D_w)$, which is
+$D_w$ only when $D_w$ has no bundle chain.
 
 \emph{Quoted.} Sink-independence \cite{HLMPPW}; BEST \cite{BEST,SmithTutte}; the
 Eulerian formulation and the repeat graph \cite{PTW,PTT,Flye}; the thick-graph and
@@ -451,10 +468,9 @@ determined by the interlace graph whenever that graph is prime (no split) we hav
 examined. For $r_i>2$ nothing of the kind is available (Chapter~\ref{chap:ch04}). (b) Real genomes are not clean: the
 skeleton of $\varphi$X174 at $k=9$ has $110$ vertices and carries factors as large as
 $2707831823$. Six of the seven factors above $100$ in Table~\ref{ch03:tab:phix} ($523$, $3779$, $5297$,
-$7669$, $1076338579$, $2707831823$) are prime, and the seventh is $6561=3^{8}$. Large cyclic
-factors are what the sandpile group of a
-generic digraph looks like (typically cyclic, or nearly so); we see no reason to expect a
-topological reading of a large prime cyclic factor and claim none. (c) Double strands: reverse complementation reverses arc
+$7669$, $1076338579$, $2707831823$) are prime, and the seventh is $6561=3^{8}$. We see no
+reason to expect a
+topological reading of a large cyclic factor and claim none. (c) Double strands: reverse complementation reverses arc
 direction, so a bidirected version of Lemma~\ref{ch03:lem:bundle} must start from the signed
 Laplacian of Chapter~\ref{chap:ch06}; we have not attempted it.
 
@@ -462,9 +478,8 @@ Laplacian of Chapter~\ref{chap:ch06}; we have not attempted it.
 
 Lemmas~\ref{ch03:lem:bundle} and~\ref{ch03:lem:canon} are proved in full
 above and are the only new mathematics; Remark~\ref{ch03:rem:chord} is a translation of
-published results \cite{ABS,MMN} into the assembly setting, verified computationally ---
-an earlier draft of this chapter conjectured that the group was an invariant of the unsigned
-interlace graph, which \cite[Rem.~6.7]{MMN} had already shown to be false; everything
+published results \cite{ABS,MMN} into the assembly setting, verified computationally;
+everything
 else is either quoted or an exact computation reproducible in seconds. We searched for the $r>1$ splitting in the sandpile literature and for any use of
 the sandpile group of a repeat graph or repeat-adjacency skeleton and found neither; the
 undirected thick-graph results \cite{ChenSchedler,Alar} are the closest, and

@@ -15,20 +15,22 @@ set of sequences with the same $k$-mer multiset. The size of the fibre is an Eul
 which we compute exactly by the BEST theorem after contracting forced arcs, for all $20\,431$
 reviewed human proteins. Three findings follow.
 (i)~\emph{Separation is not resolution.} No two distinct human proteins share a $k$-mer spectrum
-for any $k\ge2$, so every local encoder of order $\ge2$ can separate the reference proteome. Yet the
+for any $k\ge2$, so an injective function of the $k$-spectrum, dipeptide composition for
+instance, already separates the reference proteome. Yet the
 median protein shares its $3$-mer spectrum with $2^{239}$ other sequences and its $4$-mer spectrum
 with $2^{19}$. The spectral resolution $\kappa$, the least $k$ beyond which the spectrum determines
 the sequence, has median $5$ and exceeds $10$ for $854$ proteins.
 (ii)~\emph{The unresolved order lives in duplication-driven families.} The largest $\kappa$ occur in
 the hominoid-specific segmental-duplication families: NBPF, with median $\kappa=46$ and up to $951$,
 then GOLGA6, NPIP and POTE. They also occur in keratin-associated proteins, collagens and mucins.
-KRAB zinc-finger proteins are $3\%$ of the proteome but $41\%$ of the proteins with $\kappa>10$.
+C2H2 zinc-finger proteins are $3\%$ of the proteome but $41\%$ of the proteins with $\kappa>10$.
 (iii)~\emph{Explicit collisions.} For $12$ human proteins we construct a different sequence, altered at
-up to $15\%$ of its positions, with the same $25$-spectrum. It receives the identical $68$-dimensional
+up to $20\%$ of its positions, with the same $25$-spectrum. It receives the identical $68$-dimensional
 PseAAC vector (with $\lambda=24$, the setting of the UniPert benchmark) and the identical output from a
 window-$25$ convolutional encoder. On the DNA side, which UniPert names as its limitation, a
-strand-agnostic encoder is constant on the double-stranded reconstruction set. For bacteriophage
-$\phi$X174 at $k=10$ that set has $31\,925\,753\,246\,212$ elements.
+strand-agnostic encoder that is additive (sum- or mean-pooled) is constant on the double-stranded
+reconstruction set. For bacteriophage $\phi$X174 and windows of length $11$ that set has
+$31\,925\,753\,246\,212$ elements.
 \end{chaptersummary}
 
 \section{Introduction}\label{ch12:sec:intro}
@@ -39,7 +41,7 @@ and chemical perturbagens in one embedding space. A compound enters as an ECFP4 
 graph network over a Smith--Waterman similarity graph of $19\,187$ human proteins. G2CP then pretrains a
 perturbation-effect predictor on CRISPR screens and fine-tunes it on compound screens. In the genetic
 benchmarks (their Fig.~3B, C), UniPert is compared with ESM, OntoProtein and PseAAC. PseAAC was computed
-with \texttt{propy}, $68$-dimensional, with lag $\lambda=24$; this is Chou's amphiphilic form
+with \texttt{propy} \cite{propy13}, $68$-dimensional, with lag $\lambda=24$; this is Chou's amphiphilic form
 \cite{Chou01,Chou05}.
 
 The question we ask is structural: \emph{what can an encoder of a given form not distinguish?} For
@@ -74,6 +76,11 @@ The first $(k-1)$-mer is part of the definition only for bookkeeping. If the fir
 $(k-1)$-mers of $S$ differ, then every $T\in F_k(S)$ has the same first and last $(k-1)$-mers as $S$,
 because they are the unique vertices of unequal in- and out-degree below.
 
+The equivalence is not new. Two strings with the same $k$-spectrum and the same first $(k-1)$-mer
+are \emph{$k$-abelian equivalent} in the sense of Karhum\"aki, Saarela and Zamboni \cite{KSZ13}, and the
+$k$-spectrum as a feature vector is the spectrum kernel of Leslie, Eskin and Noble \cite{LEN02}. What
+this chapter adds is the exact size of the classes on a proteome.
+
 \begin{proposition}[local encoders]\label{ch12:prop:local}
 The following are local of order $k$:
 \begin{enumerate}
@@ -97,8 +104,15 @@ only the first or the last $k-1$ letters.
 \end{proof}
 
 Being local is a property of the \emph{form} of an encoder, not of its training. A mean-pooled
-transformer such as ESM-2 is not local, because attention couples all positions. An alignment
-score against a reference set is not local either.
+transformer such as ESM-2 is not local by its form, because attention couples all positions, and
+neither is an alignment score against a reference set. For these the fibre argument gives no
+statement in either direction: we do not show that they separate fibre-mates.
+
+The proposition covers what it lists and one more case: a convolutional network of receptive
+field $k$ followed by \emph{max} pooling is a function of the set of padded windows, hence of the
+$k$-spectrum and the two ends, and is local. It does not cover networks with positional
+encodings, recurrent networks, dilated or stacked convolutions whose receptive field exceeds $k$,
+or attention.
 
 \begin{theorem}[fibre size]\label{ch12:thm:fibre}
 Let $G_k(S)$ be the multigraph on the $(k-1)$-mers of $S$ with one arc $a[1..k-1]\to a[2..k]$ for each
@@ -132,9 +146,10 @@ $N_{\mathrm{seq}}(c)=t(G_c)\operatorname{Loc}(G_c)/\prod_ac(a)!$ of Theorem~\ref
 circular sequences.
 \end{remark}
 
-When $s=t$, the fibre also contains the rotations that start elsewhere. The encoders of
-Proposition~\ref{ch12:prop:local} are constant on the subset that starts at $s$. In the human proteome,
-$s=t$ occurs for a handful of proteins and only at $k\le3$.
+When $s=t$, the fibre also contains the rotations that start elsewhere, and $N_k$ counts them. The
+encoders of Proposition~\ref{ch12:prop:local} are constant on the subset that starts at $s$. In the
+human proteome $s=t$ occurs for $452$ proteins at $k=2$, where it says only that the first and last
+residues agree, for $28$ at $k=3$, for one at $k=4$ and for none at $k\ge5$ (check~(X)).
 
 \begin{lemma}[forced arcs, Lemma~\ref{ch09:lem:forced}]\label{ch12:lem:forced}
 If a vertex $v\ne r$ has all its out-arcs ($w\ge1$ of them) ending at one vertex $u\ne v$, then
@@ -147,7 +162,9 @@ determinant of a small reduced Laplacian. The fibre moves are also classical. Tw
 same first $(k-1)$-mer have the same $k$-spectrum iff one is obtained from the other by a sequence of
 transpositions of segments bounded by repeated $(k-1)$-mers \cite{Ukk92,Pev95}. A local encoder of
 order $k$ is therefore blind to exactly those rearrangements: swaps of segments that begin and end in
-repeated $(k-1)$-mers. Figure~\ref{ch12:fig:toy} shows the smallest interesting case.
+repeated $(k-1)$-mers. Drawing a member of the fibre is the classical problem of shuffling a
+sequence while preserving its $k$-let counts \cite{AE,KMUW,uShuffle}; Section~\ref{ch12:sec:mates}
+draws members by a random Eulerian trail, without claiming uniformity. Figure~\ref{ch12:fig:toy} shows the smallest interesting case.
 
 \begin{figure}[t]
 \centering
@@ -219,13 +236,19 @@ It is at most two more than the length of the longest repeated substring of $S$.
 \section{The human proteome}\label{ch12:sec:proteome}
 
 We take the $20\,431$ reviewed human entries of UniProt \cite{UniProt}, with $11\,418\,237$ residues,
-median length $415$ and maximum $34\,350$ (titin). For every protein and every $k$ from $1$ up to the
+median length $415$ and maximum $34\,350$ (titin). They were downloaded through the UniProt REST
+interface on 23~September 2026, and the file is distributed with the script; the interface does not
+record a release number in it. Each entry contributes its canonical sequence, and isoforms are not
+included. The $20\,431$ entries carry $20\,353$ distinct sequences, $53$ of which belong to more
+than one entry; all entries are kept in the statistics below, and the comparison of spectra between
+proteins is made on the distinct sequences. Selenocysteine, U, occurs $36$ times in $25$ entries and
+is treated as a twenty-first letter; no other non-standard residue occurs. For every protein and every $k$ from $1$ up to the
 point where no $(k-1)$-mer repeats, we compute $N_k$ by Theorem~\ref{ch12:thm:fibre} and
 Lemma~\ref{ch12:lem:forced}. The computation is exact whenever the contracted Laplacian has order at most
 $150$. Larger orders occur only at small $k$ in long proteins, where $\log_2N_k$ is in the thousands.
 There the determinant is taken in floating point, and the logarithms of the factorials come from
 $\log\Gamma$. Against exact values on $200$ random sequences, the worst relative error of that path
-is $6.5\cdot10^{-16}$. The formula itself is checked against exhaustive enumeration in $21\,187$ cases
+is below $10^{-15}$. The formula itself is checked against exhaustive enumeration in $21\,187$ cases
 (alphabets of size $2$--$4$, lengths up to $12$). The contraction is checked against the full
 determinant on $400$ random sequences. The whole run takes $18$ minutes on $16$ processes.
 
@@ -277,13 +300,20 @@ spectral resolution $\kappa$. The dashed line marks the median, $5$.}\label{ch12
 \end{figure}
 
 \paragraph{Separation is not resolution.} Among the $20\,353$ distinct sequences, exactly one pair shares
-its amino acid composition. No two share their $k$-spectrum for $k=2,3,4$. So even dipeptide
+its amino acid composition. No two share their $k$-spectrum for $k=2,3,4$, by direct comparison. The
+same holds for every $k\ge5$. At those $k$ no protein has equal first and last $(k-1)$-mers, so the
+two ends of a sequence are determined by its $k$-spectrum; the $(k-1)$-spectrum is then the multiset
+of $(k-1)$-prefixes of the $k$-mers together with the last $(k-1)$-mer, and two proteins with the same
+$k$-spectrum would have the same $(k-1)$-spectrum and the same ends, and so on down to $k=2$
+(check~(X)). So even dipeptide
 composition separates every protein of the reference proteome from every other, and nothing in the
-\emph{training set} of a protein encoder forces it to look further. What the reference set does not
+\emph{training set} of a protein encoder forces it to look further. A local encoder need not
+separate them, of course: plain composition is local of order $2$ and confuses one pair. What the
+reference set does not
 contain is the fibre: at $k=3$ the median protein has $2^{239}$ spectral twins, and at $k=4$ still
-$2^{19}$. Those are exactly the inputs on which out-of-distribution generalization is tested:
-rearranged, recombined or unseen sequences. On them a local encoder of order $3$ or $4$ is constant
-by construction, whatever it learned. Separating a finite reference set and resolving sequence
+$2^{19}$. The twins are rearrangements of the protein, and rearranged or recombined sequences are
+among the inputs on which out-of-distribution generalization is tested. On the twins a local encoder
+of order $3$ or $4$ is constant by construction, whatever it learned. Separating a finite reference set and resolving sequence
 space are different properties, and benchmarks on the reference set test only the first.
 
 \paragraph{Proteins named in UniPert-G2CP.} Table~\ref{ch12:tab:named} lists proteins that appear in the
@@ -361,22 +391,29 @@ repetitive proteins. The first three families and POTE arose by segmental duplic
 lineage. The NBPF proteins carry the Olduvai (DUF1220) domain, whose copy number expanded
 dramatically in humans \cite{OBl12}, and NBPF20 has $\kappa=951$. The next group consists of tandem-repeat
 families whose repeat units are identical or nearly identical: keratin-associated proteins,
-collagens, and the Krueppel C2H2 zinc-finger proteins. The latter are dominated by the KRAB
-zinc-finger proteins, which expanded with the transposable elements they control \cite{Imb17}.
+collagens, and the Krueppel C2H2 zinc-finger proteins. Many of the latter are KRAB
+zinc-finger proteins, a family that expanded with the transposable elements it controls
+\cite{Imb17}; the family annotation we use does not record the KRAB domain, so our statistics are
+for C2H2 zinc-finger proteins as a whole.
 
 The zinc fingers are the clearest case. The $604$ proteins whose family annotation contains
 ``C2H2-type zinc-finger'' are $3.0\%$ of the proteome. Yet $348$ of them have $N_{10}>1$, i.e.\
-$41\%$ of the $854$ proteins that remain unresolved at $k=10$. ZNF91 and ZNF208, which have
-$\kappa=51$ and $95$, are typical. These are also the proteins whose \emph{specificity} lies in which
-finger sits where: the DNA motif a KZFP recognizes is read off the order of its fingers.
-UniPert's Fig.~2G singles out the zinc-finger family as one its embedding clusters well. That is
-consistent with our finding: a composition-type encoder sees these proteins as nearly
-interchangeable, while an alignment graph and a contextual language model do not.
+$41\%$ of the $854$ proteins that remain unresolved at $k=10$. The family median is $\kappa=13$, and
+its extremes are ZNF208, with $\kappa=95$, and three proteins around $50$, ZNF91 with $\kappa=51$
+among them. These are also proteins whose \emph{specificity} lies in which
+finger sits where: the DNA motif a zinc-finger protein recognizes is read off the order of its fingers.
+UniPert's Fig.~2G singles out the zinc-finger family as one its embedding clusters well. A local
+encoder is by construction blind to the order of identical fingers; how far apart PseAAC places
+two different zinc-finger proteins we have not measured.
 
 \section{Explicit collisions}\label{ch12:sec:mates}
 
-For $114$ human proteins $N_{25}>1$, so PseAAC with $\lambda=24$, the setting of the UniPert
-benchmark, is not injective on their fibres. To make this concrete, we take $12$ of them spread over
+For $114$ human proteins, $0.56\%$ of the proteome, $N_{25}>1$, so PseAAC with $\lambda=24$, the
+setting of the UniPert benchmark, is not injective on their fibres. The number is a lower bound on
+what PseAAC confuses and not a count of it. PseAAC is $68$ numbers computed from the $25$-spectrum,
+far fewer than the spectrum holds. The set of sequences with one PseAAC vector contains the
+$25$-fibre and is in general larger; the fibre is the part of it that can be counted exactly. To make this
+concrete, we take $12$ of them spread over
 lengths $187$--$2078$. For each, we draw a random Eulerian trail with the same start by Hierholzer's
 algorithm, and keep it if it spells a different sequence. For every pair we then check exactly
 (in rational arithmetic) three things: the $25$-spectra coincide; the $68$-dimensional amphiphilic
@@ -447,10 +484,12 @@ window-$25$ convolutional network with mean pooling are equal as well.}
 \section{The chemical side: ECFP}\label{ch12:sec:ecfp}
 
 ECFP is the molecular analogue of a $k$-mer spectrum \cite{RH10}. After $r$ rounds, each atom carries
-an identifier of its radius-$r$ environment. The fingerprint is the \emph{set} of identifiers of all
-atoms, hashed into $2048$ bits, with multiplicities discarded in the binary form that UniPert uses
-($r=2$). It is therefore local in the graph sense. Molecules with the same radius-$2$ environment
-set receive the same fingerprint. The refinement is the Weisfeiler--Lehman colour refinement, whose
+an identifier of its radius-$r$ environment. The fingerprint is the \emph{set} of the identifiers of
+all atoms from all rounds $0,\dots,r$, with duplicates removed, folded into $2048$ bits; multiplicities
+are discarded in the binary form that UniPert uses ($r=2$). It is therefore local in the graph sense:
+it is a function of the set of rooted environments of radius at most $r$ that occur in the molecule.
+Molecules with the same environments of radius at most $2$ receive the same fingerprint, and the
+folding into $2048$ bits adds collisions between different sets. The refinement is the Weisfeiler--Lehman colour refinement, whose
 blind spots (regular and symmetric graphs, rings of equal local structure) are well
 documented \cite{XHLJ19}. Binarization makes the fibre larger than its sequence counterpart, since it
 forgets how many atoms share an environment. The radius also fixes a horizon. A radius-$2$
@@ -463,19 +502,31 @@ $(k-1)$-mers. The default ECFP also carries no stereochemistry, so stereoisomers
 Both are \emph{molecular fibres} in the sense of this chapter: sets of distinct perturbagens that a local
 encoder cannot tell apart, whatever it was trained on. We do not compute molecular fibres here. We note only
 that in UniPert-G2CP both perturbagen types would have been local, had the protein encoder been
-PseAAC: the gain on the genetic side comes precisely from giving up locality.
+PseAAC. That the gain on the genetic side comes with giving up locality is consistent with this, but
+it is not tested here: mean-pooled ESM is not local either, and it ranks below UniPert in the same
+benchmark.
 
 \section{DNA perturbagens and the double cover}\label{ch12:sec:dna}
 
 UniPert-G2CP names as its limitation that genetic perturbations outside protein-coding genes cannot
 be represented, and points to DNA language models. DNA brings one more symmetry. A regulatory
 element, or a CRISPR target, has no preferred strand, so a DNA encoder that is to be strand-agnostic
-must satisfy $\phi(S)=\phi(\bar S)$ for the reverse complement $\bar S$. A local encoder with this
-property depends only on the \emph{double-stranded} spectrum $\spec_k(S)+\spec_k(\bar S)$. Its fibre
-is the set $\DS(S,k)$ of double-stranded reconstructions.
+must satisfy $\phi(S)=\phi(\bar S)$ for the reverse complement $\bar S$. For the encoders that are
+\emph{additive} in the windows this has an exact consequence.
+
+In this section sequences are circular, as in Part~II, and the index follows Chapter~\ref{chap:ch07}:
+$\DS(S,k)$ is the set of circular $T$ whose $(k{+}1)$-mers, together with those of $\bar T$, are the
+$(k{+}1)$-mers of $S$ together with those of $\bar S$ (Definition~\ref{ch07:def:ds}). So the encoders
+that go with $\DS(S,k)$ have window $k+1$. Write $n_w(S)$ for the number of occurrences of the
+$(k{+}1)$-mer $w$ around $S$. An encoder of circular sequences is \emph{additive of window $k+1$} if
+$\phi(S)=\sum_w n_w(S)\,f(w)$ for some function $f$ of $(k{+}1)$-mers, possibly divided by the length
+of $S$. Sum- and mean-pooled convolutional encoders of receptive field $k+1$ are of this form, and so
+is any linear function of the $(k{+}1)$-mer counts.
 
 \begin{proposition}\label{ch12:prop:ds}
-A strand-agnostic local encoder of order $k$ is constant on $\DS(S,k)$. For circular $S$,
+An additive encoder of window $k+1$ with $\phi(S)=\phi(\bar S)$ for all $S$ is constant on
+$\DS(S,k)$. So is any function of the canonical $(k{+}1)$-mer counts $n_w(S)+n_{\bar w}(S)$. For
+circular $S$,
 \[
 |\DS(S,k)|=\sum_{f}N_{\mathrm{seq}}\Bigl(\tfrac{m+f}{2}\Bigr),
 \]
@@ -483,16 +534,37 @@ the sum running over the points $f$ of the $(-1)$-eigenlattice of the reverse-co
 on the circulations of the double cover $D_k$, inside the box $|f|\le m$ (Theorem~\ref{ch07:thm:lattice}).
 \end{proposition}
 
+\begin{proof}
+Since $n_w(\bar S)=n_{\bar w}(S)$, the canonical counts are the double-stranded spectrum
+$n_w(S)+n_w(\bar S)$, which is the same for all members of $\DS(S,k)$ by definition. For an additive
+strand-agnostic $\phi$, $\phi(S)=\tfrac12\bigl(\phi(S)+\phi(\bar S)\bigr)=\tfrac12\sum_w\bigl(n_w(S)+
+n_w(\bar S)\bigr)f(w)$, a function of the double-stranded spectrum; the members of $\DS(S,k)$ have
+the same length (Lemma~\ref{ch07:lem:spectrum}), so the normalization does not matter. The count is
+Theorem~\ref{ch07:thm:lattice}.
+\end{proof}
+
+\begin{remark}[additivity is needed]\label{ch12:rem:additive}
+A strand-agnostic encoder that is local, in the sense that it is a function of the $(k{+}1)$-mer
+counts of $S$, need not be constant on $\DS(S,k)$. Take $\phi(S)=\sum_w n_w(S)^2$, which satisfies
+$\phi(S)=\phi(\bar S)$. For $k=1$ the circular sequences $S=\mathtt{AAAAAT}$ and $T=\mathtt{AATTTT}$
+have the same double-stranded $2$-mer spectrum: on the two strands together each has $\mathtt{AA}$
+and $\mathtt{TT}$ four times and $\mathtt{AT}$ and $\mathtt{TA}$ twice. But $S$ has the $2$-mers
+$\mathtt{AA}^4\,\mathtt{AT}\,\mathtt{TA}$ and $T$ has $\mathtt{AA}\,\mathtt{AT}\,\mathtt{TT}^3\,\mathtt{TA}$,
+so $\phi(S)=16+1+1=18$ and $\phi(T)=1+1+9+1=12$ (check~(D)). Strand-invariance of a local encoder gives $\phi=F(c)$ with $F(c)=F(\rho c)$ for the
+spectrum $c$ of one strand, and that is weaker than being a function of $c+\rho c$.
+\end{remark}
+
 This fibre is not given by a single determinant. It is a lattice sum of determinants, and it is
-much harder to compute. For the $5\,386$-bp genome of $\phi$X174 at $k=10$, the lattice has rank $48$
+much harder to compute. For the $5\,386$-bp genome of $\phi$X174 at $k=10$, that is for $11$-mers, the
+lattice has rank $48$
 and the box has $2\,481\,687\,900$ points, of which $909\,103\,210$ have connected support (Chapter~\ref{chap:ch08}).
 The number of double-stranded reconstructions is
 \[
 |\DS(\phi\mathrm{X}174,10)|=31\,925\,753\,246\,212
 \]
-(Chapter~\ref{chap:ch09}). A strand-agnostic local DNA encoder of window $10$ assigns all of them the same
-vector. The design choice ``make the encoder reverse-complement invariant'' is sound, but it has a
-price. For local encoders that price is exactly the passage from a sequence fibre to a
+(Chapter~\ref{chap:ch09}). A strand-agnostic additive DNA encoder of window $11$ assigns all of them the
+same vector. The design choice ``make the encoder reverse-complement invariant'' is sound, but it has a
+price. For additive local encoders that price is exactly the passage from a sequence fibre to a
 double-stranded fibre.
 
 \section{What this does and does not imply}\label{ch12:sec:discussion}
@@ -505,27 +577,27 @@ double-stranded fibre.
 UniPert-G2CP & what the fibre analysis adds\\
 \midrule
 UniPert outperforms PseAAC, ESM, OntoProtein in genetic OOD tasks & PseAAC ($\lambda=24$) is constant on
-$25$-fibres: provably identical vectors for $12$ explicit human protein pairs differing at up to $15\%$
+$25$-fibres: provably identical vectors for $12$ explicit human protein pairs differing at up to $20\%$
 of positions; $114$ proteins have non-trivial $25$-fibres\\
 sequence-based encoders ``risk losing local information'' & composition-type encoders lose
 \emph{global order}, not local content: median $2^{239}$ twins at $k=3$, $2^{19}$ at $k=4$; median
 resolution $\kappa=5$\\
-reference set of $19\,187$ proteins & every local encoder of order $\ge2$ already separates the reference
+reference set of $19\,187$ proteins & dipeptide composition already separates the reference
 proteome; separation of the reference set is not evidence of resolution\\
-zinc-finger family clustered well (Fig.~2G) & KZFPs are $3\%$ of proteins but $41\%$ of those with
-$\kappa>10$; their function is in finger order, which local encoders cannot see\\
+zinc-finger family clustered well (Fig.~2G) & C2H2 zinc-finger proteins are $3\%$ of proteins but $41\%$
+of those with $\kappa>10$; their function is in finger order, which local encoders cannot see\\
 ESR1 domains and mutants (Fig.~6) & $\kappa(\mathrm{ESR1})=5$; a point substitution changes at most $k$
 of the $k$-mers, and it is visible to any local encoder of order $\le\kappa$\\
 ECFP4 for compounds & ECFP is a local (radius-$2$, binarized) encoder; its blind spots are those of
 Weisfeiler--Lehman refinement\\
-limitation: non-coding perturbations & a strand-agnostic local DNA encoder is constant on the
-double-stranded reconstruction set, $3.19\cdot10^{13}$ sequences for $\phi$X174 at $k=10$\\
+limitation: non-coding perturbations & a strand-agnostic additive DNA encoder is constant on the
+double-stranded reconstruction set, $3.19\cdot10^{13}$ sequences for $\phi$X174 at window $11$\\
 \bottomrule
 \end{tabular}
 \caption{The results of this chapter set against the corresponding statements of UniPert-G2CP.}\label{ch12:tab:vs}
 \end{table}
 
-Table~\ref{ch12:tab:vs} sets our results against the statements of UniPert-G2CP. Three limitations
+Table~\ref{ch12:tab:vs} sets our results against the statements of UniPert-G2CP. Four limitations
 should be stated plainly.
 
 First, a fibre is a set of \emph{sequences}, not of proteins. Most fibre members are not
@@ -535,7 +607,7 @@ duplication and domain deletion change the $k$-mer content: they add or remove $
 move a sequence \emph{out of} its fibre, and a local encoder does register them. What a local encoder
 cannot register is a change of order at constant content. Such changes include: gene conversion or
 unequal crossing-over that swaps variants between repeat copies; a variant assigned to the wrong copy
-of a repeat; and a reordering of identical or near-identical units, such as fingers in a KZFP, Olduvai
+of a repeat; and a reordering of identical or near-identical units, such as fingers in a zinc-finger protein, Olduvai
 domains in an NBPF protein, or cysteine-rich repeats in a KRTAP. These are the transpositions of
 Section~\ref{ch12:sec:fibres}, and they are concentrated in the families of Table~\ref{ch12:tab:fam}. Whether
 such events have phenotypic consequences that a perturbation model should predict is open. When they
@@ -549,12 +621,26 @@ example, a repeat-copy swap), and ask whether an encoder separates the pair and 
 assigns them different effects.
 
 Third, the spectral resolution measures what is \emph{invisible} to local statistics, not what is
-\emph{relevant} to a phenotype. Whether finger order in a KZFP changes a perturbation phenotype is a
+\emph{relevant} to a phenotype. Whether finger order in a zinc-finger protein changes a perturbation phenotype is a
 biological question. Our analysis says only that a local encoder cannot represent the answer.
+
+Fourth, the effect is concentrated. At the window that matters for the benchmark, $k=25$, only $114$
+proteins, $0.56\%$ of the proteome, have a non-trivial fibre, and they belong to the repeat families
+of Table~\ref{ch12:tab:fam}; for the other $99.4\%$ the $25$-spectrum determines the sequence. The
+large fibres of Table~\ref{ch12:tab:fibres} are a statement about small $k$. And the statements cover
+encoders that are local by their form: composition and PseAAC, and convolutional encoders of bounded
+window with sum, mean or max pooling. They do not cover encoders with positional information,
+recurrence or attention, for which nothing is proved here.
 
 \section*{Data and code availability}
 \texttt{spectral\_fibres.py} (Python 3.10+, standard library; \texttt{numpy} only for the
-floating-point determinants) downloads the reviewed human proteome from UniProt. It then runs the
-five checks (formula, contraction, proteome, collisions, fibre-mates) and writes the per-protein
-results (\texttt{fibre\_results.json}). The transcript is \texttt{spectral\_fibres\_output.txt}. The
-double-stranded count of Section~\ref{ch12:sec:dna} is reproduced by the ancillary files of Chapter~\ref{chap:ch09}.
+floating-point determinants) reads the reviewed human proteome from the file
+\texttt{human\_reviewed.tsv.gz}, which is distributed with it, and downloads it from UniProt only if
+the file is absent. It then runs the
+six checks (formula, contraction, proteome, collisions between proteins, the two-strand statement of
+Section~\ref{ch12:sec:dna}, fibre-mates) and writes the per-protein
+results (\texttt{fibre\_results.json}). The transcript is \texttt{spectral\_fibres\_output.txt}.
+\texttt{mates\_sw.py} recomputes the twelve alignment ratios of Table~\ref{ch12:tab:mates} on their
+own, and \texttt{make\_figures.py} draws Figures~\ref{ch12:fig:resolution}, \ref{ch12:fig:families}
+and~\ref{ch12:fig:mates}. The
+double-stranded count of Section~\ref{ch12:sec:dna} is reproduced by the scripts of Chapter~\ref{chap:ch09}.

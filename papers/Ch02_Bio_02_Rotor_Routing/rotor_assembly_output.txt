@@ -20,6 +20,7 @@
     + one chip at k-mer 'CA'  : ACCAAAACCAAC   (6 positions changed, spectrum preserved: True)
     + one chip at k-mer 'CC'  : ACCAAAACCAAC   (6 positions changed, spectrum preserved: True)
     + one chip at k-mer 'AA'  : AAAACCAACCAC   (0 positions changed, spectrum preserved: True)
+    directed chip distance on the 12 arborescences: largest value 4; delta(T,T') != delta(T',T) for 96 of the 132 ordered pairs, e.g. 2 one way and 3 back
   [ok]   (M) each chip yields another reconstruction with the same k-mer spectrum; the move is explicit   [S=ACACCAAAACCA, k=2] [exact]
 
 === (U)/(W) exact uniform sampling, and the group distance ===
@@ -60,4 +61,4 @@
   (J)  1/1 passed
   (N)  1/1 passed
   TOTAL 8/8 passed
-  elapsed 4.9s
+  elapsed 5.4s

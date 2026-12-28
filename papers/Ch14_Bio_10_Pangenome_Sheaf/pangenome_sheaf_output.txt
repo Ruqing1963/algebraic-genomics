@@ -3,6 +3,12 @@
 --- (F) the pan-genome sheaf is a sum of constant sheaves ---
     diploid, 3 SNPs: coker(sheaf Laplacian) = Z/38 + Z/38 + Z^2 = (+)_i (Z + K(|G_i|)): True
     three strains, 2+2+1 SNPs: coker(sheaf Laplacian) = Z/84 + Z/84 + Z/84 + Z^3 = (+)_i (Z + K(|G_i|)): True
+    the strain S alone: coker(sheaf Laplacian) = Z/4 + Z; in the two pools above the same strain contributes Z/38 and Z/84
+    (|G_i| is two vertices joined by four paths; with e_1..e_4 edges on them it has sum_i prod_{j != i} e_j spanning trees:
+       paths of (1, 1, 1, 1) edges: 4
+       paths of (1, 5, 3, 1) edges: 38
+       paths of (1, 5, 3, 3) edges: 84
+     the pool enters only through the number of its branch vertices on each unitig of the strain)
   [ok]   (F) the pan-genome sheaf (stalk Z^{strains through v}, projections) is (+)_i Z_{G_i}: its Laplacian cokernel is the direct sum of the strains' undirected critical groups plus Z^p; no interaction term   [2 pools] [exact]
 
 --- (B) two strains: R is free of rank c(G_1 cap G_2) - 1 ---
@@ -55,4 +61,4 @@
 
 === battery summary ===
   TOTAL 5/5 passed
-  elapsed 7s
+  elapsed 8s

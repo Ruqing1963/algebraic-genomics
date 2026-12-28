@@ -16,14 +16,15 @@ multiplicity $a+b$ in $D_k$; for \emph{E.\ coli} the longest multiplicity-seven 
 span $728$\,bp and its seven occurrences are the seven operons, one each, the two
 minus-strand ones on the reverse strand of $D_k$. \emph{Two:} $D_k$ is connected exactly
 when $S$ contains an inverted repeat of length $\ge k$, so the inverted repeats are
-precisely what glues the strands; $\varphi$X174 already qualifies at $k=12$, through
+precisely what glues the strands; $\phi$X174 already qualifies at $k=12$, through
 \texttt{ATTAAGCTCATT} at $441$ and its reverse complement at $1448$. \emph{Three:} the
 involution $\rho(v)=\bar v$ reverses arcs, hence carries $D_k$ to its opposite; since
 $\Delta^{\mathrm{op}}=\Delta^{\mathsf T}$ for a balanced digraph and the two Bowen--Franks
 cokernels are dual, $\rho$ \emph{dualises} $\K(D_k)$ instead of splitting it --- which is
 what the warning against $\pm1$-eigenspace decompositions was pointing at. The phage's
 celebrated single global bit is a single-strand phenomenon: $\K(G_{12})=\Z/2$ but
-$\K(D_{12})=\Z/33$. Six checks, all exact. What is \emph{not} done: $D_k$ is the double
+$\K(D_{12})=\Z/33$. Six checks, exact except for the floating-point determinants of
+Table~\ref{ch05:tab:ecoli}. What is \emph{not} done: $D_k$ is the double
 cover, not the bidirected quotient, and $\K(D_k)$ does not count double-stranded
 reconstructions; that problem is left exactly where it was.
 \end{chaptersummary}
@@ -63,16 +64,18 @@ vertex. Hence $D_k$ is a balanced multidigraph.
 \begin{proof}
 $\mult_{\bar S}(v)=\mult_S(\bar v)$, because a copy of $v$ in $\bar S$ is a copy of
 $\bar v$ in $S$; the first formula follows. In each of the two circular sequences
-separately, every occurrence of $v$ contributes one arc out of $v$ and one arc into $v$,
-as in Lemma~\ref{ch15:lem:branch}; summing the two gives the second.
+separately, every occurrence of $v$ contributes one arc out of $v$ and one arc into $v$:
+the position at which $v$ starts gives the arc out, and the position before it the arc in.
+(Chapter~\ref{chap:ch15} records this count for one strand as Lemma~\ref{ch15:lem:branch}; it
+uses nothing but the definition.) Summing the two strands gives the second formula.
 \end{proof}
 
 \begin{corollary}[Nothing new is needed]\label{ch05:cor:applies}
 The unitig contraction lemma (Lemma~\ref{ch01:lem:contract}), the bundle-chain lemma
 (Lemma~\ref{ch03:lem:bundle}), the canonicity of the skeleton (Lemma~\ref{ch03:lem:canon}) and the
 splitting theorem (Theorem~\ref{ch03:thm:split}) apply to $D_k$ verbatim, and a vertex of $D_k$
-survives unitig contraction if and only if $\mult_S(v)+\mult_S(\bar v)\ge2$
-(Lemma~\ref{ch15:lem:branch}).
+survives unitig contraction if and only if $\mult_S(v)+\mult_S(\bar v)\ge2$, because its in-
+and out-degree are $\mult_D(v)$ by Lemma~\ref{ch05:lem:balance}.
 \end{corollary}
 
 That last clause is the practical point: the branch vertices of $D_k$ are the $k$-mers
@@ -93,7 +96,7 @@ $\bar w$ both occur in $S$.
 \end{proof}
 
 So the double cover is interesting precisely to the extent that the genome has inverted
-repeats of length at least $k$. Both of our genomes qualify: $\varphi$X174 at $k=12$
+repeats of length at least $k$. Both of our genomes qualify: $\phi$X174 at $k=12$
 through \texttt{ATTAAGCTCATT} at position $441$, whose reverse complement sits at $1448$;
 \emph{E.\ coli} at $k=150$ through a $150$-mer at $19\,796$ whose reverse complement is at
 $3\,584\,046$ (check~(C)).
@@ -101,24 +104,34 @@ $3\,584\,046$ (check~(C)).
 \section{Multiplicities add across strands}\label{ch05:sec:merge}
 
 \begin{theorem}[Strand merging]\label{ch05:thm:merge}
-Let $W$ be a sequence occurring $a$ times on the forward strand of $S$ and $b$ times on the
-reverse, with $a+b\ge1$ and $W$ not equal to $\bar W$. In $G_k(S)$ the $k$-mers of $W$
-have multiplicity $a$ and those of $\bar W$ multiplicity $b$. In $D_k$ both have
-multiplicity $a+b$, and the two families are exchanged by $\rho$. If, moreover, the $a+b$
-copies agree over a window of $s+k-1$ letters, that window contributes a bundle chain of
-multiplicity $a+b$ and length $s$ to $D_k$, hence a summand $(\Z/(a+b))^{\,s-1}$ to
-$\K(D_k)$, and another from its $\rho$-image.
+Let $W$ be a word of length $s+k-1$, with $s\ge1$, that occurs $a$ times in $S$ and whose
+reverse complement $\bar W$ occurs $b$ times in $S$, with $a+b\ge2$. Suppose that the $2s$
+$k$-mers of $W$ and of $\bar W$ are pairwise distinct and occur in $S$ only inside these
+$a+b$ copies. Then in $G_k(S)$ the $k$-mers of $W$ have multiplicity $a$ and those of
+$\bar W$ multiplicity $b$. In $D_k$ both have multiplicity $a+b$, and the two families are
+exchanged by $\rho$. The $k$-mers of $W$, in order, form a bundle chain of multiplicity
+$a+b$ and length $s$ in $D_k$, and so do those of $\bar W$; each contributes a summand
+$(\Z/(a+b))^{\,s-1}$ to $\K(D_k)$.
 \end{theorem}
 
 \begin{proof}
-A reverse-strand copy of $W$ is a forward occurrence of $\bar W$, so
-$\mult_S(w)=a$ and $\mult_S(\bar w)=b$ for a $k$-mer $w$ of $W$ in general position; by
-Lemma~\ref{ch05:lem:balance}, $\mult_D(w)=a+b$, and symmetrically for $\bar w$. The last
-sentence is Lemma~\ref{ch05:lem:balance} followed by Lemma~\ref{ch03:lem:bundle} applied to the
-balanced digraph $D_k$.
+By hypothesis a $k$-mer $w$ of $W$ occurs in $S$ once in each copy of $W$ and nowhere else,
+so $\mult_S(w)=a$; likewise $\mult_S(\bar w)=b$, and Lemma~\ref{ch05:lem:balance} gives
+$\mult_D(w)=\mult_D(\bar w)=a+b$. Let $v_1,\dots,v_s$ be the $k$-mers of $W$ in order. An
+occurrence of $v_t$ in $S$ lies in a copy of $W$, and an occurrence in $\bar S$ is an
+occurrence of $\bar v_t$ in $S$, which lies in a copy of $\bar W$; in $\bar S$ that is a copy
+of $W$. So for $t<s$ every one of the $a+b$ occurrences of $v_t$ is followed by $v_{t+1}$:
+all out-arcs of $v_t$ go to $v_{t+1}$, which has the same degree. This is a bundle chain
+(Definition~\ref{ch03:def:chain}), and its image under $\rho$ is the chain of $\bar W$, read
+backwards. The two chains are disjoint, and Lemma~\ref{ch03:lem:bundle}, applied to one and
+then to the other, gives the two summands.
 \end{proof}
 
-\begin{corollary}[The seven operons]\label{ch05:cor:rrna}
+The hypothesis is that of Corollary~\ref{ch03:cor:clean}, read on both strands. It excludes an
+inverted repeat of length $k$ inside $W$, for which $W\ne\bar W$ alone would not be enough.
+On a real genome it is verified by computation, window by window.
+
+\begin{corollary}[The seven operons; a computation]\label{ch05:cor:rrna}
 For \emph{E.\ coli} K-12 the seven \emph{rrn} operons carry, in $D_k$, bundle chains of
 multiplicity seven. At $k=150,100,51$ the longest such chain has span $728$\,bp and its
 seven occurrences are the seven operons, one each:
@@ -170,6 +183,14 @@ $\coker M^{\mathsf T}\times\coker M\to\mathbb Q/\Z$, and it is perfect because i
 Smith coordinates of $M$, with the invariant factors on the diagonal. For singular $M$ the same holds
 for the torsion parts, applied to the nonsingular block of a Smith decomposition. Composing gives the
 stated isomorphism.
+
+The pairing does not depend on the sink. For a balanced connected digraph, dropping the
+coordinate of $s$ identifies $\K(D_k)$ with $\Z^V_0/\Delta^{\mathsf T}\Z^V$ and $\K(D_k^{\mathrm{op}})$
+with $\Z^V_0/\Delta\,\Z^V$, where $\Z^V_0$ is the lattice of vectors of sum zero. For
+$u,y\in\Z^V_0$ choose $z\in\Q^V$ with $\Delta^{\mathsf T}z=y$; it is unique up to a constant, and
+$u^{\mathsf T}z \bmod\Z$ does not depend on the choice because $u$ has sum zero. Normalising
+$z_s=0$ gives $u^{\mathsf T}z=u_{\hat s}^{\mathsf T}(\Delta_{\hat s}^{\mathsf T})^{-1}y_{\hat s}$,
+the pairing above for the sink $s$. So every sink gives the same pairing.
 \end{proof}
 
 \begin{remark}[Against the eigenspace decomposition]\label{ch05:rem:nosplit}
@@ -177,9 +198,9 @@ Section~\ref{ch01:sec:open}, item~(c), warned that $\K$ should not be split into
 $\rho$, because that discards the $2$-torsion. Proposition~\ref{ch05:prop:rho} is what happens
 instead: an involution that reverses arcs cannot act on $\K(D_k)$ at all --- it does not
 preserve the presentation --- but it identifies $\K(D_k)$ with its dual. No inversion of
-$2$ occurs anywhere, and the $2$-torsion is untouched. Remark~\ref{ch06:rem:pairing} shows that
-the resulting pairing is symmetric; whether it is independent of the choice of sink is left
-open.
+$2$ occurs anywhere, and the $2$-torsion is untouched. The pairing is independent of the
+sink, by the last paragraph of the proof, and Remark~\ref{ch06:rem:pairing} shows that it is
+symmetric.
 \end{remark}
 
 \section{Computations}\label{ch05:sec:comp}
@@ -188,7 +209,7 @@ open.
 \centering\footnotesize
 \begin{tabular}{rlrrrll}
 \toprule
-$k$ & graph & branch & chains & skeleton & $\K(\Sk)$ & length-driven\\
+$k$ & graph & branch & chains & skeleton & $\K(\Sk)$ & chain part\\
 \midrule
 12 & $G_k$ &   2 &  1 &  1 & $0$ & $\Z/2$\\
    & $D_k$ &   7 &  0 &  7 & $\Z/3\oplus\Z/11$ & $0$\\[2pt]
@@ -198,17 +219,18 @@ $k$ & graph & branch & chains & skeleton & $\K(\Sk)$ & length-driven\\
    & $D_k$ & 125 & 23 & 97 & $(\Z/4)^{2}\oplus\Z/79624452132275189516228869$ & $(\Z/2)^{28}$\\
 \bottomrule
 \end{tabular}
-\caption{$\varphi$X174: the single-strand graph and its double cover. All entries exact
+\caption{$\phi$X174: the single-strand graph and its double cover. The last column is the
+chain part of Theorem~\ref{ch03:thm:split}. All entries exact
 (check~(K)); the single-strand rows reproduce Table~\ref{ch03:tab:phix}.}
 \label{ch05:tab:phix}
 \end{table}
 
 \begin{remark}[The phage's single bit is single-strand]\label{ch05:rem:bit}
-$\K(G_{12})=\Z/2$: the $12$-mer spectrum of $\varphi$X174 leaves exactly two global
+$\K(G_{12})=\Z/2$: the spectrum of $\phi$X174 at $k=12$ leaves exactly two
 reconstructions, and Proposition~\ref{ch02:prop:phix} located the bit as a pair of interleaved $12$-mers. On
-the double-stranded spectrum the answer is different: $\K(D_{12})=\Z/3\oplus\Z/11=\Z/33$,
-and it is entirely arrangement --- $D_{12}$ has no bundle chain at all, so the
-length-driven summand is trivial. The two statements do not conflict; they answer
+the double cover the group is different: $\K(D_{12})=\Z/3\oplus\Z/11=\Z/33$,
+and it is entirely the group of the skeleton --- $D_{12}$ has no bundle chain at all, so the
+chain part is trivial. The two statements do not conflict; they answer
 different questions, and the contrast is a fair measure of how much of the single-strand
 picture is an artefact of ignoring one strand.
 \end{remark}
@@ -217,7 +239,7 @@ picture is an artefact of ignoring one strand.
 \centering\small
 \begin{tabular}{rrrrrrr}
 \toprule
-$k$ & branch & chains & skeleton & $\log_{10}$ length-driven & $\log_{10}|\K(\Sk)|$
+$k$ & branch & chains & skeleton & $\log_{10}$ chain part & $\log_{10}|\K(\Sk)|$
 & $\log_{10}|\K(D_k)|$\\
 \midrule
 150 & 39\,768 & 278 & 312 & 20\,987.91 & 156.51 & 21\,144.42\\
@@ -263,9 +285,13 @@ seconds.}
 \section{Scope}\label{ch05:sec:scope}
 
 \emph{Proved.} Lemma~\ref{ch05:lem:balance}, Corollary~\ref{ch05:cor:applies},
-Proposition~\ref{ch05:prop:conn}, Theorem~\ref{ch05:thm:merge}, Corollary~\ref{ch05:cor:rrna} and
+Proposition~\ref{ch05:prop:conn}, Theorem~\ref{ch05:thm:merge} and
 Proposition~\ref{ch05:prop:rho}. All are short; the work is in noticing that the double cover
 is balanced and that this is enough.
+
+\emph{Computed.} Corollary~\ref{ch05:cor:rrna} is a statement about one genome, read off the
+output of check~(M); Theorem~\ref{ch05:thm:merge} explains it but its hypothesis is not
+verified for the operons independently of that computation.
 
 \emph{What this is not.} $D_k$ is the \emph{double cover}, not the bidirected quotient.
 The two are different objects and only the first is a digraph. In particular:
@@ -280,13 +306,13 @@ up. The tools \cite{Zas82} named in Chapters~\ref{chap:ch01} and~\ref{chap:ch02}
 noted there --- that reverse complementation reverses arc direction, so the quotient map
 is not a covering of digraphs and \cite{RT14} does not apply --- is untouched.
 \item The pairing of Proposition~\ref{ch05:prop:rho} is identified as symmetric only in
-Chapter~\ref{chap:ch06}, and we have not checked that it is independent of the sink.
+Chapter~\ref{chap:ch06} (Remark~\ref{ch06:rem:pairing}).
 \end{itemize}
 
 \emph{Numeric.} $\log_{10}|\K(\Sk)|$ in Table~\ref{ch05:tab:ecoli} is a float LU determinant of
 a $311$- to $885$-dimensional matrix; everything else is exact integer work.
 
-\emph{Open.} (a) The two questions just listed. (b) Whether
+\emph{Open.} (a) The first two questions just listed, which Chapters~\ref{chap:ch07} and~\ref{chap:ch06} take up. (b) Whether
 Theorem~\ref{ch05:thm:merge} has a converse: is every multiplicity-$r$ family of $D_k$ a
 strand-split family of $S$, and can $a$ and $b$ be recovered from $D_k$ alone?
 (c) The $26$-digit prime in Table~\ref{ch05:tab:phix} we do not interpret, as in
@@ -294,12 +320,12 @@ Section~\ref{ch03:sec:scope}.
 
 \section*{Provenance}
 
-Every statement above is proved in full and every number is produced
-by \texttt{rc\_double\_cover.py} from the two public genomes. The specification that prompted this
-chapter asked for a bidirected bundle-chain lemma yielding summands
-$(\Z/2r)^{s-1}$; no such lemma is needed for the double cover, and
-Theorem~\ref{ch05:thm:merge} shows the correct multiplicity is $a+b$, the number of copies on
-both strands together, not $2r$. The same task asked for ``the algebraic proof that the
-seven operons participate in the skeleton as a single seven-copy family''; that is
-Corollary~\ref{ch05:cor:rrna}, with the caveat of Remark~\ref{ch05:rem:52} --- they do so in the
-double cover, and there are two such families exchanged by $\rho$, not one.
+Every number is produced by \texttt{rc\_double\_cover.py} from the two public genomes. Two
+expectations that one might bring to this chapter are corrected by it. One might expect a
+repeat with $r$ copies on each strand to give summands $(\Z/2r)^{s-1}$ through a bundle-chain
+lemma for bidirected graphs; no such lemma is needed for the double cover, and
+Theorem~\ref{ch05:thm:merge} shows that the multiplicity is $a+b$, the number of copies on
+both strands together, whatever $a$ and $b$ are. And one might expect the seven operons to
+form a single seven-copy family; by Corollary~\ref{ch05:cor:rrna} and
+Remark~\ref{ch05:rem:52} they do so in the double cover, where there are two such families
+exchanged by $\rho$, not one.

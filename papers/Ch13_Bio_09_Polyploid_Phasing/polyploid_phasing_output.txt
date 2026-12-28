@@ -64,7 +64,7 @@
     branch vertices 8, contents 14, sum m = 30, rank Z_1 = 7, balanced True
     box points 248, with connected support 247
     equal-length ordered decompositions 54 (54 with pairwise distinct parts); labelled phasings 432; unordered decompositions 9; unlabelled phasings 72
-    prediction binom(3,1)*binom(3,2)*3! = 54 ordered decompositions, labelled 54*2^3 = 432: ok;  |Hom(pi_1, S_3)| would be 6^3 = 216
+    prediction binom(3,1)*binom(3,2)*3! = 54 ordered decompositions, labelled 54*2^3 = 432: ok;  |Hom(pi_1, S_3)| would be 6^(rank pi_1) = 6^7 = 279936
     unlabelled 72 vs labelled/3! = 72.00: equal
 
 === triploid: one site, haplotypes S, S', S (two identical): p = 3, k = 12 ===

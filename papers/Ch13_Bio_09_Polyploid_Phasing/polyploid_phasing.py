@@ -530,8 +530,11 @@ def main():
     pred = 3 * 3 * 6
     good = (len(r["decs"]) == pred and r["labelled"] == pred * nS ** 3)
     okT &= good
+    rk = r["G"].rank_Z1()                       # the cycle rank of the pooled graph = rank pi_1
     print(f"    prediction binom(3,1)*binom(3,2)*3! = {pred} ordered decompositions, labelled {pred}*{nS}^3 = "
-          f"{pred*nS**3}: {'ok' if good else 'MISMATCH'};  |Hom(pi_1, S_3)| would be 6^3 = 216")
+          f"{pred*nS**3}: {'ok' if good else 'MISMATCH'};  |Hom(pi_1, S_3)| would be 6^(rank pi_1) = "
+          f"6^{rk} = {6**rk}")
+    okT &= (6 ** rk != pred * nS ** 3)
     print(f"    unlabelled {r['unlabelled']} vs labelled/3! = {r['labelled']/6:.2f}: "
           f"{'equal' if r['unlabelled']*6 == r['labelled'] else 'NOT equal (homozygous-type multisets)'}")
     H2 = mutate(S, {600: 1})

@@ -14,10 +14,12 @@ made integral by trading $\prod_a c(a)!^{-1}$ for binomials and one constant. Ev
 checked exactly against Chapter~\ref{chap:ch07} at $k=11,12$ and on random covers. Frontier elimination of the
 fermionic weight is exact but does not reach $k=10$, because its state is linear and a single
 history already fills up to $3^{w}$ of its coordinates. Nor does the positive (arborescence)
-form of the same weight: it has one state per history, but merges too few of them. The number
+form of the same weight: it has one state per history, but on this genome it merges too few of
+them. The number
 is obtained instead by visiting all $1\,240\,843\,950$ points of the half-box in compiled
 code, contracting forced arcs so that only a small determinant is left at each point, and
-working modulo five primes. The run reproduces both of Chapter~\ref{chap:ch08}'s counts, halved, and agrees with
+working modulo five primes, whose product exceeds an a-priori bound on the sum that is proved
+here. The run reproduces both of Chapter~\ref{chap:ch08}'s counts, halved, and agrees with
 the exact arborescence elimination on $k=10$ sub-boxes. The result is
 \[
 \#\DS(\phi\mathrm{X}174,10)=31\,925\,753\,246\,212 ,
@@ -37,7 +39,13 @@ $(-1)$-eigenlattice on the circulations. By Theorem~\ref{ch07:thm:lattice}
 \Nseq(c)=\frac{t(G_c)\,\Loc(G_c)}{\prod_a c(a)!},
 \end{equation}
 the sum over $f\in\Lm$ in the box $|f|\le m$, $f\equiv m\ (2)$, with $G_c$, $t(G_c)$ and
-$\Loc(G_c)$ as there.
+$\Loc(G_c)$ as there. The theorem gives $\sum_T1/d(T)$, where $d(T)$ is the number of rotations
+that fix the reconstruction $T$, and this is $\#\DS$ when no reconstruction is periodic. That is
+the case whenever some orbit has multiplicity $1$: a rotation of $T$ onto itself by $N/d$
+positions permutes the occurrences of each content in cycles of length $d$, so $d$ divides
+$c(a)$ and $c(\rho a)$ for every content $a$, hence every $m_j$. For $\phi$X174 the smallest
+multiplicity is $1$ at $k=10$, $11$ and $12$ (checks~(R) and~(B)). So \eqref{ch09:eq:sum} holds as written, and
+every $\Nseq(c)$ in it is an integer.
 
 Chapter~\ref{chap:ch08} observed that the constraint defining the sum is one linear equation per vertex, each
 involving only the four endpoints of one $\rho$-orbit, and replaced Chapter~\ref{chap:ch07}'s backtracking by a
@@ -69,15 +77,21 @@ so that $A_c$ agrees with $L_c$ on $\supp c$ and is the identity off it. Write
 $\widetilde A_c^{\,r}$ for $A_c$ with the row and the column of $r$ deleted.
 
 \begin{proposition}[arc factorisation]\label{ch09:prop:arc}
-In $\Lambda$,
+In $\Lambda$ put
 \begin{equation}\label{ch09:eq:prod}
 P_c \;=\;
 \prod_{a\in A}\Big(1-c(a)\,\bpsi_{t(a)}\big(\psi_{t(a)}-\psi_{h(a)}\big)\Big)
-\cdot\!\!\prod_{v\notin\supp c}\!\!\big(1-\bpsi_v\psi_v\big)
-\;=\;(-1)^{|V|-1}\,\det \widetilde A_c^{\,r}\cdot\Psi ,
+\cdot\!\!\prod_{v\notin\supp c}\!\!\big(1-\bpsi_v\psi_v\big) .
+\end{equation}
+Then the component of $P_c$ of top degree is
+\begin{equation}\label{ch09:eq:top}
+\big[P_c\big]_{\mathrm{top}}\;=\;(-1)^{|V|-1}\,\det \widetilde A_c^{\,r}\cdot\Psi ,
 \end{equation}
 where $\Psi=\bpsi_{v_1}\psi_{v_1}\bpsi_{v_2}\psi_{v_2}\cdots$ runs over
-$V\smallsetminus\{r\}$ in any order. Every factor in \eqref{ch09:eq:prod} has even degree, so the
+$V\smallsetminus\{r\}$ in any order. In other words, $(-1)^{|V|-1}\det\widetilde A_c^{\,r}$ is the
+Berezin integral of $P_c$, the coefficient of $\Psi$. The components of lower degree do not vanish:
+for a single non-root vertex with one arc to the root, $P_c=1-c\,\bpsi\psi$. Every factor in
+\eqref{ch09:eq:prod} has even degree, so the
 product may be formed in any order whatsoever, one arc at a time.
 \end{proposition}
 
@@ -87,8 +101,10 @@ $1+x=e^{x}$; and $\bpsi_v^2=0$ makes the product of the factors belonging to one
 to $1-\bpsi_v\sum_u A_c(v,u)\psi_u$, the loops cancelling between the two terms of
 $\psi_{t(a)}-\psi_{h(a)}$. Hence
 $P_c=\prod_{v\ne r}\big(1-\bpsi_v(A_c\psi)_v\big)=\exp\big(-\sum_{v,u}\bpsi_vA_c(v,u)\psi_u\big)$,
-the Berezin integrand of $\det\widetilde A^{\,r}_c$. Expanding,
-$P_c=\sum_\sigma\prod_{v}\big(-A_c(v,\sigma v)\big)\,
+the Berezin integrand of $\det\widetilde A^{\,r}_c$. A monomial of top degree contains every
+$\bpsi_v$, so it takes the second term of each of the $|V|-1$ factors, and it is non-zero only if
+the $\psi$'s chosen are all different. So
+$[P_c]_{\mathrm{top}}=\sum_\sigma\prod_{v}\big(-A_c(v,\sigma v)\big)\,
 \bpsi_{v_1}\psi_{\sigma v_1}\bpsi_{v_2}\psi_{\sigma v_2}\cdots$,
 the sum over the bijections $\sigma$ of $V\smallsetminus\{r\}$. Each block $\bpsi_v\psi_{\sigma v}$
 is even, so the blocks commute and the vertex order chosen for $\Psi$ is immaterial; and
@@ -97,8 +113,14 @@ costs $-1$, so the monomial equals $\operatorname{sgn}(\sigma)\Psi$. The $(-1)^{
 one minus sign per row.
 \end{proof}
 
+The Grassmann integral is Berezin's \cite{Berezin66}. That a determinant, and with it the number of spanning
+trees or arborescences, is such an integral of an exponential of a quadratic form is the
+fermionic form of the matrix-tree theorem, in the work of Caracciolo, Jacobsen, Saleur, Sokal and
+Sportiello \cite{CJSSS04} and of Abdesselam \cite{Abdesselam04}; the matrix-tree theorem for digraphs in the form used
+here is in \cite{Cha82}. What this chapter uses is only the factorisation over arcs.
+
 \begin{remark}\label{ch09:rem:interleave}
-The constant $(-1)^{|V|-1}$ in \eqref{ch09:eq:prod} is attached to the \emph{interleaved} order
+The constant $(-1)^{|V|-1}$ in \eqref{ch09:eq:top} is attached to the \emph{interleaved} order
 $\bpsi_{v_1}\psi_{v_1}\bpsi_{v_2}\psi_{v_2}\cdots$. Two interleaved orders differ by a
 permutation of the even blocks $\bpsi_v\psi_v$ and so give the same constant, but listing all
 the $\bpsi$ first and all the $\psi$ afterwards does not: that costs a shuffle sign which, when
@@ -266,18 +288,20 @@ vertex whose candidates all lie in its own class, and so it contributes nothing.
 
 It is exact. It reproduces $10$ and $864$, the random covers, and itself as a sum over
 sub-boxes. At $k=10$ it agrees with the point-by-point sum of $\Nseq$ on five random sub-boxes of
-the half-box. But it merges too few histories. Those five sub-boxes hold between $12$ and $166$
+the half-box. But on this genome it merges too few histories; this is an observation about the
+runs, not a theorem. Those five sub-boxes hold between $12$ and $166$
 points, with $30$ to $36$ of the $111$ orbits pinned, and they already peak at between $55\,890$
 and $623\,000$ states. The candidate multisets and class pointers are strictly finer than the
 connectivity partition with which Chapter~\ref{chap:ch08} counted the connected points, and that elimination
-already needed $9.7$ million states. Neither frontier reaches the whole half-box on a
+already needed $9.7$ million states. Neither frontier reached the whole half-box on a
 $16$~GB machine.
 
 \section{Point by point}\label{ch09:sec:points}
 
 What does reach it is the least clever method, made cheap at each point. The half-box has
-$1\,240\,843\,950$ points: half of Chapter~\ref{chap:ch08}'s count, by Corollary~\ref{ch09:cor:half}. The support of a
-point has about $126$ arcs on about $110$ vertices, so most vertices have out-degree $1$, and
+$1\,240\,843\,950$ points: half of Chapter~\ref{chap:ch08}'s count, by Corollary~\ref{ch09:cor:half}. At every
+point the graph $G_c$ has exactly $\sum_jm_j=126$ arcs, counted with multiplicity, on at most
+$125$ vertices (check~(D)), so most vertices have out-degree $1$, and
 the determinant is almost entirely forced.
 
 \begin{lemma}[forced arcs]\label{ch09:lem:forced}
@@ -305,8 +329,35 @@ All of this is done modulo the five largest primes below $2^{31}$, so every prod
 machine word. The points are visited by Chapter~\ref{chap:ch07}'s imbalance-bounded backtracking in Chapter~\ref{chap:ch08}'s
 greedy order, compiled with \texttt{numba}. The first $35$ levels are expanded into $28\,512$
 prefixes, which are shuffled and processed in parallel. The half-sum is recovered by the
-Chinese remainder theorem. This is exact: the half-sum is at most half of the upper bound
-$1.368\cdot10^{36}$ of Remark~\ref{ch08:rem:wall}, far below the product of the five primes (about $2^{155}$).
+Chinese remainder theorem. Two things make this exact. Every $\Nseq(c)$ is an integer
+(Section~\ref{ch09:sec:left}), so dividing by $\prod_ac(a)!$ modulo a prime larger than every $c(a)$
+gives its residue. And the half-sum is smaller than the product of the primes, by the following
+bound.
+
+\begin{lemma}[an a-priori bound]\label{ch09:lem:bound}
+Let $d_D(v)$ be the out-degree of $v$ in $D_k$. For every point $c$ of the box,
+\[
+\Nseq(c)\;\le\;U:=\prod_{\{v,\bar v\},\ v\ne\bar v}d_D(v)!\ \cdot\prod_{v=\bar v}\big(d_D(v)/2\big)!\,,
+\]
+the first product over the $\rho$-orbits of vertices that are not fixed.
+\end{lemma}
+
+\begin{proof}
+An in-arborescence chooses one out-arc at every vertex of $\supp c$ other than the root, so
+$t(G_c)\le\prod_{v\ne r}d^+_c(v)$, and $\Nseq(c)\le t(G_c)\Loc(G_c)\le\prod_{v\in\supp c}d^+_c(v)!$.
+Next, $d^+_c(v)+d^+_c(\bar v)=d_D(v)$. Indeed the arcs with tail $\bar v$ are the $\rho a$ with
+$h(a)=v$, and $c(\rho a)=m(a)-c(a)$, so $d^+_c(\bar v)=d^-_D(v)-d^-_c(v)$, and both $D_k$ and $G_c$
+are balanced. For $v\ne\bar v$ this gives $d^+_c(v)!\,d^+_c(\bar v)!\le d_D(v)!$, because
+$a!\,b!\le(a+b)!$, and for $v=\bar v$ it gives $d^+_c(v)=d_D(v)/2$.
+\end{proof}
+
+For $\phi$X174 at $k=10$ the double cover has $61$ orbits of vertices and $3$ fixed vertices;
+$123$ vertices have $d_D=2$ and two have $d_D=3$. So
+$U=6\,917\,529\,027\,641\,081\,856\approx2^{62.6}$, and the half-sum is at most
+$1\,240\,843\,950\cdot U\approx8.6\cdot10^{27}\approx2^{92.8}$. The number of points is counted by
+the run itself in ordinary integers. The product of the five primes is about $2^{155}$
+(check~(B)). The identity $d^+_c(v)+d^+_c(\bar v)=d_D(v)$, the bound and the integrality of
+$\Nseq$ are also verified at every point of the boxes at $k=11$ and $k=12$.
 
 The run is checked in three ways, all exactly:
 \begin{enumerate}
@@ -333,9 +384,10 @@ The sum of $\Nseq$ over the half-box, doubled, is
 \[
 \boxed{\;\#\DS(\phi\mathrm{X}174,10)=31\,925\,753\,246\,212\approx3.19\cdot10^{13}.\;}
 \]
-This lies inside the bounds $8\,610\,708\,632\le\#\DS\le1.368\cdot10^{36}$ of
-Remark~\ref{ch08:rem:wall}: about $3\,700$
-times the lower bound and twenty-three orders of magnitude below the upper one. Averaged over
+This lies between the lower bound $8\,610\,708\,632$ of Remark~\ref{ch08:rem:wall}, the two
+single-strand points, and the upper bound $2\cdot1\,240\,843\,950\cdot U\approx1.7\cdot10^{28}$ of
+Lemma~\ref{ch09:lem:bound}: about $3\,700$
+times the lower bound and almost fifteen orders of magnitude below the upper one. Averaged over
 the $909\,103\,210$ points with connected support, a point carries about $35\,118$ circular
 sequences. At $k=11$ the average is $864/218\approx4$.
 
@@ -359,16 +411,41 @@ $k$ & $\rank\Lm$ & box points & connected & $\#\DS$ \\
 $k=10$ are Chapter~\ref{chap:ch08}'s; the last is this chapter's.}\label{ch09:tab:done}
 \end{table}
 
-\section*{Ancillary files}
+\section{Scope and provenance}\label{ch09:sec:scope}
+
+\emph{Proved.} Proposition~\ref{ch09:prop:arc}, Lemmas~\ref{ch09:lem:root}, \ref{ch09:lem:sym},
+\ref{ch09:lem:forced} and~\ref{ch09:lem:bound}, Corollary~\ref{ch09:cor:half} and
+Proposition~\ref{ch09:prop:arbor}.
+
+\emph{Computed.} $\#\DS(\phi\mathrm X174,10)$. It is the result of one enumeration, in modular
+arithmetic whose exactness is Lemma~\ref{ch09:lem:bound}. It is cross-checked in the three ways of
+Section~\ref{ch09:sec:points}, but no second method has computed the whole number.
+
+\emph{Observed, not proved.} That neither frontier reaches $k=10$. The state of
+Proposition~\ref{ch09:prop:arbor} is determined by the open vertices, so its size is bounded in
+terms of the frontier width and the largest multiplicity, and $\#\DS$ is computable in a time
+that is exponential in those two parameters only. For $\phi$X174 at $k=10$ that bound is useless,
+and how many states a run actually needs was found by running it.
+
+\emph{Quoted.} The lattice sum and the double cover (Chapter~\ref{chap:ch07}); the frontier, its
+orders and the two counts that the enumeration reproduces (Chapter~\ref{chap:ch08}); the BEST and
+matrix-tree theorems \cite{BEST,Cha82}; the Grassmann calculus, as cited after
+Proposition~\ref{ch09:prop:arc}. Contracting a forced arc (Lemma~\ref{ch09:lem:forced}) is an
+instance of deletion and contraction for arborescences.
+
+\section*{Verification}
 \texttt{ds\_fermion.py} is standalone: Python 3.10+ and the standard library. It rebuilds the
-double cover from its definition. It checks Proposition~\ref{ch09:prop:arc} against the reduced
+double cover from its definition. It computes the bound of Lemma~\ref{ch09:lem:bound} and the
+product of the primes. It checks Proposition~\ref{ch09:prop:arc} against the reduced
 determinant point by point on $\phi$X174 at $k=12$ and on twelve small random covers, and it
 checks Lemma~\ref{ch09:lem:root}, Lemma~\ref{ch09:lem:sym} and Corollary~\ref{ch09:cor:half} on the enumerable
 boxes. It reproduces $\#\DS=10$ and $864$ with the fermionic sweep and with the arborescence
-elimination, and it checks the latter, and Lemma~\ref{ch09:lem:forced}, on $k=10$ sub-boxes: seven
+elimination, and it checks the latter, and Lemma~\ref{ch09:lem:forced}, on $k=10$ sub-boxes: eight
 checks in about ten minutes.
 
 \texttt{ds\_count.py} needs \texttt{numpy} and \texttt{numba}, and imports
 \texttt{ds\_fermion.py}. It is the enumeration of Section~\ref{ch09:sec:points} with its three
 checks, and it computes $\#\DS(\phi\mathrm{X}174,10)$. The run takes about thirty-five minutes on
-sixteen threads and resumes from a checkpoint.
+sixteen threads and resumes from a checkpoint. Its reference transcript,
+\texttt{ds\_count\_output.txt}, was saved from an invocation that re-read the hundred finished
+batches from the checkpoint of an earlier one, and says so in its header.

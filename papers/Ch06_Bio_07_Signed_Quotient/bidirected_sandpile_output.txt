@@ -123,15 +123,20 @@
         theta with two attachments           p= 3: gain  5, interior vertices  5   ok
   [ok]   (Q) modulo every prime p | r the chain's rows and columns of the signed Laplacian vanish, so rank_p is unchanged by deleting any p-divisible subgraph; hence the p-rank gain is EXACTLY the number of interior vertices of that subgraph, s for a chain -- which proves the equality left open by Theorem 7   [6 + 29 + 3 instances] [exact]
 
+=== (S) the sparse F_p-nullity routine against dense elimination ===
+      4 vertices, bundles 01, 02, 03 single and 12, 13 triple, p = 7: sparse 1, dense 1
+      1800 comparisons on 600 random signed multigraphs with 3 to 25 vertices, p = 2, 3, 7: 0 disagreements
+  [ok]   (S) the sparse elimination that computes the F_7-nullity of E. coli agrees with dense Gaussian elimination   [1 + 1800 comparisons] [exact]
+
 === (E) E. coli K-12 NC_000913.3: the seven rRNA operons in Sigma_k ===
       genome 4641652 bp; 7 rRNA operons
-      k    |V(D_k)|  |V(Sigma_k)|  rho-fixed  7-bundles  longest 7-chain  its span (bp)  F_7-nullity  F_7 single strand
-       31     60548        30274          0       4919              698            728         7441               3496   [513s]
-       51     53380        26690          0       4352              678            728         6581               3201   [671s]
-       75     48498        24249          0       3814              654            728         5864               2996   [582s]
+      k    |V(D_k)|  |V(Sigma_k)|  rho-fixed  7-bundles  longest 7-chain  its span (bp)  interior to 7 | mult   F_7-nullity   single strand: interior, F_7-nullity
+       31     60548        30274          0       4919              698            728                 4877          4921                         84, 92   [9s]
+       51     53380        26690          0       4352              678            728                 4326          4351                        118, 126   [9s]
+       75     48498        24249          0       3814              654            728                 3792          3815                        168, 170   [9s]
       the longest 7-chain spans [728] bp -- the SAME block at every k, and the 728 bp seven-copy block that Bio 6 matched one-to-one onto the seven rRNA operons
   [ok]   (E) the seven rRNA operons of E. coli K-12 survive the quotient as genuine 7-bundles of Sigma_k, and their chain shows up in the F_7-nullity of the signed Laplacian -- the only trace of them that the quotient retains   [3 values of k] [exact]
 
 === battery summary ===
-  TOTAL 9/9 passed
-  elapsed 1888s
+  TOTAL 10/10 passed
+  elapsed 154s

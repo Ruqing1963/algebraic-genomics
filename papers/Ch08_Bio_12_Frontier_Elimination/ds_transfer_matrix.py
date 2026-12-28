@@ -22,7 +22,7 @@ transfer operators.  Its cost is governed by the width of the frontier, not by t
 Standalone: Python 3.8+ and the standard library.  No numpy, no sympy, no other file of the
 series; the phiX174 sequence is read from phix174_NC_001422.1.txt beside this script.
 """
-import os, sys, time, math, collections
+import os, sys, time, math, random, collections
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -334,6 +334,42 @@ def count_connected(cov, cap=5_000_000, verbose=False, tlimit=None):
             for j in range(len(reps))]
     dom = [set(var[j]) | set(ends[j]) for j in range(len(reps))]
     order = greedy_order(var, extra=ends)
+    # Self-reverse-complementary contents.  There f(a) = 0, so c(a) = m(a)/2 >= 1 at EVERY box
+    # point: the arc belongs to every support and must enter the partition.  (Release 2.0.0
+    # left these arcs out; that is harmless when there is none, as at k = 10 and k = 12, and
+    # happened to be harmless for phiX174 at k = 11, but it is wrong in general.)  Group the
+    # fixed arcs into their own connected pieces; attach each piece to the first orbit of the
+    # order that touches one of its vertices and bring all its vertices onto the frontier
+    # there.  A piece that no orbit touches is a finished component from the start.
+    fixed = [a for a in range(cov.nA) if crho[a] == a]
+    fpar = {}
+
+    def ffind(x):
+        fpar.setdefault(x, x)
+        while fpar[x] != x:
+            fpar[x] = fpar[fpar[x]]
+            x = fpar[x]
+        return x
+    for a in fixed:
+        x, y = ffind(tail[a]), ffind(head[a])
+        if x != y:
+            fpar[x] = y
+    pieces = collections.defaultdict(list)
+    for a in fixed:
+        pieces[ffind(tail[a])].append(a)
+    rank_in_order = {j: i for i, j in enumerate(order)}
+    attach, fin0 = collections.defaultdict(list), 0
+    for arcs_ in pieces.values():
+        verts = {tail[a] for a in arcs_} | {head[a] for a in arcs_}
+        js = [j for j in range(len(reps)) if dom[j] & verts]
+        if not js:
+            fin0 += 1
+            continue
+        j0 = min(js, key=lambda j: rank_in_order[j])
+        dom[j0] |= verts
+        attach[j0] += arcs_
+    if fin0 > 1 or (fin0 == 1 and not reps):
+        return (1 if (fin0 == 1 and not reps) else 0), 1
     touch, rem = _schedule(var, m, order, dom)
     # the state is packed into one bytes object -- fin, then the balances (offset by 128), the
     # class labels and the support flags, each as long as the frontier.  At the sizes reached
@@ -346,7 +382,7 @@ def count_connected(cov, cap=5_000_000, verbose=False, tlimit=None):
         return ([x - 128 for x in key[1:1 + n]], key[1 + n:1 + 2 * n],
                 key[1 + 2 * n:], key[0])
 
-    states = {pack((), (), (), 0): 1}
+    states = {pack((), (), (), fin0): 1}
     frontier, peak, done, t0 = [], 0, set(), time.time()
     for i, j in enumerate(order):
         done.add(j)
@@ -359,6 +395,7 @@ def count_connected(cov, cap=5_000_000, verbose=False, tlimit=None):
         kidx, cidx = [vidx[v] for v in keep], [vidx[v] for v in closing]
         delta = [(vidx[v], c) for v, c in var[j].items()]
         lim = [rem[i + 1][v] for v in keep]
+        fixed_here = [(vidx[tail[fa]], vidx[head[fa]]) for fa in attach[j]]
         nf, last = len(frontier), (i == len(order) - 1)
         new = collections.defaultdict(int)
         for key, n in states.items():
@@ -401,6 +438,11 @@ def count_connected(cov, cap=5_000_000, verbose=False, tlimit=None):
                     if x != y:
                         par[x] = y
                     hasarc[vidx[tail[b]]] = hasarc[vidx[head[b]]] = True
+                for (qx, qy) in fixed_here:              # always present, whatever g is
+                    x, y = find(qx), find(qy)
+                    if x != y:
+                        par[x] = y
+                    hasarc[qx] = hasarc[qy] = True
                 # a class is part of the support iff one of its vertices meets a chosen arc
                 arcroot = {find(q) for q in range(len(nxt)) if hasarc[q]}
                 live = {find(t) for t in kidx}
@@ -567,8 +609,8 @@ def main():
     row("O", "ordering the orbits along the genome gives a frontier of width "
              f"{lines[(10,'coordinate')][2]} at k=10 and the elimination does not finish, while "
              f"the greedy order has width {lines[(10,'greedy')][2]} and finishes in seconds: the "
-             "genome's own coordinate is not the good elimination order, because inverted "
-             "repeats interleave", "k = 10, 11, 12", "exact", narrower)
+             "genome's own coordinate is not the good elimination order",
+        "k = 10, 11, 12", "exact", narrower)
 
     # (K) the blank row of Bio 8's Table 2
     print("\n=== (K) phiX174 at k = 10: the blank row of Bio 8, Table 2 ===")
@@ -610,9 +652,31 @@ def main():
         okN &= good
         print(f"    k={k}: connected = {n} (Bio 8 {want_conn}), peak states {peak:,}"
               f"   {'ok' if good else 'MISMATCH'}")
+    # the same count against brute force on random circular sequences.  For odd k these have
+    # self-reverse-complementary contents, which belong to the support of every box point and
+    # must enter the partition; phiX174 has one at k = 11 and none at k = 10, 12.
+    rng = random.Random(1211)
+    nrand = nfix = nbad = 0
+    while nrand < 240:
+        Sr = "".join(rng.choice("ACGT") for _ in range(rng.randrange(14, 34)))
+        cr = Cover(Sr, rng.choice((1, 2, 3, 4)))
+        if cr.nv == 0 or not cr.reps or len(cr.reps) > 12:
+            continue
+        pts = enumerate_box(cr, cap=5000)
+        if len(pts) > 5000:
+            continue
+        brute = sum(1 for g in pts if cr.n_seq(cr.point(g)) > 0)
+        nrand += 1
+        nfix += (cr.n_fixA > 0)
+        nbad += (count_connected(cr)[0] != brute)
+    print(f"    {nrand} random circular sequences of length 14 to 33, k = 1..4, {nfix} of them with "
+          f"self-reverse-complementary contents: the elimination and the point-by-point "
+          f"determinant test disagree on {nbad}")
+    okN &= (nbad == 0)
     row("N", "carrying the partition of the frontier into connected classes counts the "
-             "connected points directly, reproducing Bio 8's 8 and 218",
-        "k = 11, 12", "exact", okN)
+             "connected points directly, reproducing Bio 8's 8 and 218, and agrees with the "
+             "determinant test on random sequences with self-reverse-complementary contents",
+        "k = 11, 12; 240 random sequences", "exact", okN)
     t = time.time()
     if "--quick" in sys.argv:
         print("    k=10: skipped (--quick); it takes about eighty minutes and 10 GB")

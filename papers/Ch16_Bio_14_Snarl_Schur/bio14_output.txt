@@ -23,19 +23,25 @@
 
 === (P) phiX174 de Bruijn graphs (circular genome, single strand) ===
        k   vertices   arcs   max front (min-degree)   t by elimination = t by contraction
-       7       4115   5386                      196   equal, log10 t = 336.5   [35.5s]
-       8       4928   5386                       80   equal, log10 t = 128.2   [1.6s]
-      10       5339   5386                       12   equal, log10 t = 12.6   [0.1s]
+       7       4115   5386                      196   equal, log10 t = 336.5   [44.4s]
+       8       4928   5386                       80   equal, log10 t = 128.2   [2.2s]
+      10       5339   5386                       12   equal, log10 t = 12.6   [0.2s]
       12       5384   5386                        2   equal, log10 t = 0.3   [0.1s]
   [ok]   (P) on the de Bruijn graphs of phiX174 minimum-degree Schur elimination and forced-arc contraction give the same arborescence count
 
 === (S) scaling: snarl order vs minimum-degree order, exact modulo two primes ===
       snarls   vertices     arcs   front(snarl)  front(min-deg)   equal mod p1, p2   us per vertex (snarl order)
-         500       3981     8638             8               6                yes          9.2
-        1500      11949    26197             8               6                yes          9.3
-        5000      39714    86967             8               7                yes         10.7
+         500       3981     8638             8               6                yes         12.3
+        1500      11949    26197             8               6                yes         14.2
+        5000      39714    86967             8               7                yes         13.3
   [ok]   (S) on synthetic genomes of up to ~45 000 vertices the snarl-order elimination agrees with the minimum-degree elimination modulo two primes; the front stays bounded and the time per vertex stays constant
 
+=== (C) the exact integer t_r by elimination modulo many primes and recombination ===
+      60 snarls, 516 vertices: CRT over 19 primes (0 skipped) = exact rational elimination: True   [0.1s]
+      500 snarls, 3981 vertices: bound prod d+(v) has 3342 bits; 108 primes of 31 bits (0 skipped); t_r has 926 digits (3075 bits, 0.77 per vertex)   [6.5s]
+      it reduces to the residues of (S) modulo p1 and p2: True; and to the minimum-degree determinant modulo a prime not used, 2147481179: True
+  [ok]   (C) the exact integer t_r is recovered from eliminations modulo 31-bit primes, as many as the bound prod d+(v) requires; the number of primes grows with the number of vertices, so the exact count is quadratic and not linear
+
 === battery summary ===
-  TOTAL 6/6 passed
-  elapsed 44s
+  TOTAL 7/7 passed
+  elapsed 62s

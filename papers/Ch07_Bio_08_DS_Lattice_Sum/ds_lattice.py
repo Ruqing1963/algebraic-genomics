@@ -148,6 +148,16 @@ class Cover:
             for i in range(N):
                 occ[TT[i:i + k]].append((si, i))
         rep = {w: ps for w, ps in occ.items() if len(ps) >= 2}
+        self.marked = False
+        if not rep:
+            # No k-mer is repeated on either strand: D_k is the two disjoint cycles S and Sbar,
+            # and unitig contraction would leave no vertex at all.  Keep one marker vertex on
+            # each cycle, chosen rho-equivariantly: the smallest k-mer w of S, and its reverse
+            # complement on Sbar.  Each cycle is then one content from its marker to itself.
+            w = min(x for x, ps in occ.items() if ps[0][0] == 0)
+            assert rc(w) != w and rc(w) in occ
+            rep = {w: occ[w], rc(w): occ[rc(w)]}
+            self.marked = True
         self.occ = rep
         self.words = sorted(rep)
         self.vid = {w: i for i, w in enumerate(self.words)}
@@ -529,10 +539,6 @@ def main():
     for k in (13, 12, 11, 10, 9):
         D = Cover(S, k)
         covers[k] = D
-        if D.nv == 0:
-            print(f"     {k:2d}     0     0       0     0       0    -          -               0                          -"
-                  "     (no repeated k-mer on either strand: D_k is the two disjoint cycles S, Sbar)")
-            continue
         bal, rho_ok, m_ok, fix_even = D.sanity()
         okD &= bal and rho_ok and m_ok and fix_even
         b0 = D.components()
@@ -544,13 +550,33 @@ def main():
         print(f"     {k:2d}  {D.nv:4d}  {D.n_fixV:4d}   {D.nA:5d}  {D.n_fixA:4d}   {sum(D.m):5d}   {b0:2d}   "
               f"{rZ:8d}   {rL:13d}   {pred2/2:26.1f}     {'ok' if good else 'MISMATCH'}"
               + ("" if (bal and rho_ok and m_ok and fix_even) else
-                 f"   sanity: balanced {bal} rho {rho_ok} m {m_ok} fixed-even {fix_even}"))
+                 f"   sanity: balanced {bal} rho {rho_ok} m {m_ok} fixed-even {fix_even}")
+              + ("     (no repeated k-mer on either strand: D_k is the two disjoint cycles S, Sbar, "
+                 "with one marker vertex on each)" if D.marked else ""))
+    # the degenerate level k = 13: the box, its connected points and #DS, by the same code
+    D13 = covers[13]
+    pts13 = D13.enumerate_box(BOX_CAP)
+    vals13 = [D13.point(D13.f_of_g(g)) for g in pts13]
+    n13, conn13, ds13 = len(pts13), sum(1 for v in vals13 if v[4] == 1), sum(v[1] for v in vals13)
+    spec13 = {tuple(v[0]) for v in vals13} == {tuple(D13.c_strand[0]), tuple(D13.c_strand[1])}
+    print(f"     k=13: {n13} box points, {conn13} with connected support, #DS = {ds13}; "
+          f"the points are spec(S) and spec(Sbar): {spec13}")
+    okL &= (n13, conn13, ds13) == (2, 2, 2) and spec13
+    # every reconstruction is aperiodic when the multiplicities have no common divisor:
+    # d(T) divides c(a) and c(rho a), hence m(a), for every content a
+    gcds = {k: math.gcd(*covers[k].m) for k in (13, 12, 11, 10, 9)}
+    ones = {k: sum(1 for x in covers[k].m if x == 1) for k in (13, 12, 11, 10, 9)}
+    print("     gcd of the multiplicities m(a): " + ", ".join(f"k={k}: {gcds[k]}" for k in gcds)
+          + ";  contents of multiplicity one: " + ", ".join(f"k={k}: {ones[k]}" for k in ones))
+    okD &= all(g == 1 for g in gcds.values())
     row("D", "D_k with labelled arcs is balanced; rho is a free involution on labelled arcs with "
-             "rc contents; m(rho a) = m(a); rho-fixed contents have even multiplicity",
-        "k = 9..12", "exact", okD)
+             "rc contents; m(rho a) = m(a); rho-fixed contents have even multiplicity; the "
+             "multiplicities have no common divisor, so every reconstruction is aperiodic",
+        "k = 9..13", "exact", okD)
     row("L", "rank Lambda^- = (|A_c| - |V| + 2 - #fixA - #fixV)/2, the Hopf trace of the "
-             "arc-reversing involution -- not the number of inverted repeats",
-        "k = 9..12", "exact", okL)
+             "arc-reversing involution -- not the number of inverted repeats; at k = 13 the box "
+             "has two points, spec(S) and spec(Sbar), and #DS = 2",
+        "k = 9..13", "exact", okL)
     print("\n    the k-mers shared by the two strands (what glues D_k):")
     for k in (12, 11):
         pairs, pals = covers[k].cross_strand()

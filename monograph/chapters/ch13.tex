@@ -17,7 +17,7 @@ monodromy in the sense of covering spaces. What replaces it is a homogeneous spa
 biallelic site carried by $a$ of the $p$ haplotypes the local choice is an $a$-subset of the
 labels, $\Sym_p/(\Sym_a\times\Sym_{p-a})$, and for $b$ sites in distinct $(k{+}1)$-windows on a
 repeat-free reference the labelled count is $\prod_j\binom{p}{a_j}$ exactly, which
-$|\Hom(\pi_1,\Sym_p)|=(p!)^b$ does not reproduce. Sites within one $(k{+}1)$-window merge into
+$|\Hom(\pi_1,\Sym_p)|=(p!)^{b+1}$ exceeds for every $p\ge2$. Sites within one $(k{+}1)$-window merge into
 a single multi-allelic site whose alleles are the distinct local haplotypes. Unlabelled
 phasings are multisets, counted by $\prod_c\binom{\Nseq(c)+r_c-1}{r_c}$ over the multiset of
 spectra, equal to the labelled count divided by $p!$ exactly when the parts are pairwise
@@ -28,7 +28,7 @@ circles, whose weight in the sum is $1/2$. Every count is verified on $\phi$X174
 substitutions at $p=2$ and $p=3$ by an enumeration of walks that does not use the lattice.
 \end{chaptersummary}
 
-\section{What was asked, and what is true}
+\section{The question}
 
 Chapter~\ref{chap:ch07} showed that a double-stranded reconstruction of a circular
 sequence $S$ is a closed walk through half the arcs of the reverse-complement double cover
@@ -45,8 +45,7 @@ is a permutation of the summands; it does not reverse anything. One is tempted t
 symmetric group $\Sym_p$ acts on the pooled graph as a genuine automorphism group, that the
 haplotypes are the sheets of a $p$-fold cover, and that the phasing space is the space of flat
 $\Sym_p$-connections $H^1(G_k,\Sym_p)=\Hom(\pi_1(G_k),\Sym_p)$ on the pooled graph, with a
-transposition at each heterozygous site. The specification of this chapter said so, and so did
-its planning.
+transposition at each heterozygous site.
 
 None of that is so, and the correct statements are simpler. $\Sym_p$ acts on the set of
 \emph{decompositions} of $m$, not on the graph: the pooled graph has no distinguished symmetry
@@ -131,7 +130,7 @@ A \emph{labelled phasing} of the pool at level $k$ is an ordered $p$-tuple $(T_1
 of circular sequences with $\sum_i\spec(T_i)=m$ as multisets of $(k{+}1)$-mers; its
 \emph{weight} is $\prod_i 1/d(T_i)$. An \emph{unlabelled phasing} is the multiset
 $\{T_1,\dots,T_p\}$. An \emph{ordered decomposition} of $m$ is a $p$-tuple
-$(c_1,\dots,c_p)$ of balanced vectors with connected support, $0\le c_i\le m$ and
+$(c_1,\dots,c_p)$ of non-zero balanced vectors with connected support, $0\le c_i\le m$ and
 $\sum c_i=m$; $\mathcal D_p(m)$ is their set. The \emph{equal-length} phasings and
 decompositions are those with $|T_i|=N_1$, resp.\ $|c_i|=N_1$, for all $i$.
 \end{definition}
@@ -169,9 +168,9 @@ Let $\pi\colon\bigsqcup_i G_k(H_i)\to G_k(H_1{+}\dots{+}H_p)$ send each vertex a
 haplotype graph to the same $k$-mer or occurrence in the pool. Then $\pi$ is a surjective
 homomorphism of multidigraphs, and it is a covering map if and only if no $k$-mer occurs in
 two different haplotypes, in which case $\pi$ is an isomorphism. In particular, when
-$p\ge2$ and the haplotypes share a $k$-mer, $\Sym_p$ acts on $\mathcal D_p(m)$ but there is no
-$p$-sheeted cover of the pooled graph with deck group $\Sym_p$, and no action of $\Sym_p$ on
-the pooled graph is induced by relabelling haplotypes.
+$p\ge2$ and the haplotypes share a $k$-mer, $\Sym_p$ acts on $\mathcal D_p(m)$ but the
+haplotype graphs are not the sheets of a cover of the pooled graph, and no non-trivial action
+of $\Sym_p$ on the pooled graph is induced by relabelling haplotypes.
 \end{proposition}
 
 \begin{proof}
@@ -233,22 +232,23 @@ gives the count.
 
 \begin{corollary}\label{ch13:cor:notH1}
 Under the hypotheses of Theorem~\ref{ch13:thm:sites} the pooled graph has $\pi_1$ free of rank
-$\sum_s(n_s-1)$, where $n_s$ is the number of alleles at $s$, and
-$|\Hom(\pi_1,\Sym_p)|=(p!)^{\rank\pi_1}$, which equals $\Lab$ only when $p\le2$ or every
-site has $p$ distinct alleles.
+$1+\sum_s(n_s-1)$, where $n_s$ is the number of alleles at $s$, and
+$|\Hom(\pi_1,\Sym_p)|=(p!)^{\rank\pi_1}$. For $p\ge2$ this is strictly larger than $\Lab$.
 \end{corollary}
 
 \begin{proof}
-The cycle rank of a cycle with bubbles is the number of extra branches. For $p=2$ and biallelic
-sites both counts are $2^b$; for $p\ge3$ and a biallelic site with $a_s=1$ the site
-contributes $p$ to $\Lab$ and $p!$ to the other.
+The cycle rank of a cycle with bubbles is one, for the cycle, plus the number of extra
+branches. A site contributes a multinomial coefficient to $\Lab$, which is at most $p!$ and
+hence at most $(p!)^{n_s-1}$, since $n_s\ge2$. So
+$\Lab\le(p!)^{\sum_s(n_s-1)}<(p!)^{\rank\pi_1}$ when $p\ge2$. With $b$ biallelic sites and
+$p=2$ the two numbers are $2^b$ and $2^{b+1}$.
 \end{proof}
 
 \begin{theorem}[Linkage]\label{ch13:thm:linkage}
 Let a set $B$ of sites lie in one $(k{+}1)$-window, with the hypotheses of
 Theorem~\ref{ch13:thm:sites} otherwise in force for $B$ as a whole (no $k$-mer overlapping $B$ is a
-$k$-mer of $R$ or overlaps another site). Then in the compacted pooled graph $B$ is a single
-bubble whose branches are the distinct \emph{local haplotypes} --- the distinct restrictions
+$k$-mer of $R$ or overlaps another site). Then in the compacted pooled graph $B$ behaves as a
+single bubble whose branches are the distinct \emph{local haplotypes} --- the distinct restrictions
 of $H_1,\dots,H_p$ to $B$ --- with multiplicity the number of haplotypes carrying each, and in
 Theorem~\ref{ch13:thm:sites} the block $B$ counts as one site whose alleles are its local haplotypes.
 In particular two biallelic sites within distance $k$ carried in only two combinations
@@ -327,7 +327,7 @@ they are the dimer circles of Section~\ref{ch13:sec:cnv}.
 The equal-length constraint encodes the substitution-only model. Without it, the sum of
 Theorem~\ref{ch13:thm:lattice} ranges over all decompositions of the pooled flow into closed walks,
 and for a reference with repeats it contains decompositions in which a block bounded by two
-copies of a repeat is carried once by one haplotype and three times by the other, or in which
+copies of a repeat is carried twice by one haplotype and not at all by the other, or in which
 the two haplotypes are two circles of different sizes. These are the copy-number and
 excision--integration ambiguities of the pooled spectrum, and the lattice sum enumerates them.
 
@@ -339,13 +339,18 @@ in two complementary pairs summing to $N=5386$. The pool $S+S$ has $m=2$ on each
 its ordered decompositions with connected parts number $17$: one with two parts of length $N$,
 and sixteen of the shapes
 \end{sloppypar}
-\[
-  (2496,\,8276),\ (2890,\,7882),\ (2638,\,8134),\ (2748,\,8024),\ (4992,\,5780),\ (5276,\,5496)
-\]
+\begin{gather*}
+  (2496,\,8276),\ (2890,\,7882),\ (2638,\,8134),\ (2748,\,8024),\\
+  (5134,\,5638),\ (5244,\,5528),\ (4992,\,5780),\ (5276,\,5496)
+\end{gather*}
 and their transposes. The first four are a sub-circle $aX_ibY_j$ of length $\ell$ and the complementary circle of
 length $2N-\ell$, which carries the two unitigs of the sub-circle once and the other two
 twice: a sub-circle excised from one copy of the genome and its content integrated into the
-other. The last two
+other. The next two are the copy-number decompositions proper. Each part passes both repeats
+twice, and it carries one of the two unitigs that leave a repeat twice and the other not at
+all: $5134=2496+2638$ and $5638=2890+2748$ are the two circles that share out the unitigs
+after $a$ evenly and those after $b$ as $2+0$ and $0+2$, and $5244=2496+2748$,
+$5528=2890+2638$ do the same with the roles of $a$ and $b$ exchanged. The last two
 have \emph{both} parts periodic: $4992=2\cdot2496$ and $5780=2\cdot2890$, the tandem dimers of
 a complementary pair of sub-circles, each with $d(T)=2$ and weight $1/2$. With one substitution
 added the decompositions number $24$, of which $22$ have unequal lengths
@@ -401,8 +406,8 @@ one site, haplotypes $S,S',S$ & 4 & 7 & 4 & 68 & 67 & 3 & 24 & 6\\
 \end{tabular}
 \caption{Triploid pools, equal length. First row: sites $600$ (minor allele in one haplotype),
 $1700$ (in two) and $2900$ (three alleles); $\binom31\binom32\,3!=54$ decompositions, all
-with pairwise distinct parts, $\Lab=54\cdot2^3$ and $\Unl=\Lab/6$; $|\Hom(\pi_1,\Sym_3)|$ would
-be $6^3=216$. Second row: three decompositions with the same multiset of spectra,
+with pairwise distinct parts, $\Lab=54\cdot2^3=432$ and $\Unl=\Lab/6$; the pooled graph has
+cycle rank $7$, so $|\Hom(\pi_1,\Sym_3)|$ would be $6^7=279\,936$. Second row: three decompositions with the same multiset of spectra,
 $\Unl=\Nseq(S)\binom{\Nseq(S)+1}{2}=6\ne24/6$. Check (T).}
 \label{ch13:tab:triploid}
 \end{table}
@@ -421,8 +426,8 @@ homozygous $S+S$, all lengths & 19 & 18 & 17 & 16 & 4 & 33\\
 \caption{Without the equal-length constraint. ``unequal'' is the number of ordered
 decompositions whose parts have different lengths; ``periodic'' the number with a periodic
 part, each counted with weight $1/2$ per such part. Length profiles for $S+S$: one $(N,N)$,
-and $(2496,8276)$, $(2890,7882)$, $(2638,8134)$, $(2748,8024)$, $(4992,5780)$, $(5276,5496)$
-twice each. The explicit pair enumeration for the diploid row finds $34$ unordered pairs: $32$
+and $(2496,8276)$, $(2890,7882)$, $(2638,8134)$, $(2748,8024)$, $(5134,5638)$, $(5244,5528)$,
+$(4992,5780)$, $(5276,5496)$ twice each. The explicit pair enumeration for the diploid row finds $34$ unordered pairs: $32$
 on the ten decompositions without a periodic part, matching the multiset formula, and two
 pairs of dimer circles. Check (C).}
 \label{ch13:tab:cnv}
@@ -456,9 +461,16 @@ normalisation and the notation $\Nseq$ are Theorem~\ref{ch07:thm:lattice}, and t
 decomposition of $\phi$X174 at $k=12$ is Proposition~\ref{ch02:prop:phix}. Haplotype assembly as a combinatorial problem on
 sites is \cite{LBIL01}; the cycle-basis formulation of \cite{AI12} is the closest in spirit to
 the circulation lattice here, though it lives on a graph of sites and reads rather than on the
-de Bruijn graph. Polyploid phasing methods are surveyed in \cite{Garg21}. We are not aware of
-prior work counting phasings through the de Bruijn graph, or of the homogeneous-space
-description of the local fibre; a targeted search found none.
+de Bruijn graph. Polyploid phasing methods are surveyed in \cite{Garg21}. A phasing is a
+decomposition of the flow $m$ into $p$ closed walks. Decomposing a flow on an acyclic graph
+into the fewest paths is NP-hard \cite{VCCM08,HHKS12} and has practical exact solvers
+\cite{KKO18,DT22}; Chapter~\ref{chap:ch17} studies the polytope of such decompositions for
+splicing graphs. Here the number of parts is fixed and all decompositions are counted.
+Theorem~\ref{ch13:thm:sites} is elementary: words shorter than the distance between two sites
+carry no phase, and the phasings of independent sites are counted by multinomials in the allele
+dosages. What the chapter adds is the lattice sum of Theorem~\ref{ch13:thm:lattice}, which
+contains that count and continues to hold with repeats, linkage and free lengths. We have not
+found the lattice sum on the de Bruijn graph in the literature.
 
 \paragraph{Open.} \emph{First}, the count for a chain of sites each within $k$ of the next
 but not all in one window (partially merged bubbles). \emph{Second}, the equality in

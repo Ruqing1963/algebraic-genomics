@@ -176,6 +176,71 @@ def contraction(arcs, root, verts):
     return SF.tree_count(out, list(verts), root)
 
 
+# ------------------------------------------------------------------ the exact integer by CRT
+
+def is_prime(n):
+    """deterministic Miller-Rabin, valid below 3.4e14"""
+    if n < 2:
+        return False
+    for q in (2, 3, 5, 7, 11, 13, 17):
+        if n % q == 0:
+            return n == q
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in (2, 3, 5, 7, 11, 13, 17):
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def primes_below(n):
+    """the primes below n, in decreasing order"""
+    n -= 1
+    while n > 2:
+        if is_prime(n):
+            yield n
+        n -= 1
+
+
+def arborescence_bound(arcs, root):
+    """t_r(G) <= prod over v != root of d+(v): an arborescence chooses one out-arc at every
+    non-root vertex (loops do not count)"""
+    outd = collections.Counter(x for x, y in arcs if x != y and x != root)
+    b = 1
+    for d in outd.values():
+        b *= d
+    return b
+
+
+def det_crt(arcs, root, order):
+    """t_r(G) as an integer: eliminate modulo 31-bit primes until their product exceeds the bound
+    prod d+(v), and recombine.  A prime at which a pivot vanishes is skipped.  Returns
+    (t, primes used, primes skipped, one further prime for an independent check)."""
+    bound = arborescence_bound(arcs, root)
+    M, x, used, skipped = 1, 0, 0, 0
+    gen = primes_below(2 ** 31)
+    for p in gen:
+        d, _ = det_by_order(arcs, root, order, Field("mod", p))
+        if d == 0:
+            skipped += 1
+            continue
+        x += M * ((d - x) % p * pow(M % p, p - 2, p) % p)
+        M *= p
+        used += 1
+        if M > bound:
+            break
+    return x, used, skipped, next(gen)
+
+
 # ------------------------------------------------------------------ graphs
 
 def balanced_random(n, narcs, rnd):
@@ -365,6 +430,7 @@ def main():
         d3 = contraction(arcs, root, verts)
         good = d1 == d3 and (d2 is None or d1 == d2) and d1 > 0
         okE &= good
+        last_exact = (nsn, verts, arcs, order, root, int(d1))
         print(f"      {nsn:6d}  {hap:10d}  {len(verts):8d}  {len(arcs):5d}   {st[0]:9d}   "
               f"{'equal' if good else 'DIFFERENT'} (t has {len(str(int(d1)))} digits"
               f"{'' if d2 is not None else '; Bareiss skipped'})", flush=True)
@@ -408,12 +474,38 @@ def main():
             res.append((a, b, sa, sb, dt))
         eq = all(a == b and a != 0 for a, b, _, _, _ in res)
         okS &= eq
+        if nsn == 500:
+            crt_instance = (nsn, verts, arcs, order, root, res[0][0], res[1][0])
         print(f"      {nsn:6d}   {len(verts):8d}  {len(arcs):7d}   {res[0][2][0]:11d}  "
               f"{res[0][3][0]:14d}   {'yes' if eq else 'NO':>16}   {1e6*res[0][4]/len(verts):10.1f}",
               flush=True)
     row("S", "on synthetic genomes of up to ~45 000 vertices the snarl-order elimination agrees with "
              "the minimum-degree elimination modulo two primes; the front stays bounded and the time "
              "per vertex stays constant", okS)
+
+    # (C) the exact integer by the Chinese remainder theorem
+    print("\n=== (C) the exact integer t_r by elimination modulo many primes and recombination ===")
+    nsn, verts, arcs, order, root, exact = last_exact
+    t1 = time.time()
+    x, used, skipped, _ = det_crt(arcs, root, order)
+    okC = (x == exact)
+    print(f"      {nsn} snarls, {len(verts)} vertices: CRT over {used} primes ({skipped} skipped) "
+          f"= exact rational elimination: {x == exact}   [{time.time()-t1:.1f}s]")
+    nsn, verts, arcs, order, root, r1, r2 = crt_instance
+    bound = arborescence_bound(arcs, root)
+    t1 = time.time()
+    x, used, skipped, q = det_crt(arcs, root, order)
+    dt = time.time() - t1
+    extra, _ = det_mindegree(arcs, root, Field("mod", q))
+    okC &= (0 < x <= bound and x % P1 == r1 and x % P2 == r2 and x % q == extra)
+    print(f"      {nsn} snarls, {len(verts)} vertices: bound prod d+(v) has {bound.bit_length()} bits; "
+          f"{used} primes of 31 bits ({skipped} skipped); t_r has {len(str(x))} digits "
+          f"({x.bit_length()} bits, {x.bit_length()/len(verts):.2f} per vertex)   [{dt:.1f}s]")
+    print(f"      it reduces to the residues of (S) modulo p1 and p2: {x % P1 == r1 and x % P2 == r2}; "
+          f"and to the minimum-degree determinant modulo a prime not used, {q}: {x % q == extra}")
+    row("C", "the exact integer t_r is recovered from eliminations modulo 31-bit primes, as many as the "
+             "bound prod d+(v) requires; the number of primes grows with the number of vertices, so the "
+             "exact count is quadratic and not linear", okC)
 
     print("\n=== battery summary ===")
     bad = [k_ for k_, ok in ROWS if not ok]

@@ -2,8 +2,8 @@
 % Source paper: Bio 17
 \chapter[Inversions at inverted repeats]{Inversions at inverted repeats and the double-stranded fibre}\label{chap:ch11}
 \begin{chaptersummary}
-Two circular sequences with the same $k$-mer spectrum differ by transpositions of segments bounded by
-repeated words: this is the theorem of Ukkonen and Pevzner. Double-stranded data do not see the
+Two circular sequences with the same $(k{+}1)$-mer spectrum differ by transpositions of segments bounded by
+repeated $k$-mers: this is the theorem of Ukkonen and Pevzner. Double-stranded data do not see the
 spectrum of one strand, only the sum of the spectra of both strands. The corresponding set of sequences
 is the double-stranded fibre $\DS(S,k)$ counted in Chapters~\ref{chap:ch07}, \ref{chap:ch08} and~\ref{chap:ch09}. Chapter~\ref{chap:ch07} identified the move that
 the second strand adds, the \emph{inversion flip}. Write $T=P\,wZ'\rc(w)\,R$ with $w$ a $k$-mer. Replacing
@@ -17,17 +17,19 @@ enumeration and against Chapter~\ref{chap:ch07}'s lattice sum, and $\phi$X174 at
 the genome is exactly $\#\DS=10$ and $864$. Transpositions alone reach $2$ and $33$ sequences there,
 and adding reverse complementation reaches $4$ and $66$. Adding transpositions removes Chapter~\ref{chap:ch07}'s
 obstruction, and we state the general case as a conjecture.
-(ii)~The \emph{inversion lattice} is always all of $\Lm$. The cycle part $(1-\rho)Z_1$ has index
+(ii)~When $D_k$ is connected, that is when $S$ has an inverted repeat of length at least $k$, the
+\emph{inversion lattice} is all of $\Lm$. The cycle part $(1-\rho)Z_1$ has index
 \[
 [\Lm:(1-\rho)Z_1]=\begin{cases}2&\text{if $D_k$ has no palindromic vertex and no self-complementary arc,}\\
 1&\text{otherwise,}\end{cases}
 \]
 by a Tate-cohomology computation, confirmed on $600$ random covers. When the index is $2$, the missing
-class is exactly an inversion vector.
+class is exactly an inversion vector. Without an inverted repeat there is no inversion at all, and
+the conjecture is then the classical theorem.
 (iii)~$\phi$X174 at $k=10$ carries $31$ inversions flanked by inverted repeats of length $10$. Random
 walks of $20\,000$ moves stay inside the fibre of $31\,925\,753\,246\,212$ reconstructions and visit
-about $5\,000$ of its lattice points. The inversion-group programme proposed for this chapter (Artin
-groups, Garside normal forms) is set aside, and we say why.
+about $5\,000$ of its lattice points. A last section says why the group of all segment inversions is
+not the object to study here.
 \end{chaptersummary}
 
 \section{The question}\label{ch11:sec:question}
@@ -67,22 +69,24 @@ a content is \emph{self-complementary} if $\rho a=a$.
 
 \section{Inversions at inverted repeats}\label{ch11:sec:inv}
 
-\begin{theorem}[flips preserve the double-stranded spectrum {Proposition~\ref{ch07:prop:flip}(a)}]\label{ch11:thm:inv}
+\begin{theorem}[flips preserve the double-stranded spectrum; Proposition~\ref{ch07:prop:flip}(a)]\label{ch11:thm:inv}
 Let $T$ be circular and $w$ a $k$-mer with an occurrence of $w$ and a later occurrence of $\rc(w)$, so
-that, read from the first, $T=Z\,R$ with $Z=w\,Z'\,\rc(w)$. Let $T'=\rc(Z)\,R$. Then
-$\spec_{k+1}(T')+\spec_{k+1}(\rc T')=\spec_{k+1}(T)+\spec_{k+1}(\rc T)$.
+that, read from the first, $T=Z\,R$ with $Z=w\,Z'\,\rc(w)$. Let $T'=\rc(Z)\,R=w\,\rc(Z')\,\rc(w)\,R$. Then
+\[
+\spec_{k+1}(T')+\spec_{k+1}(\rc T')=\spec_{k+1}(T)+\spec_{k+1}(\rc T).
+\]
 \end{theorem}
 
-\begin{proof}
-$\rc(Z)=w\,\rc(Z')\,\rc(w)$ begins with $w$ and ends with $\rc(w)$, as $Z$ does. A $(k+1)$-mer of $T$ that
-straddles a junction between $Z$ and $R$ meets $Z$ in at most $k$ letters, and those letters lie inside
-the flanking copy of $w$ or $\rc(w)$. So it is also a $(k+1)$-mer of $T'$. The $(k+1)$-mers inside $Z$ are
-replaced by their reverse complements, so
-$\spec(T')=\spec(T)-\spec(Z)+\rc\,\spec(Z)$. Applying $\rc$ and adding gives the claim.
-\end{proof}
-
-This is Proposition~\ref{ch07:prop:flip}(a), with the same proof; we repeat it only to fix
-notation. The move of this section is a \emph{flip} in the sense of Definition~\ref{ch07:def:flip}.
+This is Proposition~\ref{ch07:prop:flip}(a), proved there, and the move is a \emph{flip} in the sense
+of Definition~\ref{ch07:def:flip}. As written, the two copies do not overlap. The same proof applies
+when they do: it uses only that $Z$ is a segment of $T$, no longer than $T$, that begins with $w$ and
+ends with $\rc(w)$, since then $\rc(Z)$ begins and ends in the same way. Check~(I) enumerates the
+inversions in this form. The definition on the double cover is slightly more
+general again: a flip is defined at any two \emph{distinct} visits $i\ne j$ of the circuit with
+$v_j=\bar v_i$, in either order, also when the segment from one to the other would run past its own
+start. The move family~I of Section~\ref{ch11:sec:gen} and
+Conjecture~\ref{ch11:conj:gen} use the notion on the cover. The
+two differ only for overlapping copies, and Section~\ref{ch11:sec:phix} meets one such pair.
 
 On the double cover, the two copies $w$, $\rc(w)$ are vertices $v$, $\bar v$. The segment $Z$ is a path
 $z$ of contents from $v$ to $\bar v$, and $\rho z$ is again a path from $v$ to $\bar v$, because $\rho$
@@ -107,7 +111,8 @@ We represent a reconstruction as a cyclic sequence of contents and apply three f
 \item \textbf{T} (transpositions): at a vertex visited three times, exchange two of the returning
 loops; or, at two vertices $u\ne w$ visited alternately $u\,w\,u\,w$, exchange the two $u\to w$
 segments;
-\item \textbf{I}: the inversions of Theorem~\ref{ch11:thm:inv}, at every pair of visits to $v$ and $\bar v$;
+\item \textbf{I}: the inversions of Theorem~\ref{ch11:thm:inv}, at every pair of distinct visits to $v$
+and $\bar v$ (Definition~\ref{ch07:def:flip});
 \item \textbf{R}: global reverse complementation.
 \end{itemize}
 The closure of $S$ under a family is computed by breadth-first search, and every state is checked to be a
@@ -144,26 +149,38 @@ Table~\ref{ch11:tab:gen} separates the contributions. Transpositions alone give 
 $S$: $\Nseq$ at its own lattice point, $2$ and $33$ for $\phi$X174. Reverse complementation doubles
 this. The inversions are what carry the closure across the lattice. At $k=11$ they alone, with
 transpositions, reach all $864$ reconstructions and all $218$ lattice points with connected support. In
-one random case of twenty-four, T and I reach only part of the fibre and R is needed as well. By
-Proposition~\ref{ch07:prop:flip}(c), reverse complementation is itself a flip only at a palindromic visit. We have not
-checked whether the exceptional case lacks one.
+one random case of twenty-four, of length $27$ at $k=4$, T and I reach two of the four reconstructions
+and R is needed for the other two. By
+Proposition~\ref{ch07:prop:flip}(c), reverse complementation is itself a flip only at a palindromic
+visit, and then it is the flip of the whole cycle at that one visit. The exceptional case does have a
+palindromic vertex. But the family~I takes two distinct visits, so it does not contain that flip, and
+this is why R is listed as a move of its own.
 
 \begin{conjecture}[double-stranded Ukkonen--Pevzner]\label{ch11:conj:gen}
 For every circular $S$ and every $k$, $\DS(S,k)$ is connected under transpositions at repeated
-$k$-mers, inversions at inverted repeats of length $k$, and global reverse complementation.
+$k$-mers, inversions at inverted repeats of length $k$ (the flips of
+Definition~\ref{ch07:def:flip}), and global reverse complementation.
 \end{conjecture}
 
 Within one lattice point the conjecture is the classical theorem, and on the palindromic genomes of
-Section~\ref{ch10:sec:real} it holds by Kotzig's theorem (Section~\ref{ch10:sec:by}). The open part is the passage
+Section~\ref{ch10:sec:real} it holds by Kotzig's theorem (Section~\ref{ch10:sec:by}). It also holds when
+$S$ has no inverted repeat of length at least $k$. Then $D_k$ is disconnected, no reconstruction admits
+an inversion, and the reconstructions are those of $S$ and those of $\bar S$
+(Proposition~\ref{ch07:prop:flip}(d)); each of the two sets is connected by transpositions, and global
+reverse complementation exchanges them. The open part is the passage
 between lattice points: whether any two box points with connected support are joined by a chain of
 inversions that are realizable, i.e.\ whose flanking copies $v$, $\bar v$ are actually visited by the
 current circuit. Section~\ref{ch11:sec:lattice} shows that nothing is lost at the level of the lattice.
 
 \section{The inversion lattice}\label{ch11:sec:lattice}
 
-By \eqref{ch11:eq:move} the inversion vectors $(1-\rho)z$, for all paths $z$ from a vertex to its complement,
-generate a sublattice $M\subseteq\Lm$. The differences of two such paths with the same ends are cycles,
-so $M$ contains $(1-\rho)Z_1$. The question is whether $M$, or already $(1-\rho)Z_1$, is all of $\Lm$.
+By \eqref{ch11:eq:move} the inversion vectors $(1-\rho)z$, for all directed walks $z$ from a vertex to
+its complement, generate a sublattice $M\subseteq\Lm$; we call such walks paths, and they may repeat
+arcs. Let $D_k$ be connected. It is balanced, hence strongly connected, so some path $p$ runs from a
+vertex $v$ to $\bar v$, and $Z_1$ is generated by closed directed walks. If $\gamma$ is a closed walk
+through a vertex $u$, choose walks $a$ from $v$ to $u$ and $b$ from $u$ to $\bar v$. Then $a\gamma b$
+and $ab$ are two paths from $v$ to $\bar v$ whose difference is $\gamma$. So $M$ contains
+$(1-\rho)Z_1$. The question is whether $M$, or already $(1-\rho)Z_1$, is all of $\Lm$.
 The group $\langle\rho\rangle\cong\Z/2$ acts, and the answer is a Tate-cohomology computation. Recall
 that for $\Z/2$ acting on a module $A$ one has
 $\Hh^0(A)=\ker(1-\rho)/\operatorname{im}(1+\rho)$ and $\Hh^1(A)=\ker(1+\rho)/\operatorname{im}(1-\rho)$
@@ -210,8 +227,22 @@ $\Hh^1(Z_1)=0$.
 
 \emph{The representative.} The connecting map sends the class of $x=e_{\bar v}-e_v$ to the class of
 $z-\rho z$, for any $z\in C_1$ with $\partial z=x$: then $\partial(\rho z)=-\rho x=x$, so $z-\rho z\in Z_1$. A
-path $p$ from $v$ to $\bar v$ is such a $z$. So $(1-\rho)p$ represents the non-trivial class, and $M=\Lm$.
+path $p$ from $v$ to $\bar v$ is such a $z$, and one exists because $D_k$ is strongly connected. So
+$(1-\rho)p$ represents the non-trivial class, and $M=\Lm$.
 \end{proof}
+
+\begin{remark}[reading the dichotomy off the sequence]\label{ch11:rem:parity}
+By Lemma~\ref{ch07:lem:rho}(b) a palindromic vertex needs even $k$ and a self-complementary content
+needs odd $k$, where it is a single palindromic $(k{+}1)$-mer. A palindromic $k$-mer of $S$ occurs
+in $\bar S$ as well, so it is a vertex; and a palindromic $(k{+}1)$-mer of $S$ is a content, because
+its two $k$-mers are reverse complements of each other and both occur in $S$ and in $\bar S$. So,
+for connected $D_k$, the index is $2$ exactly when $k$ is even and $S$ contains no palindromic
+$k$-mer, or $k$ is odd and $S$ contains no palindromic $(k{+}1)$-mer.
+
+If $D_k$ is not connected the theorem does not apply and its conclusion fails. Then $S$ has no
+inverted repeat of length at least $k$, no vertex is joined to its complement, and $M=0$, while
+$\Lm\cong Z_1(G_k(S))$ is not zero as soon as $D_k$ has a vertex (Corollary~\ref{ch07:cor:parity}).
+\end{remark}
 
 \begin{table}[t]
 \centering\small
@@ -242,9 +273,12 @@ the missing half needs an open path from a word to its complement: a genuine inv
 
 At $k=10$ the fibre has $31\,925\,753\,246\,212$ elements on $1\,240\,843\,950\times2$ box points
 (Chapter~\ref{chap:ch09}). It cannot be closed, but it can be walked. The genome carries $31$ inversions at inverted
-repeats of length $10$. The count on the cover is $32$. The extra one comes from a copy of $\rc(w)$ at
-position $4482$ and a copy of $w$ at $4484$. Their two flanks overlap, and the string-level count
-excludes that case. One inversion from $\phi$X174 reaches $23$ other lattice
+repeats of length $10$. The count on the cover is $32$, where a move is an ordered pair of distinct
+visits. The extra one comes from a copy of $\rc(w)$ at
+position $4482$ and a copy of $w$ at $4484$, which overlap. Read from $\rc(w)$ to $w$ the segment has
+$12$ letters and is counted on strings. Read from $w$ around the circle to $\rc(w)$ it would run past
+its own start, and the string-level count leaves that one out. The $32$ inversions available at
+$\phi$X174 itself lead to $23$ other lattice
 points. Two random walks of $20\,000$ moves each, one without and one with global reverse
 complementation, stay inside the fibre at every step: each state is checked to be a valid
 reconstruction, and the final one also at the level of strings. They visit $4\,907$ and $5\,049$
@@ -259,21 +293,23 @@ transpositions between direct repeats, and inversions between inverted repeats, 
 These are the two classical products of non-allelic homologous recombination: deletions,
 duplications and translocations between direct repeats, and inversions between inverted ones
 \cite{SL02}. The first class preserves the content of one strand and the second only the content of
-both. Any strand-agnostic encoder that depends on $k$-mer content alone is blind to both. That includes
-a reverse-complement-invariant local DNA encoder of window $k+1$, in the sense of
-Section~\ref{ch12:sec:dna}. A short-read assembler faces the same limit. The inversion lattice being
+both. Any encoder that depends only on the $(k{+}1)$-mer content of the two strands together is blind
+to both. That includes every reverse-complement-invariant DNA encoder of window $k+1$ that is additive,
+i.e.\ sum- or mean-pooled (Proposition~\ref{ch12:prop:ds}); a strand-invariant encoder that is not
+additive can see an inversion (Remark~\ref{ch12:rem:additive}). A short-read assembler faces the same
+limit. When the genome has an inverted repeat of length $k$, the inversion lattice being
 all of $\Lm$ means that, algebraically, these two mechanisms already account for every direction in
 which the double-stranded fibre extends.
 
-\section{On the proposed inversion-group programme}\label{ch11:sec:programme}
+\section{Why not the group of all inversions}\label{ch11:sec:programme}
 
-This chapter was specified with a different programme: a group $G_{\mathrm{inv}}$ generated by adjacent
-exchanges and segment inversions, embedded in an Artin--Tits group, shown to be Garside, with the
-minimum inversion distance read off a Garside normal form. We set it aside for three reasons.
+One might approach inversions differently: take the group generated by adjacent exchanges and segment
+inversions of $n$ oriented segments, look for a Garside structure on it, and read the minimum number
+of inversions off a normal form. We do not, for three reasons.
 \begin{itemize}
 \item The group generated by signed permutations of $n$ oriented segments is the finite hyperoctahedral
-group $B_n$, of order $2^nn!$. It is a Coxeter group, not an Artin group, and it does not embed in one
-as the specification intended. Its word problem is trivial.
+group $B_n$, of order $2^nn!$. It is a Coxeter group, not an Artin--Tits group; it has torsion, so it
+is not a Garside group, and its word problem is trivial.
 \item The minimum number of inversions between two signed orders, the reversal distance, is computed in
 polynomial time by Hannenhalli and Pevzner \cite{HP99}. Word length in $B_n$ with respect to its
 Coxeter generators is a different quantity, and it does not model inversions of arbitrary segments.
@@ -282,7 +318,7 @@ but the inversions that preserve the double-stranded spectrum. Those are the one
 repeats, and they are what this chapter studies.
 \end{itemize}
 
-\section*{Ancillary file}
+\section*{Verification}
 \texttt{bio17\_verify.py} (standard library; imports \texttt{ds\_fermion.py} of Chapter~\ref{chap:ch09}) runs checks
 (I), (C), (G), (L), (H) and (W). These are the inversion theorem on strings; the three counts; the
 closures; the inversion lattice on $\phi$X174 and random covers; the Tate dichotomy on $600$ random

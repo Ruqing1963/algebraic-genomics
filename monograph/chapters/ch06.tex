@@ -19,8 +19,8 @@ holds on the nose, with a non-split $2$-primary part.
 \emph{Fails, twice.} First, if $P$ is the permutation matrix of $\rho$ then
 $P\Delta(D_k)P=\Delta(D_k)^{\mathsf T}$ and never $\Delta(D_k)$: the deck involution is an
 \emph{anti}-automorphism of the Laplacian, the $\pm1$ eigenlattices of $P$ are not
-$\Delta$-stable, and the \emph{directed} sandpile group --- the one the BEST theorem counts
-reconstructions with --- lies in no covering sequence. What it gives instead is a perfect
+$\Delta$-stable, and the covering sequence has no counterpart for the \emph{directed} sandpile
+group, the one the BEST theorem counts with. What it gives instead is a perfect
 \emph{symmetric} linking form $\K(D_k)\times\K(D_k)\to\Q/\Z$, so the relevant notion is a
 metabolizer rather than a Lagrangian; and since $|\K(D_{11})|=25\,318\,912$ is not a square,
 $\phi$X174 has none. Second, a signed $r$-bundle chain does
@@ -39,7 +39,7 @@ the same block Chapter~\ref{chap:ch05} matched one-to-one onto the seven operons
 trace the quotient keeps of them is the $\mathbb{F}_7$-nullity of the signed Laplacian.
 \end{chaptersummary}
 
-\section{What was asked, and what is true}\label{ch06:sec:asked}
+\section{The question}\label{ch06:sec:asked}
 
 Part~I reads the reconstruction count of a sequence off the critical group $\K(G_k)$ through
 the BEST theorem. Chapter~\ref{chap:ch05} handled double-strandedness by passing to the
@@ -66,7 +66,8 @@ group is a switching invariant of the genome, its balance has an exact biologica
 and the integral covering theory of Reiner and Tseng \cite{RT14} applies to it word for word.
 But that theory computes an invariant of the \emph{undirected shadow} $|D_k|$, which by the
 matrix-tree theorem counts spanning trees; the quantity of interest counts Eulerian circuits
-and lives on the digraph, and Theorem~\ref{ch06:thm:anti} says the digraph admits no such theory.
+and lives on the digraph, and Theorem~\ref{ch06:thm:anti} removes the mechanism by which such a
+theory is built: the deck involution does not commute with the Laplacian of the digraph.
 Separately, Theorem~\ref{ch06:thm:series} says the chain contraction that reduces a bacterial
 genome from tens of thousands of vertices to a few hundred has no signed analogue. Together
 these explain why the ``unified bidirected sandpile group'' that one would like to write down
@@ -75,7 +76,7 @@ does not exist, and what the correct residue of the seven operons is instead.
 Throughout, $S$ is a circular sequence of length $N$ over $\{A,C,G,T\}$, $\bar S$ its reverse
 complement, and $\bar w$ the reverse complement of a word $w$. All computations are exact
 integer arithmetic; the script \texttt{bidirected\_sandpile.py} reproduces every number below
-and prints a seven-line pass/fail battery.
+and ends with a battery of ten checks, (P), (W), (B), (R), (N), (D), (C), (Q), (S) and (E).
 
 \section{The quotient, and when it exists}\label{ch06:sec:quotient}
 
@@ -262,10 +263,10 @@ of $\rho$. Then
 \[
   P\,\Delta\,P=\Delta^{\mathsf T},
 \]
-and $P\Delta P\ne\Delta$ whenever $D_k$ has an arc that is not part of a $\rho$-symmetric
-digon. Consequently $\Delta$ does not commute with $P$, the $\pm1$ eigenlattices of $P$ are
-not $\Delta$-stable, and there is no decomposition of $\Delta$ over $\Z$, or over
-$\Z[1/2]$, or over any ring, into a part on the invariants and a part on the anti-invariants.
+and $P\Delta P\ne\Delta$ unless the adjacency matrix of $D_k$ is symmetric. When it is not
+symmetric, $\Delta$ does not commute with $P$, the $\pm1$ eigenlattices of $P$ are
+not $\Delta$-stable, and there is no decomposition of $\Delta$ over $\Z$ or over
+$\Z[1/2]$ into a part on the invariants and a part on the anti-invariants.
 \end{theorem}
 
 \begin{proof}
@@ -293,26 +294,38 @@ The numbers are unambiguous. For $\phi$X174 at $k=11$,
   |\K(D_{11})| = 25\,318\,912 ,\qquad
   |\K(|D_{11}|)| = 19\,738\,255\,595\,056 ,
 \]
-and the second is not a multiple of the first; at $k=9$ the two orders are $124$- and
-$205$-digit integers, again with no divisibility. The directed group is not an extension of
-anything by $\K(\Sig_k)$ and is not a quotient of anything by it. Check (N).
+and the second is not a multiple of the first; at $k=9$ the two orders are $121$- and
+$199$-digit integers, again with no divisibility. So for this genome the directed group
+cannot take the place of $\K(|D_k|)$ in the sequence of Theorem~\ref{ch06:thm:rt}, whose
+orders multiply. Check (N).
 
 \begin{remark}[What $\rho$ gives instead: a symmetric linking form]\label{ch06:rem:pairing}
 The honest formulation is that $\rho$ makes $D_k$ into a digraph with a \emph{duality}, not a
 digraph with a symmetry. Bowen--Franks duality (the proof of Proposition~\ref{ch05:prop:rho}) says
 $\coker M$ and $\coker M^{\mathsf T}$ are canonically dual for a square integer matrix $M$
 with finite cokernel, and Theorem~\ref{ch06:thm:anti} identifies $\Delta^{\mathsf T}$ with
-$P\Delta P$. Composing gives a perfect pairing on the sandpile group itself:
+$P\Delta P$. Composing gives a perfect pairing on the sandpile group itself. The full
+Laplacian $\Delta$ is singular, and $P$ does not fix a sink when $\rho$ is free, so we use
+the presentation without a sink: $\K(D_k)=\Z^V_0/\Delta^{\mathsf T}\Z^V$, where $\Z^V_0$ is the
+lattice of vectors of sum zero. Since $D_k$ is balanced and connected, $\Delta^{\mathsf T}$
+maps $\Q^V$ onto $\Q^V_0$ with kernel the constants. For $x,y\in\Z^V_0$ choose $z_y\in\Q^V$
+with $\Delta^{\mathsf T}z_y=y$ and put
 \[
-  \langle u,v\rangle=(Pu)^{\mathsf T}\Delta^{-\mathsf T}v \bmod \Z,
+  \langle x,y\rangle=(Px)^{\mathsf T}z_y \bmod \Z,
   \qquad \K(D_k)\times\K(D_k)\longrightarrow\Q/\Z .
 \]
-It is well defined --- if $u=\Delta^{\mathsf T}z$ then $Pu=P\Delta^{\mathsf T}P\,(Pz)=
-\Delta(Pz)$, so $\langle u,v\rangle=(Pz)^{\mathsf T}v\in\Z$ --- and it is
-\emph{symmetric}, not alternating: inverting $P\Delta P=\Delta^{\mathsf T}$ gives
-$P\Delta^{-\mathsf T}=\Delta^{-1}P$, whence
-$\langle u,v\rangle=u^{\mathsf T}P\Delta^{-\mathsf T}v=u^{\mathsf T}\Delta^{-1}Pv=
-\langle v,u\rangle$. Verified exactly for $\phi$X174 at $k=11$ and $k=12$; check (D). This
+It is well defined. Changing $z_y$ by a constant changes nothing, because $Px$ has sum zero.
+Changing $y$ by $\Delta^{\mathsf T}w$ with $w\in\Z^V$ changes $z_y$ by $w$ and the value by an
+integer. Changing $x$ by $\Delta^{\mathsf T}w$ adds
+$(P\Delta^{\mathsf T}w)^{\mathsf T}z_y=(\Delta Pw)^{\mathsf T}z_y=(Pw)^{\mathsf T}y\in\Z$, where
+$P\Delta^{\mathsf T}=\Delta P$ is Theorem~\ref{ch06:thm:anti}. And it is
+\emph{symmetric}, not alternating: with $x=\Delta^{\mathsf T}z_x$,
+\[
+  \langle x,y\rangle=(P\Delta^{\mathsf T}z_x)^{\mathsf T}z_y=(\Delta Pz_x)^{\mathsf T}z_y
+  =(Pz_x)^{\mathsf T}y=(Py)^{\mathsf T}z_x=\langle y,x\rangle .
+\]
+The definition involves no choice of sink. Verified exactly for $\phi$X174 at $k=11$ and
+$k=12$, in this presentation; check (D). This
 answers the first question left open in Remark~\ref{ch05:rem:nosplit}.
 
 This matters for how one should look for a double-stranded count. A symmetric linking form
@@ -366,7 +379,6 @@ of the basis vector at $v$. Then
       --- which replaces $C$ by a single $r$-bundle $a\!-\!b$ of the product sign --- differ
       by exactly $s\,r\,d_0$.
 \end{enumerate}
-Consequently $\K(\Sig)\not\cong(\Z/r)^s\oplus\K(\Sig/C)$ in general.
 \end{theorem}
 
 \begin{proof}
@@ -376,10 +388,13 @@ $2r\,x_{c_t}-r\,x_{c_{t-1}}-r\,x_{c_{t+1}}=0$, which is $-r(d_{t-1}-d_t)=0$. Cha
 $s$ relations gives $r d_0=\dots=r d_s$.
 
 (b) The column at $a$ in $\Sig$ contains $-r\,x_{c_1}$ where the column at $a$ in $\Sig/C$
-contains $-r\,x_b$; all other entries agree, since $\deg a$ is $r$ in both. The difference is
+contains $-r\,x_b$; all other entries agree, since $\deg a$ is the same in both. The difference is
 $r(x_b-x_{c_1})=-r\sum_{t=1}^s d_t$, and by (a) each $r d_t$ equals $r d_0$, so this is
 $-s\,r\,d_0$.
 \end{proof}
+
+The theorem says where a splitting would have to fail, and Table~\ref{ch06:tab:series} shows that it
+does fail: $\K(\Sig)\not\cong(\Z/r)^s\oplus\K(\Sig/C)$ in every row.
 
 Contrast the directed case. There the column at $c_t$ is $r(x_{c_t}-x_{c_{t+1}})=r d_t$,
 which kills each \emph{first} difference outright; the chain contributes $(\Z/r)^{s-1}$ as a
@@ -444,9 +459,16 @@ and let $\Sig/C$ be connected and unbalanced as well. Then for every prime $p$ d
   p\text{-}\rank\bigl(\coker\Delta_\Sig\bigr)-p\text{-}\rank\bigl(\coker\Delta_{\Sig/C}\bigr)=s ,
 \]
 and for every \emph{odd} prime $p\mid r$ the same holds with $\coker\Delta$ replaced by the
-Reiner--Tseng group $\K$. More generally, if $H$ is any $p$-divisible subgraph with $w$
-interior vertices then the $p$-rank of $\coker\Delta$ exceeds that of
-$\coker\Delta_{\Sig\setminus H}$ by exactly $w$.
+Reiner--Tseng group $\K$. More generally, let $H$ be a set of bundles of a signed multigraph
+$\Sig$, all of multiplicity divisible by $p$, with $w$ interior vertices, and let $\Sig-H$ be
+$\Sig$ with the bundles of $H$ and its interior vertices removed. Then
+\[
+  \operatorname{nullity}_{\mathbb F_p}\Delta_\Sig
+  =\operatorname{nullity}_{\mathbb F_p}\Delta_{\Sig-H}+w .
+\]
+Here no hypothesis on $\Sig-H$ is needed: it may be disconnected or balanced, and the
+nullity is $\dim_{\mathbb F_p}\coker\Delta\otimes\mathbb F_p$ whether or not the cokernel is
+finite.
 \end{theorem}
 
 \begin{proof}
@@ -459,8 +481,10 @@ $\Delta_{\Sig/C}$ by $s$. For a connected unbalanced signed graph $\Delta$ is po
 definite, hence nonsingular, so $\coker\Delta$ is finite and its $p$-rank --- the number of
 invariant factors divisible by $p$ --- equals $\dim_{\mathbb F_p}\coker\Delta\otimes\mathbb F_p
 =\operatorname{nullity}_{\mathbb F_p}\Delta$. For odd $p$, $\K(\Sig)$ has index two in
-$\coker\Delta_\Sig$ and therefore the same $p$-primary part. The general statement is the
-same argument with $s$ replaced by the number of interior vertices of $H$.
+$\coker\Delta_\Sig$ and therefore the same $p$-primary part. For the general statement,
+Lemma~\ref{ch06:lem:pdiv} gives $\Delta_\Sig\equiv\Delta_{\Sig\setminus H}$ modulo $p$, with the
+vertex set kept, and $\Delta_{\Sig\setminus H}$ is $\Delta_{\Sig-H}$ together with $w$ zero rows
+and columns, one for each interior vertex, which is now isolated.
 \end{proof}
 
 \begin{remark}[what happens at $p=2$]\label{ch06:rem:ptwo}
@@ -490,21 +514,23 @@ maximal chain, compute on the skeleton, multiply back --- has no analogue for $\
 
 \begin{table}[t]
 \centering
-\begin{tabular}{rrrrrrrr}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrrrr}
 \toprule
 $k$ & $|V(D_k)|$ & $|V(\Sig_k)|$ & $\rho$-fixed & $7$-bundles & longest $7$-chain
-& span (bp) & $\dim_{\mathbb{F}_7}\ker\Delta_{\Sig_k}$\\
+& span (bp) & interior & $\dim_{\mathbb{F}_7}\ker\Delta_{\Sig_k}$\\
 \midrule
-31 & 60\,548 & 30\,274 & 0 & 4919 & 698 & \textbf{728} & 7441\\
-51 & 53\,380 & 26\,690 & 0 & 4352 & 678 & \textbf{728} & 6581\\
-75 & 48\,498 & 24\,249 & 0 & 3814 & 654 & \textbf{728} & 5864\\
+31 & 60\,548 & 30\,274 & 0 & 4919 & 698 & \textbf{728} & 4877 & 4921\\
+51 & 53\,380 & 26\,690 & 0 & 4352 & 678 & \textbf{728} & 4326 & 4351\\
+75 & 48\,498 & 24\,249 & 0 & 3814 & 654 & \textbf{728} & 3792 & 3815\\
 \bottomrule
 \end{tabular}
 \caption{\emph{E.\ coli} K-12 MG1655, NC\_000913.3, $4\,641\,652$\,bp, at the three odd word
 lengths of the single-strand study. The longest $7$-bundle chain spans the same $728$
 base pairs at all three $k$ --- $698+31-1=678+51-1=654+75-1$ --- which is the seven-copy
 block Chapter~\ref{chap:ch05} matched one-to-one onto the seven ribosomal operons
-(Corollary~\ref{ch05:cor:rrna}). Check (E).}
+(Corollary~\ref{ch05:cor:rrna}). ``Interior'' is the number of vertices all of whose bundles
+have multiplicity divisible by $7$. Checks (S) and (E).}
 \label{ch06:tab:ecoli}
 \end{table}
 
@@ -529,12 +555,26 @@ Lemma~\ref{ch06:lem:pdiv} at $p=7$: the union of all $7$-bundles is a $7$-divisi
 hence invisible over $\mathbb{F}_7$, and every vertex interior to it --- every vertex whose
 bundles are all $7$-bundles --- contributes a zero row and a unit of nullity. So the
 $\mathbb{F}_7$-nullity and the exactness of the chain's $7$-rank gain are two readings of one
-lemma, and the numbers below are an instance of Theorem~\ref{ch06:thm:prank} at genome scale.
+lemma, and the numbers of Table~\ref{ch06:tab:ecoli} are an instance of
+Theorem~\ref{ch06:thm:prank} at genome scale: at $k=31$ the nullity is $4921$, of which
+$4877$ are the interior vertices of the $7$-divisible subgraph and $44$ come from the rest
+of the graph; at $k=51$ and $k=75$ the remainders are $25$ and $23$.
 The $\mathbb{F}_7$-nullity therefore measures the
-total length of the seven-copy repeat structure, and decays from $7441$ to $5864$ as $k$
-rises from $31$ to $75$ and short seven-copy blocks fall below the word length. The
-corresponding single-strand figures are $3496$, $3201$ and $2996$: roughly half, as one
-expects from a construction that cannot see five copies and two copies as seven.
+total length of the seven-copy repeat structure, and decays from $4921$ to $3815$ as $k$
+rises from $31$ to $75$ and short seven-copy blocks fall below the word length.
+
+On one strand the operons are five copies and two copies, and nothing of this is visible.
+The same computation for the Laplacian of the undirected shadow of the single-strand graph
+$G_k$ gives $\mathbb F_7$-nullities $92$, $126$ and $170$, with $84$, $118$ and $168$
+interior vertices, a fiftieth to a twentieth of the double-stranded figures. One strand has
+seven-copy repeats of its own, the insertion sequence IS5 among them
+(Section~\ref{ch15:sec:rrna}), but the ribosomal operons are not among them.
+
+The nullity is computed by sparse elimination over $\mathbb F_7$. The routine is compared
+with dense Gaussian elimination on $600$ random signed multigraphs with bundles of
+multiplicity up to $14$, at $p=2,3,7$, and agrees in all $1800$ cases (check~(S)). The
+values printed in version~1.0.0 of this book, $7441$, $6581$, $5864$ and $3496$, $3201$,
+$2996$, were wrong: the routine then in use lost pivots and overestimated the nullity.
 
 \section{Scope, provenance, and what is open}
 
@@ -546,8 +586,7 @@ Prop.~11.4--11.5 with the connectivity criterion of Proposition~\ref{ch05:prop:c
 is \emph{not} ours: it is Reiner and Tseng's Theorem 1.2, and what is new here is only that
 it is exhibited on a reverse-complement de Bruijn graph, including a non-split $2$-primary
 extension arising from a real genome. Lemma~\ref{ch06:lem:pdiv} and Theorem~\ref{ch06:thm:prank} are
-proved in full; an earlier version of this chapter had the exactness of the $r$-rank gain as a
-computational observation only. Lemma~\ref{ch06:lem:pdiv} is elementary enough that we would not
+proved in full. Lemma~\ref{ch06:lem:pdiv} is elementary enough that we would not
 be surprised to find it in the literature on $p$-ranks of critical groups, and we claim
 novelty only for its two consequences here. What remains unproved is the case $p=2$ for the
 Reiner--Tseng group: by Remark~\ref{ch06:rem:ptwo} the gain is $s+\varepsilon_\Sig-
@@ -555,8 +594,8 @@ Reiner--Tseng group: by Remark~\ref{ch06:rem:ptwo} the gain is $s+\varepsilon_\S
 instances and not proved.
 
 \paragraph{Provenance.} The signed-graph formalism, the signed incidence and Laplacian
-matrices, balance and switching are Zaslavsky's \cite{Zas82}; the dictionary between
-bidirected graphs and oriented signed graphs is Edmonds', as recorded in Zaslavsky's glossary
+matrices, balance and switching are Zaslavsky's \cite{Zas82}; bidirected graphs are Edmonds',
+and their identification with oriented signed graphs is Zaslavsky's, as recorded in his glossary
 \cite{Zas98}. The critical group of a signed graph and the covering sequence used in
 Section~\ref{ch06:sec:rt} are Reiner and Tseng's \cite{RT14}; the competing rooted convention and
 the chip-firing model for signed graphs are due to Cho, Dochtermann, Inagaki, Oh, Snustad and

@@ -42,7 +42,7 @@ Three things have to be arranged and none of them is in the Berezin formula.
     tree arc when its last out-arc is decided -- which puts one state per history (check A, Q,
     and the run K).  Check X records how fast the fermionic frontier grows.
 
-    python -u ds_fermion.py --quick    D, F, R, S, V, A, Q   (about ten minutes)
+    python -u ds_fermion.py --quick    D, B, F, R, S, V, A, Q   (about ten minutes)
     python -u ds_fermion.py            the same, and X: the fermionic frontier at k = 10,
                                        abandoned at 10^6 states or ten minutes
         --no-probe     skip X
@@ -1334,6 +1334,77 @@ def main():
              "half-box needs", "k = 10, 11, 12", "exact", okD)
     for k in (12, 11):
         pts[k] = enumerate_box(covers[k])
+
+    # (B) an a-priori bound on Nseq, which is what makes the five-prime arithmetic of
+    #     ds_count.py exact.  At a point c of the box, with d_c the out-degree in G_c:
+    #       Nseq(c) <= t(G_c) Loc(G_c) <= prod_v d_c(v)!      (an in-tree picks one out-arc per
+    #                                                          non-root vertex, so t <= prod d_c)
+    #       d_c(v) + d_c(vbar) = d_D(v)                        (because c + rho c = m)
+    #     hence, pairing v with vbar and using a! b! <= (a+b)!,
+    #       Nseq(c) <= U := prod_{orbits {v, vbar}} d_D(v)! * prod_{v = vbar} (d_D(v)/2)! .
+    print("\n=== (B) an a-priori bound on Nseq, and the size of the five primes ===")
+
+    def degree_bound(cov):
+        dD = [0] * cov.nv
+        for a in range(cov.nA):
+            dD[cov.tail[a]] += cov.m[a]
+        bar = [cov.vid[rc(w)] for w in cov.words]
+        U = 1
+        for v in range(cov.nv):
+            if bar[v] == v:
+                U *= math.factorial(dD[v] // 2)
+            elif v < bar[v]:
+                U *= math.factorial(dD[v])
+        return U, dD, bar
+
+    okB = True
+    for k in (12, 11):
+        cov = covers[k]
+        U, dD, bar = degree_bound(cov)
+        worst, ident, integral, mx = True, True, True, 0
+        for g in pts[k]:
+            c = cov.point(g)
+            od = cov.outdeg(c)
+            ident &= all(od[v] + od[bar[v]] == dD[v] for v in range(cov.nv))
+            # Nseq as an exact fraction, to see that it is an integer (no periodic reconstruction)
+            num = int(cov.t_rooted(c, min(od))) if od else 0
+            fr = Fraction(num)
+            for v in od:
+                fr *= math.factorial(od[v] - 1)
+            for a in range(cov.nA):
+                if c[a]:
+                    fr /= math.factorial(c[a])
+            integral &= (fr.denominator == 1)
+            n = cov.n_seq(c)
+            mx = max(mx, n)
+            worst &= (n <= U)
+        okB &= worst and ident and integral
+        print(f"    k={k}: U = {U}; over the {len(pts[k])} box points d_c(v) + d_c(vbar) = d_D(v): "
+              f"{ident}; Nseq is an integer: {integral}; max Nseq = {mx} <= U: {worst}")
+    cov = covers[10]
+    U10, dD, bar = degree_bound(cov)
+    m_min = min(cov.m[cov.reps[j]] for j in range(len(cov.reps)))
+    primes, q = [], (1 << 31) - 1
+    while len(primes) < 5:
+        if all(q % d for d in range(3, int(q ** 0.5) + 1, 2)):
+            primes.append(q)
+        q -= 2
+    Mprod = math.prod(primes)
+    HALF = 1240843950                     # points of the half-box at k = 10 (Bio 12, halved)
+    bound = HALF * U10
+    print(f"    k=10: {cov.nv} vertices in {sum(1 for v in range(cov.nv) if v < bar[v])} orbits and "
+          f"{sum(1 for v in range(cov.nv) if v == bar[v])} fixed; degrees d_D: "
+          f"{dict(sorted(collections.Counter(dD).items()))}; smallest orbit multiplicity {m_min}")
+    print(f"          U = {U10} = 2^{math.log2(U10):.2f}")
+    print(f"          half-sum <= {HALF:,} x U = {bound} = {float(bound):.3e} = 2^{math.log2(bound):.2f}")
+    print(f"          the five largest primes below 2^31: {primes}")
+    print(f"          their product = {Mprod} = 2^{math.log2(Mprod):.2f}; "
+          f"bound < product: {bound < Mprod}")
+    okB &= (bound < Mprod) and m_min == 1
+    row("B", "Nseq(c) <= prod over the vertex orbits of d_D(v)!, so the half-sum at k = 10 is below "
+             "the product of the five primes of ds_count.py and the Chinese remainder theorem "
+             "recovers it exactly; an orbit of multiplicity 1 makes every Nseq an integer",
+        "k = 10, 11, 12", "exact", okB)
 
     # small independent instances: short random sequences, where everything can be checked
     rnd = random.Random(20260922)

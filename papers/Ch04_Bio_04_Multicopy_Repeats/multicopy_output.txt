@@ -17,7 +17,10 @@
 
 === (C) detaching a 3-in 3-out vertex into two 2-in 2-out vertices ===
     150 graphs x 9 detachments: K(G) is a quotient of K(G') in 140/1350
+    sum over the nine detachments of |K(G')| = 12 |K(G)| in all 150 graphs: True
     witness: K(G) = Z/4 + Z/5; the nine detachments give Z/2 + Z/3 + Z/4, Z/2 + Z/3 + Z/5, Z/2 + Z/13, Z/3 + Z/8, Z/23, Z/25, Z/31, Z/32
+    witness graph: 5 vertices, arcs 23 31 13 34 42 44 41 14 02 20 30 01 11 11 10 03; detached vertex 0
+    its nine groups, with multiplicity: Z/2 + Z/3 + Z/4, Z/2 + Z/3 + Z/5, Z/2 + Z/13, Z/3 + Z/8, Z/23, Z/25, Z/25, Z/31, Z/32; K(G) is a quotient of 0 of them
   [ok]   (C) K(G) is a quotient of the detached K(G') in a minority of cases; no containment either way   [1350 detachments] [exact]
 
 === (D) phiX174: where multi-copy vertices appear ===
@@ -36,4 +39,4 @@
   (C)  1/1 passed
   (D)  1/1 passed
   TOTAL 4/4 passed
-  elapsed 35.7s
+  elapsed 60.9s
