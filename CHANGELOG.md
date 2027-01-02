@@ -3,12 +3,12 @@
 ## Unreleased (1 January 2027)
 
 The seventeen papers under `papers/` (chapters 1 to 17) give the affiliation of Ruqing Chen as
-"Independent Researcher, Montreal, Québec, Canada" in place of GUT Geoservice Inc. Only the author
-block of each paper changes, together with its recompiled PDF: every PDF has the same number of
-pages as before, and its text differs from the previous build in that one line. No statement,
-number, script or transcript is touched. The bound volume prints no affiliation and is unchanged.
-The copies archived on Zenodo keep the affiliation they were issued with (version 2.1.0,
-DOI 10.5281/zenodo.25676722; the paper of chapter 12, DOI 10.5281/zenodo.22950095).
+"Independent Researcher, Montreal, Québec, Canada". Only the author block of each paper changes,
+together with its recompiled PDF: every PDF has the same number of pages as before, and its text
+differs from the previous build in that one line. No statement, number, script or transcript is
+touched. The bound volume prints no affiliation and is unchanged. The copies archived on Zenodo
+keep the author block they were issued with (version 2.1.0, DOI 10.5281/zenodo.25676722; the paper
+of chapter 12, DOI 10.5281/zenodo.22950095).
 
 ## 2.1.0 (27 December 2026)
 
